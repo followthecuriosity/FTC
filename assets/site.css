@@ -2288,3 +2288,100 @@ html[lang="hi"] .hb-t{font-size:.86rem;line-height:1.65;padding-inline:14px}
  html[lang="ur"] .hb-t{font-size:.86rem;padding:9px 14px 14px}
 }
 /* /ftc-trending-clip-2026-12-17 */
+
+/* ftc-qc-all-pages-2026-12-17: every page, mobile + desktop, no clipped
+   text or graphics. Urdu titles are never line-clamped (Nastaliq strokes
+   clip inside clamp boxes); gradient text gets paint room on all sides;
+   letter-spacing never disconnects Nastaliq; thumbnails complete. */
+html[lang="ur"] body *:not(.logo-main):not(.logo-follow):not(.slogan-brand):not(.brand):not(.foot-logo){
+  letter-spacing:normal!important}
+img,svg,video,iframe{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+.coverage-grid>*,.video-grid>*,.niche-grid>*,.foot-grid>*,.hub-grid>*,
+.today-band,.videos,.trending-panel,.niche-panel{min-width:0}
+/* gradient / display headings: first/last letters never cut */
+.sec-head h2,.niche-panel h2,.trending-panel h2,.hub-group-head h3,
+.lead-body h1,.modal-box h2,.book-modal-body h3,.niche-card .cat,
+.trending-panel .num,.ticker-label,.kicker{
+  padding-inline:.22em;padding-top:.12em;padding-bottom:.22em;overflow:visible}
+html[lang="ur"] .sec-head h2,html[lang="ur"] .niche-panel h2,
+html[lang="ur"] .trending-panel h2,html[lang="ur"] .hub-group-head h3,
+html[lang="ur"] .modal-box h2{line-height:2.15!important}
+html[lang="hi"] .sec-head h2,html[lang="hi"] .niche-panel h2,
+html[lang="hi"] .trending-panel h2,html[lang="hi"] .hub-group-head h3{
+  line-height:1.75}
+/* card titles: paint room; Urdu/Hindi never clamped */
+.side-card h3,.card h3,.card-body h3,.video-card h3,.coverage-card h3,
+.sp-card h4,.hub-tile h3,.x-card h3,.story-card h3{
+  padding-inline:.16em;padding-top:.1em;padding-bottom:.18em;overflow:visible}
+html[lang="ur"] .side-card h3,html[lang="ur"] .card h3,
+html[lang="ur"] .card-body h3,html[lang="ur"] .video-card h3,
+html[lang="ur"] .coverage-card h3,html[lang="ur"] .sp-card h4,
+html[lang="ur"] .hub-tile h3,html[lang="ur"] .x-card h3,
+html[lang="ur"] .story-card h3,html[lang="ur"] .home-compact .card-body h3,
+html[lang="ur"] .home-compact .video-card h3{
+  display:block;-webkit-line-clamp:unset;overflow:visible;line-height:2.05}
+html[lang="hi"] .side-card h3,html[lang="hi"] .card h3,
+html[lang="hi"] .card-body h3,html[lang="hi"] .video-card h3,
+html[lang="hi"] .coverage-card h3,html[lang="hi"] .sp-card h4{
+  display:block;-webkit-line-clamp:unset;overflow:visible;line-height:1.75}
+/* clamped paragraphs: Nastaliq/Devanagari line-height + paint room */
+html[lang="ur"] .side-card p,html[lang="ur"] .card-body p,
+html[lang="ur"] .coverage-card p,html[lang="ur"] .cc-latest,
+html[lang="ur"] .sp-card p,html[lang="ur"] .lead-body p,
+html[lang="ur"] .hub-tile .hb p,html[lang="ur"] .sec-head p,
+html[lang="ur"] .home-compact .coverage-card p,
+html[lang="ur"] .home-compact .card-body p{
+  line-height:2.1;padding-inline:.18em;padding-top:.14em;padding-bottom:.24em}
+html[lang="hi"] .side-card p,html[lang="hi"] .card-body p,
+html[lang="hi"] .coverage-card p,html[lang="hi"] .sp-card p,
+html[lang="hi"] .lead-body p{line-height:1.75;padding-inline:.14em}
+/* thumbnails: whole picture, never cropped (cover scene art excluded) */
+.video-card .thumb img,.short-card .thumb img{
+  object-fit:contain!important;object-position:center!important;background:#0a1030}
+.video-card .thumb,.short-card .thumb{aspect-ratio:16/9;background:#0a1030}
+/* nav menu: never cut by viewport edge or the mobile scroll row */
+.nav-menu{max-height:calc(100dvh - 130px);overflow-y:auto}
+@media(min-width:761px){
+  .nav-item:nth-last-child(-n+2) .nav-menu{
+    inset-inline-start:auto;inset-inline-end:0}}
+@media(max-width:760px){
+  .nav .wrap{position:relative}
+  .nav-item{position:static}
+  .nav-links .nav-menu{inset-inline-start:12px;inset-inline-end:12px;
+    min-width:0;width:auto;max-width:none}}
+html[lang="ur"] .nav-links .nav-menu button .nd b{line-height:2}
+html[lang="hi"] .nav-links .nav-menu button .nd b{line-height:1.7}
+/* search suggestions: scroll instead of clipping long lists */
+.search-suggest{max-height:min(70dvh,520px);overflow-y:auto}
+html[lang="ur"] .search-suggest .ss-title{padding-top:3px;padding-bottom:5px}
+.top-search input,.searchbox input{padding-inline:.45em}
+/* ticker + topbar: Nastaliq full height, slogan may wrap, never cut */
+html[lang="ur"] .ticker-label{line-height:2.1;padding-top:5px;padding-bottom:7px}
+.ticker-track span{padding-top:3px;padding-bottom:3px}
+.topbar .slogan{min-width:0;flex-wrap:wrap}
+.topbar .slogan-tag{padding-top:2px;padding-bottom:4px}
+/* mascot bubble (homepage + injected): fits small/landscape screens */
+html body .mascot-bubble,html body .ftc-mascot-bubble{
+  max-height:calc(100dvh - 130px);overflow-y:auto}
+.mascot-bubble .mb-ur{padding-inline:.2em;padding-top:.1em;padding-bottom:.2em}
+html[lang="ur"] .mascot-bubble .mb-switch,
+html[lang="ur"] .mascot-bubble .mb-later{line-height:1.95;padding-top:8px;padding-bottom:10px}
+/* modal book/article heads */
+.book-modal-head .bm-ur{padding-inline:.15em;padding-top:.08em;padding-bottom:.18em}
+html[lang="ur"] .book-modal-body p{line-height:2.1}
+html[lang="hi"] .book-modal-body p{line-height:1.8}
+.modal-box{overflow-x:clip}
+/* buttons/chips/footer in Urdu/Hindi */
+html[lang="ur"] button,html[lang="ur"] .yt-btn,html[lang="ur"] .lang-switch button{
+  line-height:1.95}
+html[lang="hi"] button,html[lang="hi"] .yt-btn{line-height:1.65}
+html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
+  line-height:1.95;padding-top:4px;padding-bottom:6px}
+.adslot small,.adslot span{padding-inline:.3em}
+@media(max-width:760px){
+  html[lang="ur"] .video-card h3{font-size:.8rem;line-height:1.95}
+  html[lang="ur"] .coverage-card h3{line-height:1.95}
+  .mascot-bubble,html body .ftc-mascot-bubble{width:min(330px,calc(100vw - 24px))}
+}

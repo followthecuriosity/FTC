@@ -58,69 +58,10 @@ footer{border-top:1px solid #26264a;margin-top:44px;padding:22px 0;color:#a5a3c7
 .listing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:24px}
 @media(max-width:560px){.share-btn{flex:1 1 30%}h1{font-size:1.65rem}}
 
-/* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
-html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
-html[data-theme=light] header.top{background:rgba(245,247,250,.94);border-bottom-color:#dde4ee}
-html[data-theme=light] .brand{color:#0c1222}
-html[data-theme=light] nav.topnav a{color:#1c2742}
-html[data-theme=light] .lede,html[data-theme=light] .byline{color:#2c3a57}
-html[data-theme=light] .meta,html[data-theme=light] .byline time,html[data-theme=light] footer{color:#5a6a8a}
-html[data-theme=light] figure.hero{background:#fff;border-color:#dde4ee}
-html[data-theme=light] figure.hero img{background:#eef2f7}
-html[data-theme=light] figcaption{color:#3d4c6e}
-html[data-theme=light] .box,html[data-theme=light] .share{background:#fff;border-color:#dde4ee}
-html[data-theme=light] .rel-card{background:#fff;border-color:#dde4ee;color:#0c1222}
-html[data-theme=light] .rel-card img{background:#eef2f7}
-html[data-theme=light] footer{border-top-color:#dde4ee}
-html[data-theme=light] a{color:#6d28d9}
 
-/* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
-html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
-html[data-theme=light] header.top{background:rgba(245,247,250,.94);border-bottom-color:#dde4ee}
-html[data-theme=light] .brand{color:#0c1222}
-html[data-theme=light] nav.topnav a{color:#1c2742}
-html[data-theme=light] .lede,html[data-theme=light] .byline{color:#2c3a57}
-html[data-theme=light] .meta,html[data-theme=light] .byline time,html[data-theme=light] footer{color:#5a6a8a}
-html[data-theme=light] figure.hero{background:#fff;border-color:#dde4ee}
-html[data-theme=light] figure.hero img{background:#eef2f7}
-html[data-theme=light] figcaption{color:#3d4c6e}
-html[data-theme=light] .box,html[data-theme=light] .share{background:#fff;border-color:#dde4ee}
-html[data-theme=light] .rel-card{background:#fff;border-color:#dde4ee;color:#0c1222}
-html[data-theme=light] .rel-card img{background:#eef2f7}
-html[data-theme=light] footer{border-top-color:#dde4ee}
-html[data-theme=light] a{color:#6d28d9}
 
-/* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
-html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
-html[data-theme=light] header.top{background:rgba(245,247,250,.94);border-bottom-color:#dde4ee}
-html[data-theme=light] .brand{color:#0c1222}
-html[data-theme=light] nav.topnav a{color:#1c2742}
-html[data-theme=light] .lede,html[data-theme=light] .byline{color:#2c3a57}
-html[data-theme=light] .meta,html[data-theme=light] .byline time,html[data-theme=light] footer{color:#5a6a8a}
-html[data-theme=light] figure.hero{background:#fff;border-color:#dde4ee}
-html[data-theme=light] figure.hero img{background:#eef2f7}
-html[data-theme=light] figcaption{color:#3d4c6e}
-html[data-theme=light] .box,html[data-theme=light] .share{background:#fff;border-color:#dde4ee}
-html[data-theme=light] .rel-card{background:#fff;border-color:#dde4ee;color:#0c1222}
-html[data-theme=light] .rel-card img{background:#eef2f7}
-html[data-theme=light] footer{border-top-color:#dde4ee}
-html[data-theme=light] a{color:#6d28d9}
 
-/* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
-html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
-html[data-theme=light] header.top{background:rgba(245,247,250,.94);border-bottom-color:#dde4ee}
-html[data-theme=light] .brand{color:#0c1222}
-html[data-theme=light] nav.topnav a{color:#1c2742}
-html[data-theme=light] .lede,html[data-theme=light] .byline{color:#2c3a57}
-html[data-theme=light] .meta,html[data-theme=light] .byline time,html[data-theme=light] footer{color:#5a6a8a}
-html[data-theme=light] figure.hero{background:#fff;border-color:#dde4ee}
-html[data-theme=light] figure.hero img{background:#eef2f7}
-html[data-theme=light] figcaption{color:#3d4c6e}
-html[data-theme=light] .box,html[data-theme=light] .share{background:#fff;border-color:#dde4ee}
-html[data-theme=light] .rel-card{background:#fff;border-color:#dde4ee;color:#0c1222}
-html[data-theme=light] .rel-card img{background:#eef2f7}
-html[data-theme=light] footer{border-top-color:#dde4ee}
-html[data-theme=light] a{color:#6d28d9}
+
 
 /* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
 html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
@@ -201,3 +142,33 @@ html[data-theme=light] .adslot{background:#f5f7fa;border-color:#c3cede;
  h1{font-size:1.42rem}
  article p{font-size:.98rem}
 }
+
+/* ftc-qc-all-pages-2026-12-17: article/listing pages, no clipped text */
+html[lang=ur] body *:not(.brand){letter-spacing:normal!important}
+img,svg,video,iframe{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+h1,.kicker,.lede,article h2,.box h2{
+  padding-inline:.16em;padding-top:.08em;padding-bottom:.18em;overflow:visible}
+html[lang=ur] h1{line-height:2.05}
+html[lang=ur] article h2,html[lang=ur] .kicker{line-height:2.05}
+html[lang=hi] h1{line-height:1.6}
+html[lang=hi] article h2{line-height:1.65}
+html[lang=ur] .lede,html[lang=ur] figcaption,html[lang=ur] .box li{
+  line-height:2.1}
+html[lang=hi] .lede,html[lang=hi] figcaption{line-height:1.8}
+.rel-card span{padding-inline:16px;overflow:visible}
+html[lang=ur] .rel-card span{line-height:2.05;padding-top:14px;padding-bottom:20px}
+html[lang=hi] .rel-card span{line-height:1.75;padding-top:13px;padding-bottom:16px}
+html[lang=ur] nav.topnav a{line-height:1.95;padding-top:4px;padding-bottom:6px}
+html[lang=hi] nav.topnav a{line-height:1.65}
+html[lang=ur] .share-btn,html[lang=ur] .listen button,html[lang=ur] .share-head{
+  line-height:1.95;padding-top:8px;padding-bottom:10px}
+html[lang=hi] .share-btn,html[lang=hi] .listen button{line-height:1.65}
+html[lang=ur] .toast{line-height:2.05;padding-top:10px;padding-bottom:14px}
+html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
+/* ad rails only when they fully fit beside the 860px column + scrollbar */
+@media(max-width:1299px){
+  .ftc-ad-left,.ftc-ad-right{position:static;width:auto;margin:26px 0}
+  .ftc-ad-left .adslot,.ftc-ad-right .adslot{
+    position:static;height:auto;min-height:120px}}
