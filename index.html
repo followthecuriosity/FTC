@@ -1794,6 +1794,25 @@ html[lang="ur"] footer p{padding-left:.1em;padding-right:.1em}
   html[lang="ur"] .ticker-track{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;padding-top:10px;padding-bottom:10px}
   html[lang="hi"] .ticker-track{line-height:1.8;padding-top:8px;padding-bottom:8px}
 }
+/* Urdu joining fix 2026-12-16: ticker sits inside header.masthead.keep-latin,
+   so html[lang=ur] body .keep-latin *{letter-spacing:.34em} was breaking
+   Nastaliq letter joining in ticker (screenshot: separated letters).
+   Global (all viewports) override, last in stylesheet, !important. */
+html[lang="ur"] .ticker,html[lang="ur"] .ticker *,
+html[lang="ur"] .ticker-label,html[lang="ur"] .ticker-track,
+html[lang="ur"] .ticker-track span,html[lang="ur"] .ticker-viewport,
+html[lang="ur"] .slogan-tag,html[lang="ur"] .scroll-down,
+html[lang="ur"] .scroll-down *,html[lang="ur"] .mg-marquee-track{
+  letter-spacing:normal!important;word-spacing:normal!important}
+html[lang="ur"] .ticker-label,html[lang="ur"] .ticker-track,
+html[lang="ur"] .ticker-track span,html[lang="ur"] .slogan-tag,
+html[lang="ur"] .scroll-down{
+  font-family:'Noto Nastaliq Urdu',serif}
+html[lang="ur"] .ticker-label{line-height:2.1;padding:8px 14px}
+html[lang="ur"] .ticker-track{line-height:2.2;padding-top:10px;padding-bottom:10px}
+html[lang="ur"] .ticker-track span{line-height:2.2;padding-top:2px;padding-bottom:2px}
+html[lang="ur"] .slogan-tag{line-height:2.2;padding:6px 8px}
+html[lang="ur"] .scroll-down{line-height:2;padding-top:6px;padding-bottom:8px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Follow the Curiosity","alternateName":"Jahan Sawal Le Jaye","url":"https://followthecuriosity.com/","inLanguage":["en","ur","hi"],"publisher":{"@type":"Organization","name":"Follow the Curiosity","url":"https://followthecuriosity.com/","logo":"https://followthecuriosity.com/assets/icon-512.png","sameAs":["https://www.youtube.com/@followthecuriosity"]}}</script>
 </head>
