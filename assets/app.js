@@ -46,19 +46,61 @@ function cardHTML(s){
    +'<span class="card-body"><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p>'
    +'<span class="card-meta"><span>'+(s.kind?esc(L(s.kind))+' · ':'')+s.mins+' '+esc(t('minRead'))+'</span><span class="read">'+esc(t('readFull'))+' '+(LANG==='ur'?'←':'→')+'</span></span></span></button>';
 }
+/* ftc-trending-feature-2026-12-17: featured = daily trending pool
+   (discovery/science/space/tech/AI/finance/crypto), shuffled. */
+var heroIdx=null,heroTimer=null;
+function trendingPool(){
+  var cats={ai:1,tech:1,finance:1,giants:1,science:1,space:1};
+  var pool=[],seen={};
+  var picks=(window.FTC_TRENDING&&window.FTC_TRENDING.picks)||[];
+  picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]){seen[id]=1;pool.push(s);}});
+  STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
+  return pool.slice(0,12);
+}
+function heroSeed(n){
+  var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),h=0;
+  for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+  return n?h%n:0;
+}
 function renderHero(){
-  var lead=byId('ai-models');
-  var side=['viral-verify','finance-markets','giants-race'].map(function(id){var s=byId(id);
-    var pos={'viral-verify':'30% center','finance-markets':'70% center','giants-race':'50% center'}[id]||'center';
-    return '<button class="side-card" data-open="'+s.id+'"><img src="'+s.img+'" style="object-position:'+pos+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
+  var pool=trendingPool();if(!pool.length)return;
+  if(heroIdx===null||heroIdx>=pool.length)heroIdx=heroSeed(pool.length);
+  var lead=pool[heroIdx];
+  var side=[1,2,3].map(function(k){return pool[(heroIdx+k)%pool.length];})
+    .map(function(s){
+      return '<button class="side-card" data-open="'+s.id+'"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
+  var dots=pool.map(function(s,i){
+    return '<button type="button" class="hero-dot'+(i===heroIdx?' on':'')+'" data-hero-dot="'+i+'" aria-label="'+esc(L(s.title))+'"></button>';}).join('');
   document.getElementById('heroGrid').innerHTML=
     '<button class="lead-card" data-open="'+lead.id+'" aria-label="'+esc(L(lead.title))+'">'
     +'<img src="'+lead.img+'" alt="'+esc(L(lead.alt))+'">'
-    +'<span class="lead-body"><span class="chip">'+esc(catLabel(lead.cat))+' · '+esc(t('navToday'))+'</span>'
+    +'<span class="lead-body"><span class="chip">'+esc(catLabel(lead.cat))+' · '+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+'</span>'
     +'<h1>'+esc(L(lead.title))+'</h1><p>'+esc(L(lead.excerpt))+'</p>'
     +'<span class="meta"><span class="play">'+esc(L(lead.kind))+'</span><span>'+lead.mins+' '+esc(t('minRead'))+'</span><span>'+esc(P('English','اردو','हिन्दी'))+'</span></span></span></button>'
-    +'<div class="side-stack">'+side+'</div>';
+    +'<div class="side-stack">'+side+'</div>'
+    +'<div class="hero-nav"><button type="button" data-hero-nav="-1" aria-label="Previous trending article">&#8592;</button>'
+    +'<span class="hero-dots">'+dots+'</span>'
+    +'<button type="button" data-hero-nav="1" aria-label="Next trending article">&#8594;</button></div>';
+  startHeroShuffle();
 }
+function heroStep(d){
+  var pool=trendingPool();if(!pool.length)return;
+  heroIdx=((heroIdx||0)+d+pool.length)%pool.length;renderHero();
+}
+function startHeroShuffle(){
+  if(heroTimer)clearInterval(heroTimer);
+  heroTimer=setInterval(function(){
+    var g=document.getElementById('heroGrid');
+    if(!g||document.hidden||g.matches(':hover')||g.contains(document.activeElement))return;
+    heroStep(1);
+  },25000);
+}
+document.addEventListener('click',function(e){
+  var nav=e.target.closest?e.target.closest('[data-hero-nav]'):null;
+  if(nav){heroStep(parseInt(nav.dataset.heroNav,10));return;}
+  var dot=e.target.closest?e.target.closest('[data-hero-dot]'):null;
+  if(dot){heroIdx=parseInt(dot.dataset.heroDot,10);renderHero();}
+});
 
 function renderHomeNiches(){
   if(!document.getElementById('homeNiches'))return;

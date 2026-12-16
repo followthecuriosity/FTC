@@ -2413,3 +2413,10 @@ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
 
 /* roadmap 2026-12-17: dummy ad placeholders hidden until AdSense approval */
 .adslot,.ftc-ad{display:none!important}
+
+/* ftc-trending-feature-2026-12-17 */
+.hero-nav{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 2px}
+.hero-nav>button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem}
+.hero-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.hero-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.hero-dot.on{background:var(--grad-text,#a855f7);transform:scale(1.35)}
