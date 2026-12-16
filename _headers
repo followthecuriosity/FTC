@@ -15,13 +15,10 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 /library/books/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=604800
 
 /library/catalog.json
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/library/
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=3600, must-revalidate
 
 # ftc-static-2026-12-16: static article/listing pages
 /en/*
@@ -50,5 +47,5 @@
 /
   Link: </assets/site.css?v=8008724c63>; rel=preload; as=style
   Link: </assets/data-core.js?v=c323726b58>; rel=preload; as=script
-  Link: </assets/app.js?v=1ff6b5a4dc>; rel=preload; as=script
+  Link: </assets/app.js?v=92c5821c2c>; rel=preload; as=script
 # /ftc-mobile-speed-2026-12-16

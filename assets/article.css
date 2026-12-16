@@ -58,11 +58,6 @@ footer{border-top:1px solid #26264a;margin-top:44px;padding:22px 0;color:#a5a3c7
 .listing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:24px}
 @media(max-width:560px){.share-btn{flex:1 1 30%}h1{font-size:1.65rem}}
 
-
-
-
-
-
 /* ftc-mascot-light-2026-12-16: light theme for article/listing pages */
 html[data-theme=light] body{background:#f5f7fa;color:#0c1222}
 html[data-theme=light] header.top{background:rgba(245,247,250,.94);border-bottom-color:#dde4ee}

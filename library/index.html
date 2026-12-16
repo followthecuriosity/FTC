@@ -81,6 +81,9 @@ article p{margin:0 0 1.1em}
 
 
 
+
+
+
 /* ftc-books-pass-2026-12-16 */
 body.reading header{display:none}
 #reader{scroll-margin-top:0}
@@ -109,44 +112,12 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 .crux-detail{background:#ffffff!important;color:#111111}
 .crux-detail .muted{color:#444444}
 
-
-
-
-
 /* ftc-book-covers-2026-12-16 */
 .cover{min-height:0;padding:0;background:transparent;display:block;overflow:hidden;border-radius:12px}
 .cover img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#10102a}
 .card .cover{margin-bottom:12px}
 .continue-card{display:flex;gap:14px;align-items:center}
 .continue-cover{width:54px;aspect-ratio:2/3;object-fit:contain;border-radius:6px;flex:none;background:#10102a}
-
-/* ftc-book-ads-2026-12-16: left/right/bottom slots in reader + crux */
-.adslot{border:1.5px dashed #44447a;border-radius:14px;background:#14142b;
- color:#a5a3c7;display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:4px;text-align:center;padding:18px 12px;
- min-height:120px;box-sizing:border-box;max-width:760px;margin:0 auto}
-.adslot small{font-size:.68rem;font-weight:800;letter-spacing:.22em;
- text-transform:uppercase}
-.adslot span{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
-html[lang=ur] .adslot small,html[lang=ur] .adslot span{
- font-family:"Noto Nastaliq Urdu",serif;letter-spacing:normal;line-height:2}
-html[lang=hi] .adslot small,html[lang=hi] .adslot span{line-height:1.7}
-.ftc-ad{margin:26px auto;max-width:760px}
-.ftc-ad-bottom .adslot{min-height:160px}
-#reader,#cruxDetail{position:relative}
-@media(min-width:1280px){
- #reader .ftc-ad-left,#reader .ftc-ad-right,
- #cruxDetail .ftc-ad-left,#cruxDetail .ftc-ad-right{
-  position:absolute;top:0;bottom:0;width:160px;max-width:160px;
-  margin:0;z-index:1}
- #reader .ftc-ad-left,#cruxDetail .ftc-ad-left{left:-6px}
- #reader .ftc-ad-right,#cruxDetail .ftc-ad-right{right:-6px}
- #reader .ftc-ad-left .adslot,#reader .ftc-ad-right .adslot,
- #cruxDetail .ftc-ad-left .adslot,#cruxDetail .ftc-ad-right .adslot{
-  position:sticky;top:84px;height:600px;min-height:600px;max-width:160px}
-}
-body[data-read-theme=light] .adslot,body[data-read-theme=sepia] .adslot{
- background:#f5f7fa;border-color:#c3cede;color:#5a6a8a}
 /* ftc-urdu-books-2026-12-16 */
 article p{white-space:pre-line}
 .card h3[lang=ur],.card p[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
@@ -807,7 +778,7 @@ if(typeof _origOpenBook==='function'){
 }
 })();
 </script>
-<script src="/assets/mascot.js?v=e002a3fcc9" defer></script>
+
 <script>
 /* ftc-book-ads-2026-12-16: label slots in page language; crux detail
    slots (its innerHTML is rebuilt by the library script on open) */
@@ -837,4 +808,4 @@ if(cd&&window.MutationObserver){
 }
 })();
 </script>
-</body></html>
+<script src="/assets/mascot.js?v=e002a3fcc9" defer></script></body></html>
