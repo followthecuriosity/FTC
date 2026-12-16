@@ -103,6 +103,17 @@ body.reading[data-read-theme=sepia]{background:#f4ecd8;color:#2b2118}
 body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 .crux-detail{background:#ffffff!important;color:#111111}
 .crux-detail .muted{color:#444444}
+
+
+
+
+
+/* ftc-book-covers-2026-12-16 */
+.cover{min-height:0;padding:0;background:transparent;display:block;overflow:hidden;border-radius:12px}
+.cover img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#10102a}
+.card .cover{margin-bottom:12px}
+.continue-card{display:flex;gap:14px;align-items:center}
+.continue-cover{width:54px;aspect-ratio:2/3;object-fit:contain;border-radius:6px;flex:none;background:#10102a}
 </style></head>
 <body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">
@@ -286,7 +297,7 @@ function renderCrux(){
       'یہ کتابیں مفت نقل نہیں کی جا سکتیں، اس لیے مکمل متن یہاں نہیں ہے۔ نیچے ہمارے اپنے الفاظ میں واضح خلاصہ ہے — اصل خیالات اور علم، تاکہ آپ کو واقعی کچھ ملے۔',
       'ये किताबें मुफ़्त में नहीं छापी जा सकतीं, इसलिए पूरा पाठ यहाँ नहीं है। नीचे हमारे अपने शब्दों में स्पष्ट सार है — मुख्य विचार और ज्ञान, ताकि आपको सच में कुछ मिले।'))+'</p>'
     +'<div class="grid">'+list.map(function(b){
-      return '<div class="card" data-crux="'+esc(b.id)+'" role="button" tabindex="0"><div class="cover" dir="ltr">'+esc(b.titleEn)+'</div>'
+      return '<div class="card" data-crux="'+esc(b.id)+'" role="button" tabindex="0"><div class="cover"><img src="covers/'+esc(b.id)+'.svg" alt="'+esc(b.titleEn)+' — '+esc(cruxText(b.author))+'" loading="lazy" decoding="async"></div>'
       +'<h3>'+esc(cruxTitle(b))+'</h3><p>'+esc(cruxText(b.author))+' · '+esc(b.year)+'</p>'
       +'<p class="muted">'+esc(P('Crux / overview only — full book is paid','صرف خلاصہ — مکمل کتاب قیمت والی ہے','केवल सार — पूरी किताब सशुल्क है'))+'</p>'
       +'<p>'+esc(cruxText(b.intro))+'</p>'
@@ -323,7 +334,7 @@ function render(){
     +(cat?' · '+catLabel(cat):'');
   grid.innerHTML=list.map(function(b){
     return '<div class="card" data-open="'+esc(b.id)+'" role="button" tabindex="0" aria-label="'+esc(b.title)+'">'
-      +'<div class="cover" dir="ltr">'+esc(b.title)+'</div><h3 dir="ltr">'+esc(b.title)+'</h3>'
+      +'<div class="cover"><img src="covers/'+esc(b.id)+'.svg" alt="'+esc(b.title)+' — '+esc(b.author)+'" loading="lazy" decoding="async"></div><h3 dir="ltr">'+esc(b.title)+'</h3>'
       +'<p dir="ltr">'+esc(b.author)+' · '+esc(b.year)+'</p>'
       +'<p class="muted">'+esc(catLabel(b.category))+' · '+esc(b.language)+' · '+esc(b.chapters)+' '
       +esc(P('chapters · Complete free book','باب · مکمل مفت کتاب','अध्याय · पूरी मुफ़्त किताब'))+'</p>'
@@ -358,9 +369,9 @@ function cont(){
   continueSec.innerHTML=ids.length?'<h2>'+esc(P('Continue where you left off','جہاں چھوڑا تھا، وہیں سے','जहाँ छोड़ा था, वहीं से'))+'</h2>'
     +ids.slice(0,4).map(function(id){
       var b=books.find(function(x){return x.id===id;});
-      return b?'<div class="card" data-open="'+esc(id)+'" role="button" tabindex="0"><b dir="ltr">'+esc(b.title)+'</b> — '
+      return b?'<div class="card continue-card" data-open="'+esc(id)+'" role="button" tabindex="0"><img class="continue-cover" src="covers/'+esc(b.id)+'.svg" alt="" loading="lazy" decoding="async"><span><b dir="ltr">'+esc(b.title)+'</b> — '
         +Math.round(p[id].percent||0)+'% <button type="button" data-open="'+esc(id)+'">'
-        +esc(P('Resume','جاری رکھیں','जारी रखें'))+'</button></div>':'';
+        +esc(P('Resume','جاری رکھیں','जारी रखें'))+'</button></span></div>':'';
     }).join(''):'';
 }
 function showShell(title){
@@ -614,4 +625,4 @@ if(typeof _origOpenBook==='function'){
 }
 })();
 </script>
-</body></html>
+<script src="/assets/mascot.js?v=a136541e8c" defer></script></body></html>
