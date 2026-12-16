@@ -31,20 +31,22 @@ jobs:
           rm -rf /tmp/ftc-deploy /tmp/ftc-preserve
           mkdir -p /tmp/ftc-deploy /tmp/ftc-preserve
           unzip -q "$PACKAGE" -d /tmp/ftc-deploy
-          echo "Package contents (max depth 4):"
-          find /tmp/ftc-deploy -maxdepth 4 -print | sort | head -n 200
-          INDEX="$(find /tmp/ftc-deploy -type f -path '*/public/index.html' -print | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)"
+          echo "Package top level:"
+          ls -la /tmp/ftc-deploy
+          INDEX="$(find /tmp/ftc-deploy -type f -name index.html -print | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)"
           if [ -z "$INDEX" ]; then
-            echo "No public/index.html found in package."
+            echo "No index.html found in package."
+            find /tmp/ftc-deploy -maxdepth 3 -print | sort | head -n 200
             exit 1
           fi
-          SOURCE="$(dirname "$(dirname "$INDEX")")"
+          SOURCE="$(dirname "$INDEX")"
           echo "Source directory: $SOURCE"
           ls -la "$SOURCE"
-          ls -la "$SOURCE/public" | head -n 100
-          for f in wrangler.toml wrangler.json wrangler.jsonc README.md .gitignore; do
+          test -f "$SOURCE/index.html"
+          for f in wrangler.toml wrangler.json wrangler.jsonc README.md .gitignore .assetsignore _headers; do
             if [ -f "$f" ]; then cp "$f" /tmp/ftc-preserve/; fi
           done
+          if [ -d library ]; then cp -a library /tmp/ftc-preserve/library; fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$SOURCE"/. .
           rm -rf __MACOSX
@@ -54,13 +56,14 @@ jobs:
               if [ -f "/tmp/ftc-preserve/$f" ]; then cp "/tmp/ftc-preserve/$f" .; echo "Restored $f"; fi
             done
           fi
-          for f in README.md .gitignore; do
+          for f in README.md .gitignore .assetsignore _headers; do
             if [ ! -e "$f" ] && [ -f "/tmp/ftc-preserve/$f" ]; then cp "/tmp/ftc-preserve/$f" .; echo "Restored $f"; fi
           done
+          if [ ! -d library ] && [ -d /tmp/ftc-preserve/library ]; then cp -a /tmp/ftc-preserve/library library; echo "Restored library/"; fi
           rm -f "$PACKAGE" .github/workflows/deploy-ga4.yml
           rmdir .github/workflows .github 2>/dev/null || true
           echo "GA4 references in deployed files:"
-          grep -R -i -n -E 'googletagmanager|gtag' public | head -n 50 || echo "No googletagmanager/gtag reference found in public/."
+          grep -R -i -n -E 'googletagmanager|gtag' --include='*.html' --include='*.js' . | head -n 50 || echo "No googletagmanager/gtag reference found."
           ls -la
 
       - name: Commit deployed website
