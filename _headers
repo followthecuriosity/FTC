@@ -45,3 +45,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 # /ftc-audit-headers-2026-12-16
+
+# ftc-mobile-speed-2026-12-16: Early Hints preload
+/
+  Link: </assets/site.css?v=8008724c63>; rel=preload; as=style
+  Link: </assets/data-core.js?v=c323726b58>; rel=preload; as=script
+  Link: </assets/app.js?v=1ff6b5a4dc>; rel=preload; as=script
+# /ftc-mobile-speed-2026-12-16

@@ -24,7 +24,8 @@
    "verified": "2026-12-16",
    "chapters": 62,
    "file": "books/pride-and-prejudice.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "frankenstein",
@@ -39,7 +40,8 @@
    "verified": "2026-12-16",
    "chapters": 28,
    "file": "books/frankenstein.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "alice-in-wonderland",
@@ -54,7 +56,8 @@
    "verified": "2026-12-16",
    "chapters": 13,
    "file": "books/alice-in-wonderland.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "the-time-machine",
@@ -69,7 +72,8 @@
    "verified": "2026-12-16",
    "chapters": 6,
    "file": "books/the-time-machine.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "sherlock-holmes",
@@ -84,7 +88,8 @@
    "verified": "2026-12-16",
    "chapters": 18,
    "file": "books/sherlock-holmes.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "tale-of-two-cities",
@@ -99,7 +104,8 @@
    "verified": "2026-12-16",
    "chapters": 46,
    "file": "books/tale-of-two-cities.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "treasure-island",
@@ -114,7 +120,8 @@
    "verified": "2026-12-16",
    "chapters": 12,
    "file": "books/treasure-island.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "dracula",
@@ -129,7 +136,8 @@
    "verified": "2026-12-16",
    "chapters": 29,
    "file": "books/dracula.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "dorian-gray",
@@ -144,7 +152,8 @@
    "verified": "2026-12-16",
    "chapters": 21,
    "file": "books/dorian-gray.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "art-of-war",
@@ -159,7 +168,8 @@
    "verified": "2026-12-16",
    "chapters": 14,
    "file": "books/art-of-war.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "the-prince",
@@ -174,7 +184,8 @@
    "verified": "2026-12-16",
    "chapters": 27,
    "file": "books/the-prince.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "the-republic",
@@ -189,7 +200,8 @@
    "verified": "2026-12-16",
    "chapters": 12,
    "file": "books/the-republic.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "robinson-crusoe",
@@ -204,7 +216,8 @@
    "verified": "2026-12-16",
    "chapters": 21,
    "file": "books/robinson-crusoe.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "gullivers-travels",
@@ -219,7 +232,8 @@
    "verified": "2026-12-16",
    "chapters": 40,
    "file": "books/gullivers-travels.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "jungle-book",
@@ -234,7 +248,8 @@
    "verified": "2026-12-16",
    "chapters": 9,
    "file": "books/jungle-book.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "jekyll-hyde",
@@ -249,7 +264,8 @@
    "verified": "2026-12-16",
    "chapters": 5,
    "file": "books/jekyll-hyde.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "christmas-carol",
@@ -264,7 +280,8 @@
    "verified": "2026-12-16",
    "chapters": 5,
    "file": "books/christmas-carol.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "great-expectations",
@@ -279,7 +296,8 @@
    "verified": "2026-12-16",
    "chapters": 60,
    "file": "books/great-expectations.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "as-a-man-thinketh",
@@ -294,7 +312,8 @@
    "verified": "2026-12-16",
    "chapters": 2,
    "file": "books/as-a-man-thinketh.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   },
   {
    "id": "meditations",
@@ -309,7 +328,8 @@
    "verified": "2026-12-16",
    "chapters": 5,
    "file": "books/meditations.json",
-   "status": "complete"
+   "status": "complete",
+   "access": "free-complete"
   }
  ],
  "planned": [
@@ -336,5 +356,339 @@
    ],
    "status": "verification pending — full text added after source/translation check"
   }
- ]
+ ],
+ "crux": [
+  {
+   "id": "hawking",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "space",
+   "year": "1988",
+   "titleEn": "A Brief History of Time",
+   "titleUr": "وقت کی مختصر تاریخ",
+   "titleHi": "समय का संक्षिप्त इतिहास",
+   "author": {
+    "en": "Stephen Hawking",
+    "ur": "اسٹیفن ہاکنگ",
+    "hi": "स्टीफन हॉकिंग"
+   },
+   "intro": {
+    "en": "Hawking’s classic asks the biggest questions in the simplest language: Did time have a beginning? What is inside a black hole? Will the universe expand forever? It stayed on bestseller lists for years and brought cosmology to millions of ordinary readers — including, in Urdu translation, ours.",
+    "ur": "ہاکنگ کی یہ کلاسک کتاب سب سے بڑے سوال آسان ترین زبان میں پوچھتی ہے: کیا وقت کی ابتدا تھی؟ بلیک ہول کے اندر کیا ہے؟ کیا کائنات ہمیشہ پھیلتی رہے گی؟ یہ برسوں بیسٹ سیلر رہی اور کائناتیات کو لاکھوں عام قارئین تک لے گئی — اردو ترجمے میں ہمارے قارئین تک بھی۔",
+    "hi": "हॉकिंग का क्लासिक सबसे सरल भाषा में सबसे बड़ा सवाल पूछता है: क्या समय की शुरुआत हुई थी? ब्लैक होल के अंदर क्या है? क्या ब्रह्मांड का हमेशा के लिए विस्तार होगा? यह वर्षों तक बेस्टसेलर सूची में रहा और ब्रह्माण्ड विज्ञान को लाखों आम पाठकों तक पहुँचाया - जिनमें हमारा उर्दू अनुवाद भी शामिल है।"
+   },
+   "ideas": {
+    "en": [
+     "The Big Bang was the beginning of space and time themselves.",
+     "Black holes bend time and slowly radiate — Hawking radiation.",
+     "The arrow of time points from order to disorder.",
+     "A complete theory of everything is physics’ unfinished quest."
+    ],
+    "ur": [
+     "بگ بینگ خلا اور وقت دونوں کی ابتدا تھا۔",
+     "بلیک ہول وقت کو موڑتے ہیں اور آہستہ آہستہ شعاعیں خارج کرتے ہیں — ہاکنگ ریڈی ایشن۔",
+     "وقت کا تیر ترتیب سے بے ترتیبی کی طرف اشارہ کرتا ہے۔",
+     "ہر شے کا مکمل نظریہ طبیعیات کی ادھوری تلاش ہے۔"
+    ],
+    "hi": [
+     "बिग बैंग स्वयं अंतरिक्ष और समय की शुरुआत थी।",
+     "ब्लैक होल समय को मोड़ते हैं और धीरे-धीरे विकिरण करते हैं - हॉकिंग विकिरण।",
+     "समय का तीर व्यवस्था से अव्यवस्था की ओर इशारा करता है।",
+     "हर चीज़ का एक संपूर्ण सिद्धांत भौतिकी की अधूरी खोज है।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "sapiens",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "history",
+   "year": "2011",
+   "titleEn": "Sapiens: A Brief History of Humankind",
+   "titleUr": "بندہ بشر",
+   "titleHi": "सेपियंस: मानव जाति का संक्षिप्त इतिहास",
+   "author": {
+    "en": "Yuval Noah Harari",
+    "ur": "یووال نوح حراری",
+    "hi": "युवल नूह हरारी"
+   },
+   "intro": {
+    "en": "How did an unremarkable ape come to rule the Earth? Harari’s answer — shared stories — carries the reader through the Cognitive Revolution, farming, money, empires and science, in chapters that read like storytelling rather than textbook.",
+    "ur": "ایک عام سا جاندار زمین کا حاکم کیسے بنا؟ حراری کا جواب — مشترکہ کہانیاں — قاری کو ذہنی انقلاب، کاشت کاری، پیسے، سلطنتوں اور سائنس سے گزارتا ہے، ایسے ابواب میں جو درسی کتاب نہیں، کہانی لگتے ہیں۔",
+    "hi": "एक साधारण वानर पृथ्वी पर शासन करने कैसे आया? हरारी का उत्तर - साझा कहानियाँ - पाठक को संज्ञानात्मक क्रांति, खेती, पैसा, साम्राज्य और विज्ञान के माध्यम से ले जाता है, उन अध्यायों में जो पाठ्यपुस्तक के बजाय कहानी कहने की तरह पढ़ते हैं।"
+   },
+   "ideas": {
+    "en": [
+     "Shared fictions — money, nations, companies — let strangers cooperate.",
+     "Farming was history’s biggest fraud: wheat domesticated us.",
+     "Empires and money unified humankind long before globalisation.",
+     "Science advances by admitting ignorance, not claiming certainty."
+    ],
+    "ur": [
+     "مشترکہ تصورات — پیسہ، قومیں، کمپنیاں — اجنبیوں کو تعاون کرنے دیتے ہیں۔",
+     "کاشت کاری تاریخ کا سب سے بڑا دھوکا تھی: گندم نے ہمیں پالتو بنایا۔",
+     "سلطنتوں اور پیسے نے عالمگیریت سے بہت پہلے انسانیت کو جوڑ دیا۔",
+     "سائنس لاعلمی کے اعتراف سے آگے بڑھتی ہے، یقین کے دعوے سے نہیں۔"
+    ],
+    "hi": [
+     "साझा कल्पनाएँ - पैसा, राष्ट्र, कंपनियाँ - अजनबियों को सहयोग करने दें।",
+     "खेती इतिहास का सबसे बड़ा धोखा था: गेहूं ने हमें पालतू बनाया।",
+     "वैश्वीकरण से बहुत पहले ही साम्राज्यों और धन ने मानव जाति को एकीकृत कर दिया था।",
+     "विज्ञान अज्ञानता को स्वीकार करके आगे बढ़ता है, न कि निश्चितता का दावा करके।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "cosmos",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "space",
+   "year": "1980",
+   "titleEn": "Cosmos",
+   "titleUr": "کوسموس",
+   "titleHi": "कॉसमॉस",
+   "author": {
+    "en": "Carl Sagan",
+    "ur": "کارل ساگان",
+    "hi": "कार्ल सैगन"
+   },
+   "intro": {
+    "en": "Written alongside the legendary TV series, Cosmos sails from the Library of Alexandria to the edge of the galaxy. Sagan writes about science the way poets write about love — and Urdu readers have had the book in their own language for decades.",
+    "ur": "مشہور ٹی وی سلسلے کے ساتھ لکھی گئی ”کوسموس“ اسکندریہ کی لائبریری سے کہکشاں کے کنارے تک سفر کرتی ہے۔ ساگان سائنس پر ایسے لکھتے ہیں جیسے شاعر محبت پر — اور اردو قارئین کو یہ کتاب دہائیوں سے اپنی زبان میں میسر ہے۔",
+    "hi": "प्रसिद्ध टीवी श्रृंखला के साथ लिखी गई, कॉसमॉस अलेक्जेंड्रिया की लाइब्रेरी से आकाशगंगा के किनारे तक जाती है। सागन विज्ञान के बारे में उसी तरह लिखते हैं जैसे कवि प्रेम के बारे में लिखते हैं - और उर्दू पाठकों के पास दशकों से यह किताब उनकी अपनी भाषा में है।"
+   },
+   "ideas": {
+    "en": [
+     "We are made of star-stuff — the universe knowing itself.",
+     "Libraries are humanity’s memory and its time machine.",
+     "Science is a candle in the dark against superstition.",
+     "Earth is a pale blue dot — our only home, to be protected."
+    ],
+    "ur": [
+     "ہم ستاروں کے مادے سے بنے ہیں — کائنات خود کو جان رہی ہے۔",
+     "لائبریریاں انسانیت کی یادداشت اور اس کی ٹائم مشین ہیں۔",
+     "سائنس توہم پرستی کے اندھیرے میں ایک شمع ہے۔",
+     "زمین ایک ہلکا نیلا نقطہ ہے — ہمارا واحد گھر، حفاظت کے قابل۔"
+    ],
+    "hi": [
+     "हम तारा-वस्तु से बने हैं - ब्रह्मांड स्वयं को जानता है।",
+     "पुस्तकालय मानवता की स्मृति और उसकी टाइम मशीन हैं।",
+     "विज्ञान अंधविश्वास के खिलाफ अंधेरे में एक मोमबत्ती है।",
+     "पृथ्वी एक हल्का नीला बिंदु है - हमारा एकमात्र घर, जिसे संरक्षित किया जाना चाहिए।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "durant",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "history",
+   "year": "1935–1975",
+   "titleEn": "The Story of Civilization",
+   "titleUr": "تہذیب کی کہانی",
+   "titleHi": "सभ्यता की कहानी",
+   "author": {
+    "en": "Will Durant",
+    "ur": "ول ڈیورانٹ",
+    "hi": "विल ड्यूरेंट"
+   },
+   "intro": {
+    "en": "Will Durant’s eleven-volume history of civilisation — from our Oriental heritage through Greece, Rome, faith, renaissance and reason — is history written as literature. Yasir Jawad’s Urdu translation, “Tehzeeb ki Kahani”, has been bringing its volumes to Urdu readers one by one.",
+    "ur": "ول ڈیورانٹ کی گیارہ جلدوں پر مشتمل تہذیب کی تاریخ — مشرقی ورثے سے یونان، روم، ایمان، احیائے علوم اور عقلیت تک — ادب کی صورت میں لکھی گئی تاریخ ہے۔ یاسر جواد کا اردو ترجمہ ”تہذیب کی کہانی“ اس کی جلدیں ایک ایک کر کے اردو قارئین تک لا رہا ہے۔",
+    "hi": "विल डुरैंट का सभ्यता का ग्यारह-खंड का इतिहास - हमारी ओरिएंटल विरासत से लेकर ग्रीस, रोम, आस्था, पुनर्जागरण और कारण तक - साहित्य के रूप में लिखा गया इतिहास है। यासिर जवाद का उर्दू अनुवाद, \"तहज़ीब की कहानी\", एक-एक करके उर्दू पाठकों के लिए अपने संस्करण ला रहा है।"
+   },
+   "ideas": {
+    "en": [
+     "Civilisation is a stream with banks — history records the stream, not only its floods.",
+     "The East is where the story begins, not an afterthought.",
+     "Great ages balance faith, art, commerce and reason.",
+     "History teaches humility: every empire thought itself eternal."
+    ],
+    "ur": [
+     "تہذیب کناروں والی ندی ہے — تاریخ ندی کو لکھتی ہے، صرف سیلابوں کو نہیں۔",
+     "کہانی مشرق سے شروع ہوتی ہے، وہ بعد کا خیال نہیں۔",
+     "عظیم دور ایمان، فن، تجارت اور عقل میں توازن رکھتے ہیں۔",
+     "تاریخ عاجزی سکھاتی ہے: ہر سلطنت خود کو ابدی سمجھتی تھی۔"
+    ],
+    "hi": [
+     "सभ्यता एक ऐसी धारा है जिसके किनारे हैं - इतिहास धारा को दर्ज करता है, न कि केवल उसकी बाढ़ को।",
+     "पूर्व वह जगह है जहां कहानी शुरू होती है, कोई बाद का विचार नहीं।",
+     "महान युग आस्था, कला, वाणिज्य और तर्क को संतुलित करते हैं।",
+     "इतिहास विनम्रता सिखाता है: प्रत्येक साम्राज्य स्वयं को शाश्वत समझता था।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "alchemist",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "wonder",
+   "year": "1988",
+   "titleEn": "The Alchemist",
+   "titleUr": "کیمیاگر",
+   "titleHi": "कीमियागर",
+   "author": {
+    "en": "Paulo Coelho",
+    "ur": "پاؤلو کوئیلو",
+    "hi": "पाउलो कोएल्हो"
+   },
+   "intro": {
+    "en": "Santiago, a shepherd boy, dreams of treasure near the Egyptian pyramids and sets out across the desert. Coelho’s fable about following one’s “Personal Legend” became one of the most translated novels in history — in Urdu as “Keemiyagar”.",
+    "ur": "سینٹیاگو، ایک چرواہا لڑکا، مصری اہرام کے قریب خزانے کا خواب دیکھتا ہے اور صحرا کا سفر شروع کرتا ہے۔ اپنے ”ذاتی مقصد“ کی پیروی پر کوئیلو کی یہ تمثیل تاریخ کے سب سے زیادہ ترجمہ ہونے والے ناولوں میں سے ہے — اردو میں ”کیمیاگر“۔",
+    "hi": "सैंटियागो, एक चरवाहा लड़का, मिस्र के पिरामिडों के पास खजाने का सपना देखता है और रेगिस्तान के पार निकल जाता है। किसी के \"व्यक्तिगत किंवदंती\" का अनुसरण करने के बारे में कोएल्हो की कहानी इतिहास में सबसे अधिक अनुवादित उपन्यासों में से एक बन गई - उर्दू में \"कीमियागर\" के रूप में।"
+   },
+   "ideas": {
+    "en": [
+     "When you want something, the universe conspires to help you.",
+     "The treasure is often near where the journey began.",
+     "Fear of suffering is worse than suffering itself.",
+     "Listen to your heart; it knows the road."
+    ],
+    "ur": [
+     "جب تم کچھ چاہتے ہو تو کائنات تمہاری مدد کے لیے سازش کرتی ہے۔",
+     "خزانہ اکثر وہیں ہوتا ہے جہاں سے سفر شروع ہوا تھا۔",
+     "تکلیف کا خوف تکلیف سے بدتر ہوتا ہے۔",
+     "دل کی سنو؛ وہ راستہ جانتا ہے۔"
+    ],
+    "hi": [
+     "जब आप कुछ चाहते हैं, तो ब्रह्मांड आपकी मदद करने की साजिश रचता है।",
+     "ख़ज़ाना अक्सर वहीं पास होता है जहाँ से यात्रा शुरू हुई थी।",
+     "दुःख का डर दुःख से भी बदतर है।",
+     "अपने दिल की सुनो; यह सड़क जानता है."
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "life3",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "tech",
+   "year": "2017",
+   "titleEn": "Life 3.0: Being Human in the Age of Artificial Intelligence",
+   "titleUr": "لائف 3.0",
+   "titleHi": "लाइफ़ 3.0",
+   "author": {
+    "en": "Max Tegmark",
+    "ur": "میکس ٹیگ مارک",
+    "hi": "मैक्स टेगमार्क"
+   },
+   "intro": {
+    "en": "MIT physicist Max Tegmark asks what happens when machines out-think us — not in science fiction, but in the coming decades. A trending, essential read on AI: jobs, war, consciousness and how humanity keeps control of its own future.",
+    "ur": "ایم آئی ٹی کے طبیعیات دان میکس ٹیگ مارک پوچھتے ہیں کہ جب مشینیں ہم سے آگے سوچنے لگیں تو کیا ہوگا — سائنس فکشن میں نہیں، آنے والی دہائیوں میں۔ اے آئی پر ایک رجحان ساز اور لازمی کتاب: روزگار، جنگ، شعور اور انسان اپنے مستقبل پر قابو کیسے رکھے۔",
+    "hi": "एमआईटी के भौतिक विज्ञानी मैक्स टेगमार्क पूछते हैं कि क्या होता है जब मशीनें हमसे आगे निकल जाती हैं - विज्ञान कथा में नहीं, बल्कि आने वाले दशकों में। एआई पर एक ट्रेंडिंग, आवश्यक पाठ: नौकरियां, युद्ध, चेतना और कैसे मानवता अपने भविष्य पर नियंत्रण रखती है।"
+   },
+   "ideas": {
+    "en": [
+     "Life 1.0 evolves, Life 2.0 learns, Life 3.0 designs itself.",
+     "AI safety is an engineering problem we must solve before superintelligence.",
+     "The goal is not to fear AI but to steer it toward human flourishing.",
+     "Consciousness may be the universe’s way of experiencing itself."
+    ],
+    "ur": [
+     "لائف 1.0 ارتقا کرتی ہے، 2.0 سیکھتی ہے، 3.0 خود کو ڈیزائن کرتی ہے۔",
+     "اے آئی کی حفاظت وہ مسئلہ ہے جو فوق الذہانت سے پہلے حل کرنا ہوگا۔",
+     "مقصد اے آئی سے ڈرنا نہیں، اسے انسانی فلاح کی طرف موڑنا ہے۔",
+     "شعور شاید کائنات کا خود کو محسوس کرنے کا طریقہ ہے۔"
+    ],
+    "hi": [
+     "जीवन 1.0 विकसित होता है, जीवन 2.0 सीखता है, जीवन 3.0 स्वयं को डिज़ाइन करता है।",
+     "एआई सुरक्षा एक इंजीनियरिंग समस्या है जिसे हमें अधीक्षण से पहले हल करना होगा।",
+     "लक्ष्य एआई से डरना नहीं है बल्कि इसे मानव उत्कर्ष की ओर ले जाना है।",
+     "चेतना ब्रह्मांड का स्वयं को अनुभव करने का तरीका हो सकता है।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "comingwave",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "tech",
+   "year": "2023",
+   "titleEn": "The Coming Wave",
+   "titleUr": "آنے والی لہر",
+   "titleHi": "आने वाली लहर",
+   "author": {
+    "en": "Mustafa Suleyman",
+    "ur": "مصطفیٰ سلیمان",
+    "hi": "मुस्तफा सुलेमान"
+   },
+   "intro": {
+    "en": "The co-founder of DeepMind warns that AI and synthetic biology are a wave that cannot be stopped — only contained. One of the most discussed technology books of recent years, written from inside the industry building the future.",
+    "ur": "ڈیپ مائنڈ کے شریک بانی خبردار کرتے ہیں کہ اے آئی اور مصنوعی حیاتیات ایک ایسی لہر ہے جسے روکا نہیں جا سکتا — صرف قابو میں رکھا جا سکتا ہے۔ حالیہ برسوں کی سب سے زیادہ زیرِ بحث ٹیکنالوجی کتابوں میں سے ایک، مستقبل بنانے والی صنعت کے اندر سے لکھی گئی۔",
+    "hi": "डीपमाइंड के सह-संस्थापक ने चेतावनी दी है कि एआई और सिंथेटिक जीव विज्ञान एक लहर है जिसे रोका नहीं जा सकता - केवल नियंत्रित किया जा सकता है। हाल के वर्षों की सबसे चर्चित प्रौद्योगिकी पुस्तकों में से एक, जो भविष्य का निर्माण करने वाले उद्योग के अंदर से लिखी गई है।"
+   },
+   "ideas": {
+    "en": [
+     "Powerful technology spreads faster than our ability to govern it.",
+     "Containment — technical, legal, cultural — is the task of the age.",
+     "AI will put a chief-of-staff-level assistant in everyone’s pocket.",
+     "Refusing the wave is not an option; shaping it is."
+    ],
+    "ur": [
+     "طاقتور ٹیکنالوجی ہمارے اسے قابو کرنے کی صلاحیت سے تیز پھیلتی ہے۔",
+     "قابو — تکنیکی، قانونی، ثقافتی — اس دور کا کام ہے۔",
+     "اے آئی ہر کسی کی جیب میں اعلیٰ معاون رکھ دے گا۔",
+     "لہر سے انکار ممکن نہیں؛ اسے شکل دینا ممکن ہے۔"
+    ],
+    "hi": [
+     "शक्तिशाली प्रौद्योगिकी इसे नियंत्रित करने की हमारी क्षमता से अधिक तेजी से फैलती है।",
+     "रोकथाम - तकनीकी, कानूनी, सांस्कृतिक - युग का कार्य है।",
+     "एआई हर किसी की जेब में चीफ-ऑफ-स्टाफ-स्तर का सहायक रखेगा।",
+     "लहर को अस्वीकार करना कोई विकल्प नहीं है; इसे आकार देना है."
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  },
+  {
+   "id": "chipwar",
+   "access": "crux",
+   "status": "crux-overview",
+   "category": "tech",
+   "year": "2022",
+   "titleEn": "Chip War: The Fight for the World’s Most Critical Technology",
+   "titleUr": "چپ وار",
+   "titleHi": "चिप वॉर",
+   "author": {
+    "en": "Chris Miller",
+    "ur": "کرس ملر",
+    "hi": "क्रिस मिलर"
+   },
+   "intro": {
+    "en": "Semiconductor chips run everything — phones, cars, missiles, AI. Chris Miller tells how a handful of companies and countries came to control them, and why the contest over chips now shapes world politics. A trending technology book that reads like a thriller.",
+    "ur": "سیمی کنڈکٹر چپس سب کچھ چلاتی ہیں — فون، گاڑیاں، میزائل، اے آئی۔ کرس ملر بتاتے ہیں کہ چند کمپنیاں اور ملک ان پر قابض کیسے ہوئے، اور چپس کی دوڑ اب عالمی سیاست کو کیسے شکل دیتی ہے۔ ایک رجحان ساز ٹیکنالوجی کتاب جو سنسنی خیز ناول جیسی پڑھی جاتی ہے۔",
+    "hi": "सेमीकंडक्टर चिप्स सब कुछ चलाते हैं - फोन, कार, मिसाइल, एआई। क्रिस मिलर बताते हैं कि कैसे मुट्ठी भर कंपनियों और देशों ने उन पर नियंत्रण कर लिया और क्यों चिप्स पर प्रतिस्पर्धा अब विश्व राजनीति को आकार देती है। एक ट्रेंडिंग टेक्नोलॉजी किताब जो एक थ्रिलर की तरह पढ़ती है।"
+   },
+   "ideas": {
+    "en": [
+     "Chips are the oil of the digital age — and far more concentrated.",
+     "One company, TSMC, makes most of the world’s advanced chips.",
+     "Export controls have made semiconductors a weapon of statecraft.",
+     "Whoever leads in chips leads in AI and modern warfare."
+    ],
+    "ur": [
+     "چپس ڈیجیٹل دور کا تیل ہیں — اور کہیں زیادہ محدود ہاتھوں میں۔",
+     "ایک کمپنی، ٹی ایس ایم سی، دنیا کی اکثر جدید چپس بناتی ہے۔",
+     "برآمدی پابندیوں نے سیمی کنڈکٹرز کو ریاستی ہتھیار بنا دیا ہے۔",
+     "جو چپس میں آگے ہے وہ اے آئی اور جدید جنگ میں آگے ہے۔"
+    ],
+    "hi": [
+     "चिप्स डिजिटल युग का तेल हैं - और कहीं अधिक केंद्रित।",
+     "एक कंपनी, टीएसएमसी, दुनिया के अधिकांश उन्नत चिप्स बनाती है।",
+     "निर्यात नियंत्रण ने अर्धचालकों को शासन कला का हथियार बना दिया है।",
+     "जो कोई भी चिप्स में नेतृत्व करता है वह एआई और आधुनिक युद्ध में अग्रणी होता है।"
+    ]
+   },
+   "note": "Paid/copyrighted book: own-words crux overview only, full text not reproduced."
+  }
+ ],
+ "access": {
+  "free-complete": "Complete book, free to read on site",
+  "crux": "Paid/copyrighted book: clear crux overview in our own words"
+ }
 }
