@@ -27,24 +27,41 @@ jobs:
         run: |
           set -euo pipefail
           PACKAGE="ftc-website-cloudflare-ga4-20261216.zip"
-          test -f "$PACKAGE"
-          rm -rf /tmp/ftc-deploy
-          mkdir -p /tmp/ftc-deploy
+          ls -l "$PACKAGE"
+          rm -rf /tmp/ftc-deploy /tmp/ftc-preserve
+          mkdir -p /tmp/ftc-deploy /tmp/ftc-preserve
           unzip -q "$PACKAGE" -d /tmp/ftc-deploy
-          SOURCE="/tmp/ftc-deploy"
-          if [ ! -f "$SOURCE/wrangler.toml" ]; then
-            FOUND="$(find /tmp/ftc-deploy -mindepth 2 -maxdepth 3 -name wrangler.toml -print -quit)"
-            test -n "$FOUND"
-            SOURCE="$(dirname "$FOUND")"
+          echo "Package contents (max depth 4):"
+          find /tmp/ftc-deploy -maxdepth 4 -print | sort | head -n 200
+          INDEX="$(find /tmp/ftc-deploy -type f -path '*/public/index.html' -print | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)"
+          if [ -z "$INDEX" ]; then
+            echo "No public/index.html found in package."
+            exit 1
           fi
-          test -f "$SOURCE/wrangler.toml"
-          test -f "$SOURCE/public/index.html"
-          test -f "$SOURCE/public/styles.css"
-          test -f "$SOURCE/public/script.js"
+          SOURCE="$(dirname "$(dirname "$INDEX")")"
+          echo "Source directory: $SOURCE"
+          ls -la "$SOURCE"
+          ls -la "$SOURCE/public" | head -n 100
+          for f in wrangler.toml wrangler.json wrangler.jsonc README.md .gitignore; do
+            if [ -f "$f" ]; then cp "$f" /tmp/ftc-preserve/; fi
+          done
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$SOURCE"/. .
+          rm -rf __MACOSX
+          find . -name .DS_Store -delete
+          if ! ls wrangler.toml wrangler.json wrangler.jsonc >/dev/null 2>&1; then
+            for f in wrangler.toml wrangler.json wrangler.jsonc; do
+              if [ -f "/tmp/ftc-preserve/$f" ]; then cp "/tmp/ftc-preserve/$f" .; echo "Restored $f"; fi
+            done
+          fi
+          for f in README.md .gitignore; do
+            if [ ! -e "$f" ] && [ -f "/tmp/ftc-preserve/$f" ]; then cp "/tmp/ftc-preserve/$f" .; echo "Restored $f"; fi
+          done
           rm -f "$PACKAGE" .github/workflows/deploy-ga4.yml
           rmdir .github/workflows .github 2>/dev/null || true
+          echo "GA4 references in deployed files:"
+          grep -R -i -n -E 'googletagmanager|gtag' public | head -n 50 || echo "No googletagmanager/gtag reference found in public/."
+          ls -la
 
       - name: Commit deployed website
         shell: bash
@@ -53,6 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git status --short
           if git diff --cached --quiet; then
             echo "No changes to deploy."
             exit 0
