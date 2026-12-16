@@ -1,0 +1,51 @@
+name: Deploy global audience
+
+on:
+  push:
+    paths:
+      - ".github/workflows/deploy-global-audience.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-global-audience
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Replace site files from package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACKAGE="ftc-website-cloudflare-global-audience-20261216.zip"
+          test -f "$PACKAGE"
+          rm -rf .deploy-package
+          mkdir .deploy-package
+          unzip -q "$PACKAGE" -d .deploy-package
+          SOURCE_DIR=".deploy-package"
+          if [ ! -f "$SOURCE_DIR/index.html" ]; then
+            SOURCE_DIR="$(find .deploy-package -mindepth 2 -maxdepth 2 -name index.html -print -quit | xargs -r dirname)"
+          fi
+          test -n "$SOURCE_DIR"
+          test -f "$SOURCE_DIR/index.html"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name .deploy-package ! -name "$PACKAGE" -exec rm -rf {} +
+          cp -a "$SOURCE_DIR"/. .
+          rm -rf .deploy-package "$PACKAGE" .github/workflows/deploy-global-audience.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy global audience website"
+          git push origin HEAD:main
