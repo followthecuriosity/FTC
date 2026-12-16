@@ -1,0 +1,19 @@
+name: Deploy books
+on:
+  push:
+    paths: ['.github/workflows/deploy-books.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o ftc-website-cloudflare-books-20261216.zip
+          rm ftc-website-cloudflare-books-20261216.zip .github/workflows/deploy-books.yml
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Deploy books package"
+          git push
