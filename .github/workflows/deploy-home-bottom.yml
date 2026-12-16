@@ -1,0 +1,23 @@
+name: Deploy home bottom
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-home-bottom.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack package
+        run: |
+          unzip -o ftc-website-cloudflare-home-bottom-20261216.zip
+          rm ftc-website-cloudflare-home-bottom-20261216.zip .github/workflows/deploy-home-bottom.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy home bottom package"
+          git push
