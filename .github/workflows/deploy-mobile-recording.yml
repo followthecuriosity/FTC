@@ -22,10 +22,13 @@ jobs:
       - name: Extract deployment package
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           PACKAGE="ftc-website-cloudflare-mobile-recording-20261217.zip"
+          ls -lh "$PACKAGE"
+          unzip -l "$PACKAGE" | head -200
           WORK_DIR="$(mktemp -d)"
           unzip -q "$PACKAGE" -d "$WORK_DIR"
+          find "$WORK_DIR" -maxdepth 2 | sort | head -200
 
           if [ -f "$WORK_DIR/index.html" ]; then
             SOURCE_DIR="$WORK_DIR"
@@ -33,15 +36,17 @@ jobs:
             mapfile -t INDEX_FILES < <(find "$WORK_DIR" -mindepth 2 -maxdepth 3 -name index.html -type f)
             if [ "${#INDEX_FILES[@]}" -ne 1 ]; then
               echo "Expected exactly one nested index.html, found ${#INDEX_FILES[@]}"
-              find "$WORK_DIR" -maxdepth 3 -type f | sort | head -100
               exit 1
             fi
             SOURCE_DIR="$(dirname "${INDEX_FILES[0]}")"
           fi
 
+          echo "SOURCE_DIR=$SOURCE_DIR"
+          ls -la "$SOURCE_DIR"
           test -f "$SOURCE_DIR/index.html"
           test -f "$SOURCE_DIR/wrangler.jsonc"
           test -f "$SOURCE_DIR/package.json"
+          cat "$SOURCE_DIR/wrangler.jsonc"
           grep -q 'followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
           grep -q 'www.followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
 
