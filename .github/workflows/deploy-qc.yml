@@ -1,0 +1,44 @@
+name: Deploy QC package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ftc-website-cloudflare-qc-20261216.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract QC package and commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="ftc-website-cloudflare-qc-20261216.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/pkg
+          mkdir -p /tmp/pkg
+          unzip -q "$ZIP" -d /tmp/pkg
+          echo "Package contents:"
+          find /tmp/pkg -maxdepth 2 -print | sort
+          SRC="/tmp/pkg"
+          entries=$(find /tmp/pkg -mindepth 1 -maxdepth 1 ! -name '__MACOSX' | wc -l)
+          dirs=$(find /tmp/pkg -mindepth 1 -maxdepth 1 -type d ! -name '__MACOSX' | wc -l)
+          if [ "$entries" -eq 1 ] && [ "$dirs" -eq 1 ]; then
+            SRC=$(find /tmp/pkg -mindepth 1 -maxdepth 1 -type d ! -name '__MACOSX')
+          fi
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='__MACOSX/' --exclude='.DS_Store' --exclude="$ZIP" "$SRC"/ ./
+          rm -f "$ZIP" .github/workflows/deploy-qc.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Deploy QC package"
+          git push
