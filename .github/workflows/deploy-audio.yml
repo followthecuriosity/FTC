@@ -1,0 +1,39 @@
+name: deploy-audio
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-audio.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unpack audio fix package, preserve CNAME
+        run: |
+          set -e
+          PKG=ftc-website-audio-fix-20261217.zip
+          test -f "$PKG"
+          cp CNAME /tmp/CNAME.bak
+          mkdir -p /tmp/pkg
+          unzip -q -o "$PKG" -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/index.html" ]; then
+            inner=$(find /tmp/pkg -maxdepth 2 -name index.html | head -1)
+            SRC=$(dirname "$inner")
+          fi
+          test -f "$SRC/index.html"
+          count=$(find "$SRC" -type f | wc -l)
+          echo "package files: $count"
+          test "$count" -gt 50
+          rsync -a --delete --exclude '.git' --exclude '.github/workflows/deploy-audio.yml' --exclude 'CNAME' --exclude "$PKG" "$SRC"/ ./
+          cp /tmp/CNAME.bak CNAME
+          rm -f "$PKG" .github/workflows/deploy-audio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy FTC website audio fix package" || echo "no changes"
+          git push origin HEAD:main
