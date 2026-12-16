@@ -15,9 +15,9 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{books=d.books;
  render();cont();});
 function filter(c,el){cat=c=='All'?null:c;document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render()}
 function render(){let p=prog();grid.innerHTML=books.filter(b=>!cat||b.category==cat).map(b=>`<div class="card"><div class="cover">${b.title}</div><h3>${b.title}</h3><p>${b.author} · ${b.year}</p><p class="muted">${b.category} · ${b.language} · ${b.chapters} chapters · Complete free book</p>${p[b.id]?`<p>${Math.round(p[b.id].percent||0)}% read</p>`:''}<button onclick="openBook('${b.id}')">${p[b.id]?'Continue reading':'Read free'}</button></div>`).join('')||'<p>No complete books in this category yet — see verification list below.</p>'}
-function cont(){let p=prog(),ids=Object.keys(p).sort((a,b)=>p[b].updated-p[a].updated);continue.innerHTML=ids.length?'<h2>Continue where you left off</h2>'+ids.slice(0,4).map(id=>{let b=books.find(x=>x.id==id);return b?`<div class="card"><b>${b.title}</b> — ${Math.round(p[id].percent||0)}% <button onclick="openBook('${id}')">Resume</button></div>`:''}).join(''):''}
+function cont(){let p=prog(),ids=Object.keys(p).sort((a,b)=>p[b].updated-p[a].updated);document.getElementById('continue').innerHTML=ids.length?'<h2>Continue where you left off</h2>'+ids.slice(0,4).map(id=>{let b=books.find(x=>x.id==id);return b?`<div class="card"><b>${b.title}</b> — ${Math.round(p[id].percent||0)}% <button onclick="openBook('${id}')">Resume</button></div>`:''}).join(''):''}
 async function openBook(id){let b=books.find(x=>x.id==id);cur=await(await fetch(b.file)).json();let p=prog()[id]||{};ci=p.chapter||0;
- grid.hidden=chips.hidden=planned.hidden=continue.hidden=true;reader.hidden=false;
+ grid.hidden=chips.hidden=planned.hidden=document.getElementById('continue').hidden=true;reader.hidden=false;
  chap.innerHTML=cur.chapters.map((c,i)=>`<option value="${i}">${c.title}</option>`).join('');chap.onchange=()=>show(+chap.value,0);
  show(ci,p.scroll||0)}
 function show(i,scroll){ci=Math.max(0,Math.min(i,cur.chapters.length-1));chap.value=ci;let c=cur.chapters[ci];
@@ -29,5 +29,5 @@ function update(){if(!cur)return;let max=document.body.scrollHeight-innerHeight,
 addEventListener('scroll',()=>{if(cur&&!reader.hidden)update()},{passive:true});
 function next(){show(ci+1,0)}function prev(){show(ci-1,0)}
 function font(d){let s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;document.documentElement.style.setProperty('--fs',(s+d*2)+'px')}
-function closeBook(){cur=null;reader.hidden=true;grid.hidden=chips.hidden=planned.hidden=continue.hidden=false;render();cont();scrollTo(0,0)}
+function closeBook(){cur=null;reader.hidden=true;grid.hidden=chips.hidden=planned.hidden=document.getElementById('continue').hidden=false;render();cont();scrollTo(0,0)}
 </script></body></html>
