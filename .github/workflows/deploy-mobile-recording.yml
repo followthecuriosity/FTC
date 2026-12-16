@@ -1,0 +1,70 @@
+name: Deploy mobile recording
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/deploy-mobile-recording.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract deployment package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACKAGE="ftc-website-cloudflare-mobile-recording-20261217.zip"
+          WORK_DIR="$(mktemp -d)"
+          unzip -q "$PACKAGE" -d "$WORK_DIR"
+
+          if [ -f "$WORK_DIR/index.html" ]; then
+            SOURCE_DIR="$WORK_DIR"
+          else
+            mapfile -t INDEX_FILES < <(find "$WORK_DIR" -mindepth 2 -maxdepth 3 -name index.html -type f)
+            if [ "${#INDEX_FILES[@]}" -ne 1 ]; then
+              echo "Expected exactly one nested index.html, found ${#INDEX_FILES[@]}"
+              find "$WORK_DIR" -maxdepth 3 -type f | sort | head -100
+              exit 1
+            fi
+            SOURCE_DIR="$(dirname "${INDEX_FILES[0]}")"
+          fi
+
+          test -f "$SOURCE_DIR/index.html"
+          test -f "$SOURCE_DIR/wrangler.jsonc"
+          test -f "$SOURCE_DIR/package.json"
+          grep -q 'followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
+          grep -q 'www.followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
+
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            "$SOURCE_DIR/" ./
+
+          rm -f "$PACKAGE"
+          rm -f ".github/workflows/deploy-mobile-recording.yml"
+          rmdir ".github/workflows" 2>/dev/null || true
+          rmdir ".github" 2>/dev/null || true
+
+      - name: Commit deployed website
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Deploy mobile recording website"
+          git push origin HEAD:main
