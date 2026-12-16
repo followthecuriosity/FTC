@@ -38,20 +38,13 @@ jobs:
             SOURCE_DIR="$(dirname "${INDEX_FILES[0]}")"
           fi
 
-          ls -la "$SOURCE_DIR"
           test -f "$SOURCE_DIR/index.html"
           test -f "$SOURCE_DIR/wrangler.jsonc"
-          cat "$SOURCE_DIR/wrangler.jsonc"
-          grep -q 'followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
-          grep -q 'www.followthecuriosity.com' "$SOURCE_DIR/wrangler.jsonc"
+          grep -q '"name": "ftc"' "$SOURCE_DIR/wrangler.jsonc"
 
           rsync -a --delete \
             --exclude='.git/' \
             --exclude='.github/' \
-            --exclude='README.md' \
-            --exclude='package.json' \
-            --exclude='.gitignore' \
-            --exclude='.assetsignore' \
             "$SOURCE_DIR/" ./
 
           rm -f "$PACKAGE"
