@@ -6561,7 +6561,7 @@ function speakListenChunk(token,attempt){
   if(listenState.voice)u.voice=listenState.voice;
   u.rate=Math.min(4,listenState.rate*listenState.speed);
   u.pitch=listenState.pitch;
-  listenState.current=u; /* keep a reference: Chrome drops unreferenced utterances */
+  listenState.current=u; var myAttempt=listenState.attempt;
   var advanced=false;
   function next(){
     if(advanced||token!==listenState.token)return;
@@ -6574,7 +6574,17 @@ function speakListenChunk(token,attempt){
   }
   u.onend=next;
   u.onerror=function(e){
-    if(e&&(e.error==='interrupted'||e.error==='canceled'))return;
+    if(e&&(e.error==='interrupted'||e.error==='canceled')){
+      /* Mobile TTS sometimes cancels spuriously; retry same chunk once
+         instead of stalling forever. Token/attempt guards stop loops
+         after stop/speed-change cancels. */
+      if(token===listenState.token&&listenState.playing&&!listenState.paused
+         &&!advanced&&listenState.attempt===myAttempt){
+        advanced=true;
+        setTimeout(function(){speakListenChunk(token);},250);
+      }
+      return;
+    }
     /* The chosen voice cannot speak this language (the usual desktop case:
        no Urdu voice). Do not go silent or skip the sentence: fall back to
        the next nearby voice, convert the Urdu text for it, and retry the
@@ -6595,21 +6605,34 @@ function speakListenChunk(token,attempt){
     }
     next();
   };
+  u.onstart=function(){listenState.startedAt=Date.now();};
+  var wd=setTimeout(function(){
+    if(advanced||token!==listenState.token||myAttempt!==listenState.attempt
+       ||listenState.paused||!listenState.playing)return;
+    window.speechSynthesis.cancel();next();
+  },Math.max(20000,(chunk.text.length*130)/(listenState.rate*listenState.speed)+10000));
+  var _next=next;next=function(){clearTimeout(wd);_next();};
+  u.onend=next;
   listenBtnLabel();
+  if(window.speechSynthesis.paused)window.speechSynthesis.resume();
   window.speechSynthesis.speak(u);
 }
 function toggleListen(id){
-  if(!window.speechSynthesis)return;
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+    var lb=document.getElementById('listenBtn');
+    if(lb)lb.innerHTML=P('Audio not supported on this browser','اس براؤزر میں آڈیو نہیں چلتی','इस ब्राउज़र में ऑडियो नहीं चलता');
+    return;
+  }
   if(listenState.id===id&&listenState.playing){
-    listenState.playing=false;listenState.paused=true;
-    window.speechSynthesis.pause();
+    listenState.playing=false;listenState.paused=true;listenState.waiting=true;
+    window.speechSynthesis.cancel();
     listenBtnLabel();
     return;
   }
   if(listenState.id===id&&listenState.paused){
     listenState.paused=false;listenState.playing=true;
-    window.speechSynthesis.resume();
     listenBtnLabel();
+    speakListenChunk(listenState.token);return;
     if(listenState.waiting){speakListenChunk(listenState.token);return;}
     /* Chrome sometimes drops the paused utterance entirely; if nothing is
        speaking shortly after resume, restart the current chunk. */
@@ -6636,7 +6659,7 @@ function toggleListen(id){
   listenBtnLabel();
   /* Keep-alive against Chrome's fifteen-second auto-pause on desktop. */
   listenState.keepAlive=setInterval(function(){
-    if(listenState.playing&&!listenState.paused&&window.speechSynthesis.speaking)
+    if(listenState.playing&&!listenState.paused&&window.speechSynthesis.paused)
       window.speechSynthesis.resume();
   },5000);
   var token=listenState.token;
@@ -6644,10 +6667,17 @@ function toggleListen(id){
   function startSpeaking(){
     if(started||token!==listenState.token)return;
     started=true;
-    /* A short gap after cancel() stops Chrome swallowing the first chunk. */
-    setTimeout(function(){speakListenChunk(token);},80);
+    /* Speak synchronously inside the tap: mobile browsers block or drop
+       speech started from a timer after the user gesture. */
+    speakListenChunk(token);
   }
-  if(chooseListenVoice()){
+  chooseListenVoice();
+  if(true){
+    /* Start now even if the voice list is empty; pick a voice for later
+       chunks when voiceschanged fires. Waiting 1.5s killed mobile audio. */
+    if(window.speechSynthesis.addEventListener)
+      window.speechSynthesis.addEventListener('voiceschanged',function(){
+        if(!listenState.voice)chooseListenVoice();});
     startSpeaking();
   }else{
     /* Voice list not loaded yet (common on desktop Chrome): wait for it
@@ -7014,6 +7044,7 @@ function buildIndex(){
         hay:norm([d.label&&d.label.en,d.label&&d.label.ur,d.q].join(' '))});
     });
   });
+  [{"id": "pride-and-prejudice", "title": "Pride and Prejudice", "author": "Jane Austen", "category": "English Literature"}, {"id": "frankenstein", "title": "Frankenstein", "author": "Mary Shelley", "category": "Science & Tech"}, {"id": "alice-in-wonderland", "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "category": "Children & Family"}, {"id": "the-time-machine", "title": "The Time Machine", "author": "H. G. Wells", "category": "Science & Tech"}, {"id": "sherlock-holmes", "title": "The Adventures of Sherlock Holmes", "author": "Arthur Conan Doyle", "category": "English Literature"}, {"id": "tale-of-two-cities", "title": "A Tale of Two Cities", "author": "Charles Dickens", "category": "History"}, {"id": "treasure-island", "title": "Treasure Island", "author": "R. L. Stevenson", "category": "English Literature"}, {"id": "dracula", "title": "Dracula", "author": "Bram Stoker", "category": "English Literature"}, {"id": "dorian-gray", "title": "The Picture of Dorian Gray", "author": "Oscar Wilde", "category": "Philosophy"}, {"id": "art-of-war", "title": "The Art of War", "author": "Sun Tzu", "category": "History"}, {"id": "the-prince", "title": "The Prince", "author": "Niccolò Machiavelli", "category": "Philosophy"}, {"id": "the-republic", "title": "The Republic", "author": "Plato", "category": "Philosophy"}, {"id": "robinson-crusoe", "title": "Robinson Crusoe", "author": "Daniel Defoe", "category": "English Literature"}, {"id": "gullivers-travels", "title": "Gulliver's Travels", "author": "Jonathan Swift", "category": "English Literature"}, {"id": "jungle-book", "title": "The Jungle Book", "author": "Rudyard Kipling", "category": "Children & Family"}, {"id": "jekyll-hyde", "title": "Strange Case of Dr Jekyll and Mr Hyde", "author": "R. L. Stevenson", "category": "Science & Tech"}, {"id": "christmas-carol", "title": "A Christmas Carol", "author": "Charles Dickens", "category": "Children & Family"}, {"id": "great-expectations", "title": "Great Expectations", "author": "Charles Dickens", "category": "English Literature"}, {"id": "as-a-man-thinketh", "title": "As a Man Thinketh", "author": "James Allen", "category": "Self-Improvement"}, {"id": "meditations", "title": "Meditations", "author": "Marcus Aurelius", "category": "Philosophy"}].forEach(function(b){idx.push({kind:'book',lib:true,id:b.id,title:b.title,hay:norm(['book books kitab kitaab library complete free read',b.title,b.author,b.category].join(' '))});});
   idx.push({kind:'category',goto:'books',title:'Library / Books',
     hay:'library books book kitab kitaab لائبریری کتابیں किताबें पुस्तकालय'});
   return idx;
@@ -7060,6 +7091,7 @@ function choose(it){
   box.hidden=true;input.blur();
   if(!it)return;
   if(it.kind==='article'&&window.openArticle){openArticle(it.id);return;}
+  if(it.lib){location.href='/library/#'+it.id;return;}
   if(it.kind==='book'&&window.openBook){openBook(it.id);return;}
   if(it.goto==='books'){var el=document.getElementById('books');if(el)el.scrollIntoView({behavior:'smooth'});return;}
   if(it.desk&&window.renderCards){
@@ -7092,6 +7124,15 @@ document.addEventListener('click',function(e){
   if(!e.target.closest('.top-search'))box.hidden=true;
 });
 })();
+</script>
+<script>
+(function(){var s=document.getElementById('books');if(!s||document.getElementById('libBanner'))return;
+var d=document.createElement('div');d.id='libBanner';
+d.style.cssText='margin:18px 0;padding:20px;border-radius:18px;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899);color:#fff';
+d.innerHTML='<h3 style="margin:0 0 6px">20 Complete Free Books</h3>'
+ +'<p style="margin:0 0 12px">Pride and Prejudice, Frankenstein, Sherlock Holmes, Dracula and more — read complete books free, by category, and resume where you left off.</p>'
+ +'<a href="/library/" style="display:inline-block;background:#fff;color:#111;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">Open the Library \u2192</a>';
+var head=s.querySelector('.sec-head');if(head&&head.nextSibling)s.insertBefore(d,head.nextSibling);else s.prepend(d);})();
 </script>
 </body>
 </html>
