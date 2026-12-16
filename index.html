@@ -1885,6 +1885,24 @@ p,h1,h2,h3,h4,span,a,button,li{overflow-wrap:break-word;word-break:normal}
   .lead-card{aspect-ratio:4/4.1}
   .lead-body h1{font-size:1.45rem}
 }
+
+/* subcategory menu must hide after selection (hover/focus-within kept it open) */
+.nav-item.nav-suppress .nav-menu{display:none!important;animation:none!important}
+.topbar .top-search{position:relative}
+.search-suggest{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:min(340px,86vw);max-width:86vw;
+  background:var(--surface,#0d1430);color:var(--ink,#fff);border:1px solid var(--line,rgba(255,255,255,.18));
+  border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.45);overflow:hidden;z-index:999;text-align:start}
+.search-suggest[hidden]{display:none!important}
+.search-suggest button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:start;background:none;border:0;
+  border-bottom:1px solid var(--line,rgba(255,255,255,.1));color:inherit;padding:10px 14px;cursor:pointer;font:inherit}
+.search-suggest button:last-child{border-bottom:0}
+.search-suggest button:hover,.search-suggest button.active{background:rgba(139,92,246,.18)}
+.search-suggest .ss-kind{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.search-suggest .ss-title{font-size:.92rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+html[lang="ur"] .search-suggest .ss-title,html[lang="ur"] .search-suggest .ss-kind{
+  font-family:'Noto Nastaliq Urdu',serif;letter-spacing:normal!important;line-height:2}
+html[lang="hi"] .search-suggest .ss-title{line-height:1.7}
+.search-suggest .ss-empty{padding:12px 14px;font-size:.9rem;opacity:.85}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Follow the Curiosity","alternateName":"Jahan Sawal Le Jaye","url":"https://followthecuriosity.com/","inLanguage":["en","ur","hi"],"publisher":{"@type":"Organization","name":"Follow the Curiosity","url":"https://followthecuriosity.com/","logo":"https://followthecuriosity.com/assets/icon-512.png","sameAs":["https://www.youtube.com/@followthecuriosity"]}}</script>
 <link rel="alternate" hreflang="en" href="https://followthecuriosity.com/?lang=en"><link rel="alternate" hreflang="ur" href="https://followthecuriosity.com/?lang=ur"><link rel="alternate" hreflang="hi" href="https://followthecuriosity.com/?lang=hi"><link rel="alternate" hreflang="x-default" href="https://followthecuriosity.com/"><meta name="twitter:card" content="summary_large_image"><link rel="dns-prefetch" href="https://www.youtube.com"><link rel="dns-prefetch" href="https://i.ytimg.com">
@@ -6952,6 +6970,128 @@ new MutationObserver(function(){fix();}).observe(document.documentElement,{child
  im.decoding='async';im.dataset.srcsetDone='1';});}
 if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
 new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});})();
+</script>
+<script>
+(function(){
+/* 1) Close subcategory menu after selection, despite :hover/:focus-within */
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('.nav-menu button');if(!btn)return;
+  var item=btn.closest('.nav-item');if(!item)return;
+  item.classList.remove('open');item.classList.add('nav-suppress');
+  var c=item.querySelector('[data-caret]');if(c)c.setAttribute('aria-expanded','false');
+  if(document.activeElement&&item.contains(document.activeElement))document.activeElement.blur();
+  var clear=function(){item.classList.remove('nav-suppress');
+    item.removeEventListener('mouseleave',clear);item.removeEventListener('focusout',clear);};
+  item.addEventListener('mouseleave',clear);item.addEventListener('focusout',clear);
+  setTimeout(clear,4000);
+},true);
+
+/* 2) Live search suggestions: articles, books, categories */
+var input=document.getElementById('searchInput');if(!input)return;
+var box=document.createElement('div');box.className='search-suggest';box.hidden=true;
+box.setAttribute('role','listbox');input.closest('.top-search').appendChild(box);
+var items=[],active=-1,timer=null;
+function norm(s){return (s||'').toString().toLowerCase().trim();}
+function esc2(s){return (window.esc?esc(s):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'));}
+function titleOf(o){return window.L?L(o):(o&&(o.en||o.ur)||'');}
+function buildIndex(){
+  var idx=[];
+  (window.STORIES||[]).forEach(function(s){
+    idx.push({kind:'article',id:s.id,title:titleOf(s.title),
+      hay:norm([s.title&&s.title.en,s.title&&s.title.ur,s.title&&s.title.hi,
+        s.excerpt&&s.excerpt.en,s.excerpt&&s.excerpt.ur,s.cat,
+        s.tags&&s.tags.en&&s.tags.en.join(' '),s.tags&&s.tags.ur&&s.tags.ur.join(' ')].join(' '))});
+  });
+  (window.BOOKS||[]).forEach(function(b){
+    idx.push({kind:'book',id:b.id,title:(window.LANG==='ur'&&b.titleUr)?b.titleUr:(b.titleEn||b.titleUr||''),
+      hay:norm(['book books kitab kitaab library',b.titleEn,b.titleUr,
+        b.author&&b.author.en,b.author&&b.author.ur,b.cat].join(' '))});
+  });
+  (window.DESK_GROUPS||[]).forEach(function(g){
+    idx.push({kind:'category',cat:g.key,title:titleOf(g.title),hay:norm([g.title&&g.title.en,g.title&&g.title.ur,g.key].join(' '))});
+    (g.desks||[]).forEach(function(d){
+      idx.push({kind:'category',desk:d,title:titleOf(d.label),
+        hay:norm([d.label&&d.label.en,d.label&&d.label.ur,d.q].join(' '))});
+    });
+  });
+  idx.push({kind:'category',goto:'books',title:'Library / Books',
+    hay:'library books book kitab kitaab لائبریری کتابیں किताबें पुस्तकालय'});
+  return idx;
+}
+var INDEX=null;
+function kindLabel(k){
+  if(window.P)return k==='article'?P('Article','مضمون','लेख'):k==='book'?P('Book','کتاب','किताब'):P('Category','زمرہ','श्रेणी');
+  return k;
+}
+function search(q){
+  if(!INDEX)INDEX=buildIndex();
+  var tokens=norm(q).split(/\s+/).filter(Boolean);if(!tokens.length)return [];
+  var bookWords=['book','books','kitab','kitaab','library','کتاب','کتابیں','لائبریری','किताब','किताबें','पुस्तकालय'];
+  var wantBooks=tokens.some(function(t){return bookWords.indexOf(t)>-1;});
+  return INDEX.map(function(it){
+    var score=0;
+    tokens.forEach(function(t){
+      if(it.hay.indexOf(t)>-1)score+=2;
+      if(norm(it.title).indexOf(t)===0)score+=3;
+      else if(norm(it.title).indexOf(t)>-1)score+=2;
+    });
+    if(wantBooks&&it.kind==='book')score+=5;
+    if(wantBooks&&it.kind==='category'&&it.goto==='books')score+=4;
+    return {it:it,score:score};
+  }).filter(function(x){return x.score>0;})
+    .sort(function(a,b){return b.score-a.score;}).slice(0,8)
+    .map(function(x){return x.it;});
+}
+function render(){
+  var q=input.value.trim();
+  if(q.length<2){box.hidden=true;items=[];return;}
+  items=search(q);active=-1;
+  if(!items.length){
+    box.innerHTML='<div class="ss-empty">'+esc2(window.P?P('No matches found','کوئی نتیجہ نہیں ملا','कोई परिणाम नहीं मिला'):'No matches')+'</div>';
+  }else{
+    box.innerHTML=items.map(function(it,i){
+      return '<button type="button" role="option" data-ss="'+i+'"><span class="ss-kind">'
+        +esc2(kindLabel(it.kind))+'</span><span class="ss-title">'+esc2(it.title)+'</span></button>';
+    }).join('');
+  }
+  box.hidden=false;
+}
+function choose(it){
+  box.hidden=true;input.blur();
+  if(!it)return;
+  if(it.kind==='article'&&window.openArticle){openArticle(it.id);return;}
+  if(it.kind==='book'&&window.openBook){openBook(it.id);return;}
+  if(it.goto==='books'){var el=document.getElementById('books');if(el)el.scrollIntoView({behavior:'smooth'});return;}
+  if(it.desk&&window.renderCards){
+    window.activeDesk={en:it.desk.label.en,ur:it.desk.label.ur,hi:it.desk.label.hi||it.desk.label.en};
+    window.query=it.desk.q||'';input.value=window.query;renderCards();
+    var st=document.getElementById('stories');if(st)st.scrollIntoView({behavior:'smooth'});return;
+  }
+  if(it.cat&&window.renderCards){
+    window.activeCat=it.cat==='scitech'?'all':it.cat;window.activeDesk=null;renderCards();
+    var st2=document.getElementById('stories');if(st2)st2.scrollIntoView({behavior:'smooth'});
+  }
+}
+input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,120);});
+input.addEventListener('focus',function(){if(input.value.trim().length>=2)render();});
+input.addEventListener('keydown',function(e){
+  if(box.hidden)return;
+  var btns=box.querySelectorAll('button[data-ss]');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();if(!btns.length)return;
+    active=e.key==='ArrowDown'?Math.min(active+1,btns.length-1):Math.max(active-1,0);
+    btns.forEach(function(b,i){b.classList.toggle('active',i===active);});
+  }else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(items[active]);}
+  else if(e.key==='Escape'){box.hidden=true;}
+});
+box.addEventListener('mousedown',function(e){
+  var b=e.target.closest('button[data-ss]');if(!b)return;
+  e.preventDefault();choose(items[+b.dataset.ss]);
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.top-search'))box.hidden=true;
+});
+})();
 </script>
 </body>
 </html>
