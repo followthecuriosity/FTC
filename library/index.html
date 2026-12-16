@@ -1,33 +1,148 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library — Follow the Curiosity</title><meta name="description" content="Free public-domain books by category: history, philosophy, science, literature. Read on site and resume where you left off.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-<style>body{font-family:Archivo,system-ui;margin:0;background:#0f1020;color:#f4f2ff}header{padding:28px 5vw;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)}h1{margin:0}.wrap{padding:20px 5vw;max-width:1100px;margin:auto}.chips button,.card button,.bar button{border:0;border-radius:999px;padding:9px 14px;margin:4px;cursor:pointer;background:#26264a;color:#fff}.chips button.on{background:#ec4899}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.card{background:#1b1b36;border-radius:18px;padding:18px}.cover{height:150px;border-radius:12px;background:linear-gradient(140deg,#2563eb,#9333ea,#ec4899);display:flex;align-items:center;padding:14px;font-size:1.25rem;font-weight:800}.muted{color:#bdb8e8}.bar{position:sticky;top:0;background:#14142b;padding:10px;z-index:2}article{max-width:760px;margin:auto;line-height:1.9;font-size:var(--fs,19px)}article[lang=ur]{font-family:"Noto Nastaliq Urdu";line-height:2.3}.prog{height:8px;background:#333;border-radius:9px}.prog i{display:block;height:100%;background:#ec4899;border-radius:9px}</style></head>
-<body><header><h1>Follow the Curiosity Library</h1><p>Free complete books, by category. Your place is remembered on this device.</p></header>
-<main class="wrap"><section id="continue"></section><div class="chips" id="chips"></div><section class="grid" id="grid"></section><section id="planned"></section>
-<section id="reader" hidden><div class="bar"><button onclick="closeBook()">← Library</button><select id="chap"></select><button onclick="font(-1)">A-</button><button onclick="font(1)">A+</button><button onclick="prev()">Prev</button><button onclick="next()">Next</button><div class="prog"><i id="prog"></i></div><span id="pct"></span></div><article id="text"></article></section></main>
+<link rel="canonical" href="https://followthecuriosity.com/library/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}
+body{font-family:Archivo,system-ui,sans-serif;margin:0;background:#0f1020;color:#f4f2ff}
+header{padding:28px 5vw;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)}h1{margin:0;overflow-wrap:anywhere}
+header a{color:#fff;font-weight:800}.wrap{padding:20px 5vw;max-width:1100px;margin:auto;min-width:0}
+.chips button,.card button,.bar button{border:0;border-radius:999px;padding:10px 16px;margin:4px;cursor:pointer;background:#26264a;color:#fff;font:inherit;min-height:44px}
+.chips button.on{background:#ec4899}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
+.card{background:#1b1b36;border-radius:18px;padding:18px;min-width:0;overflow-wrap:anywhere}
+.cover{min-height:150px;border-radius:12px;background:linear-gradient(140deg,#2563eb,#9333ea,#ec4899);display:flex;align-items:center;padding:14px;font-size:1.25rem;font-weight:800;overflow-wrap:anywhere}
+.muted{color:#bdb8e8}.bar{position:sticky;top:0;background:#14142b;padding:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar select{max-width:min(320px,80vw);min-height:44px;border-radius:10px;padding:8px}
+article{max-width:760px;margin:auto;line-height:1.9;font-size:var(--fs,19px);overflow-wrap:anywhere}
+article[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3}
+.prog{height:8px;background:#333;border-radius:9px;flex:1 1 140px}.prog i{display:block;height:100%;width:0;background:#ec4899;border-radius:9px}
+#libSearch{width:100%;min-height:48px;border-radius:999px;border:1px solid #444;padding:10px 18px;margin:8px 0 14px;font:inherit;background:#1b1b36;color:#fff}
+.status{padding:18px}.err{background:#3b1530;border-radius:14px;padding:16px}
+@media(max-width:760px){.wrap{padding:16px 4vw}article{font-size:var(--fs,18px)}.cover{min-height:120px}}
+</style></head>
+<body><header><p><a href="/">← Follow the Curiosity</a></p><h1>Follow the Curiosity Library</h1><p>Free complete books, by category. Your place is remembered on this device.</p></header>
+<main class="wrap">
+<section id="continueSec"></section>
+<input id="libSearch" type="search" placeholder="Search books, authors, categories…" aria-label="Search books">
+<div class="chips" id="chips"></div>
+<p id="status" class="status">Loading books…</p>
+<section class="grid" id="grid"></section>
+<section id="planned"></section>
+<section id="reader" hidden>
+<div class="bar"><button type="button" id="closeBtn">← Library</button><select id="chap" aria-label="Chapter"></select>
+<button type="button" id="fontMinus">A-</button><button type="button" id="fontPlus">A+</button>
+<button type="button" id="prevBtn">Prev</button><button type="button" id="nextBtn">Next</button>
+<div class="prog"><i id="prog"></i></div><span id="pct"></span></div>
+<article id="text"></article>
+<div class="bar"><button type="button" id="prevBtn2">← Previous chapter</button><button type="button" id="nextBtn2">Next chapter →</button></div>
+</section></main>
 <script>
-const KEY='ftc-library-progress-v1';let cat=null,books=[],cur=null,ci=0;
-const prog=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
-const save=(id,p)=>{let x=prog();x[id]={...p,updated:Date.now()};localStorage.setItem(KEY,JSON.stringify(x))};
-fetch('catalog.json').then(r=>r.json()).then(d=>{books=d.books;
- chips.innerHTML=['All',...d.categories].map(c=>`<button class="${c=='All'?'on':''}" onclick="filter('${c}',this)">${c}</button>`).join('');
- planned.innerHTML='<h2>Coming after verification</h2>'+(d.planned||[]).map(p=>`<div class="card"><h3>${p.category}</h3><p class="muted">${p.titles.join(' · ')}</p><p>${p.status}</p></div>`).join('');
- render();cont();});
-function filter(c,el){cat=c=='All'?null:c;document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render()}
-function render(){let p=prog();grid.innerHTML=books.filter(b=>!cat||b.category==cat).map(b=>`<div class="card"><div class="cover">${b.title}</div><h3>${b.title}</h3><p>${b.author} · ${b.year}</p><p class="muted">${b.category} · ${b.language} · ${b.chapters} chapters · Complete free book</p>${p[b.id]?`<p>${Math.round(p[b.id].percent||0)}% read</p>`:''}<button onclick="openBook('${b.id}')">${p[b.id]?'Continue reading':'Read free'}</button></div>`).join('')||'<p>No complete books in this category yet — see verification list below.</p>'}
-function cont(){let p=prog(),ids=Object.keys(p).sort((a,b)=>p[b].updated-p[a].updated);document.getElementById('continue').innerHTML=ids.length?'<h2>Continue where you left off</h2>'+ids.slice(0,4).map(id=>{let b=books.find(x=>x.id==id);return b?`<div class="card"><b>${b.title}</b> — ${Math.round(p[id].percent||0)}% <button onclick="openBook('${id}')">Resume</button></div>`:''}).join(''):''}
-async function openBook(id){let b=books.find(x=>x.id==id);cur=await(await fetch(b.file)).json();let p=prog()[id]||{};ci=p.chapter||0;
- grid.hidden=chips.hidden=planned.hidden=document.getElementById('continue').hidden=true;reader.hidden=false;
- chap.innerHTML=cur.chapters.map((c,i)=>`<option value="${i}">${c.title}</option>`).join('');chap.onchange=()=>show(+chap.value,0);
- show(ci,p.scroll||0)}
-function show(i,scroll){ci=Math.max(0,Math.min(i,cur.chapters.length-1));chap.value=ci;let c=cur.chapters[ci];
- text.innerHTML=`<h2>${cur.title}</h2><p class="muted">${cur.author} · ${cur.rights}</p><h3>${c.title}</h3>`+c.paragraphs.map(p=>`<p>${p.replace(/</g,'&lt;')}</p>`).join('');
- requestAnimationFrame(()=>window.scrollTo(0,scroll||0));update()}
-function update(){if(!cur)return;let max=document.body.scrollHeight-innerHeight,s=max>0?scrollY/max:0;
- let percent=((ci+s)/cur.chapters.length)*100;progEl=document.getElementById('prog');progEl.style.width=percent+'%';pct.textContent=Math.round(percent)+'% · Chapter '+(ci+1)+' of '+cur.chapters.length+' · saved on this device';
- save(cur.id,{chapter:ci,scroll:scrollY,percent})}
-addEventListener('scroll',()=>{if(cur&&!reader.hidden)update()},{passive:true});
-function next(){show(ci+1,0)}function prev(){show(ci-1,0)}
-function font(d){let s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;document.documentElement.style.setProperty('--fs',(s+d*2)+'px')}
-function closeBook(){cur=null;reader.hidden=true;grid.hidden=chips.hidden=planned.hidden=document.getElementById('continue').hidden=false;render();cont();scrollTo(0,0)}
+'use strict';
+var KEY='ftc-library-progress-v1',cat=null,books=[],cur=null,ci=0,query='';
+var $=function(id){return document.getElementById(id);};
+var grid=$('grid'),chips=$('chips'),plannedEl=$('planned'),continueSec=$('continueSec'),
+    reader=$('reader'),chap=$('chap'),textEl=$('text'),statusEl=$('status');
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function prog(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return{};}}
+function save(id,p){try{var x=prog();x[id]=Object.assign({},p,{updated:Date.now()});localStorage.setItem(KEY,JSON.stringify(x));}catch(e){}}
+fetch('catalog.json').then(function(r){if(!r.ok)throw new Error('catalog '+r.status);return r.json();}).then(function(d){
+  books=d.books||[];
+  var cats=['All'].concat(d.categories||[]);
+  chips.innerHTML=cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(c==='All'?'on':'')+'">'+esc(c)+'</button>';}).join('');
+  var planned=d.planned||[];
+  plannedEl.innerHTML=planned.length?'<h2>Coming after verification</h2>'+planned.map(function(p){
+    return '<div class="card"><h3>'+esc(p.category)+'</h3><p class="muted">'+esc((p.titles||[]).join(' · '))+'</p><p>'+esc(p.status)+'</p></div>';}).join(''):'';
+  statusEl.textContent=books.length+' complete free books';
+  render();cont();
+  var h=location.hash.replace('#','');
+  if(h&&books.some(function(b){return b.id===h;}))openBook(h);
+}).catch(function(e){
+  statusEl.innerHTML='<span class="err">Books could not load. Check your connection and <button type="button" onclick="location.reload()">try again</button></span>';
+});
+chips.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-cat]');if(!b)return;
+  cat=b.dataset.cat==='All'?null:b.dataset.cat;
+  chips.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  render();
+});
+$('libSearch').addEventListener('input',function(e){query=e.target.value.toLowerCase().trim();render();});
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-open]');if(b)openBook(b.dataset.open);
+});
+continueSec.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-open]');if(b)openBook(b.dataset.open);
+});
+function render(){
+  var p=prog();
+  var list=books.filter(function(b){
+    if(cat&&b.category!==cat)return false;
+    if(query&&((b.title+' '+b.author+' '+b.category+' '+b.language).toLowerCase().indexOf(query)<0))return false;
+    return true;
+  });
+  grid.innerHTML=list.map(function(b){
+    return '<div class="card"><div class="cover">'+esc(b.title)+'</div><h3>'+esc(b.title)+'</h3>'
+      +'<p>'+esc(b.author)+' · '+esc(b.year)+'</p>'
+      +'<p class="muted">'+esc(b.category)+' · '+esc(b.language)+' · '+esc(b.chapters)+' chapters · Complete free book</p>'
+      +(p[b.id]?'<p>'+Math.round(p[b.id].percent||0)+'% read</p>':'')
+      +'<button type="button" data-open="'+esc(b.id)+'">'+(p[b.id]?'Continue reading':'Read free')+'</button></div>';
+  }).join('')||'<p>No complete books match — try another search or category.</p>';
+}
+function cont(){
+  var p=prog(),ids=Object.keys(p).sort(function(a,b){return (p[b].updated||0)-(p[a].updated||0);});
+  continueSec.innerHTML=ids.length?'<h2>Continue where you left off</h2>'+ids.slice(0,4).map(function(id){
+    var b=books.find(function(x){return x.id===id;});
+    return b?'<div class="card"><b>'+esc(b.title)+'</b> — '+Math.round(p[id].percent||0)
+      +'% <button type="button" data-open="'+esc(id)+'">Resume</button></div>':'';
+  }).join(''):'';
+}
+function openBook(id){
+  var b=books.find(function(x){return x.id===id;});if(!b)return;
+  statusEl.textContent='Opening '+b.title+'…';
+  fetch(b.file).then(function(r){if(!r.ok)throw new Error('book '+r.status);return r.json();}).then(function(data){
+    cur=data;var p=prog()[id]||{};ci=Math.min(p.chapter||0,(cur.chapters||[]).length-1);
+    grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=true;
+    $('libSearch').hidden=true;reader.hidden=false;statusEl.textContent='';
+    chap.innerHTML=(cur.chapters||[]).map(function(c,i){return '<option value="'+i+'">'+esc(c.title||('Chapter '+(i+1)))+'</option>';}).join('');
+    if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+    show(ci,p.scroll||0);
+  }).catch(function(){
+    statusEl.innerHTML='<span class="err">This book could not open. Check your connection and tap Read again.</span>';
+  });
+}
+function show(i,scroll){
+  if(!cur||!cur.chapters||!cur.chapters.length)return;
+  ci=Math.max(0,Math.min(i,cur.chapters.length-1));chap.value=ci;
+  var c=cur.chapters[ci];
+  textEl.innerHTML='<h2>'+esc(cur.title)+'</h2><p class="muted">'+esc(cur.author)+' · '+esc(cur.rights)+'</p><h3>'+esc(c.title)+'</h3>'
+    +(c.paragraphs||[]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+  $('prevBtn').disabled=$('prevBtn2').disabled=ci<=0;
+  $('nextBtn').disabled=$('nextBtn2').disabled=ci>=cur.chapters.length-1;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollTo(0,scroll||0);update();});});
+}
+var saveTimer=null;
+function update(){
+  if(!cur)return;
+  var max=document.body.scrollHeight-innerHeight,s=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  var percent=((ci+s)/cur.chapters.length)*100;
+  $('prog').style.width=percent+'%';
+  $('pct').textContent=Math.round(percent)+'% · Chapter '+(ci+1)+' of '+cur.chapters.length+' · saved on this device';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){save(cur.id,{chapter:ci,scroll:scrollY,percent:percent});},250);
+}
+addEventListener('scroll',function(){if(cur&&!reader.hidden)update();},{passive:true});
+chap.addEventListener('change',function(){show(+chap.value,0);});
+function next(){show(ci+1,0);}function prev(){show(ci-1,0);}
+$('nextBtn').onclick=next;$('nextBtn2').onclick=next;$('prevBtn').onclick=prev;$('prevBtn2').onclick=prev;
+function font(d){
+  var s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;
+  document.documentElement.style.setProperty('--fs',Math.max(15,Math.min(28,s+d*2))+'px');
+}
+$('fontMinus').onclick=function(){font(-1);};$('fontPlus').onclick=function(){font(1);};
+$('closeBtn').onclick=function(){
+  cur=null;reader.hidden=true;
+  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=false;$('libSearch').hidden=false;
+  history.replaceState(null,'',location.pathname);
+  statusEl.textContent=books.length+' complete free books';
+  render();cont();scrollTo(0,0);
+};
 </script></body></html>
