@@ -637,7 +637,7 @@ function setLang(lang,remember){
     +P('<span class="slogan-tag" lang="en" dir="ltr">Where the Question Takes You</span>',
        '<span class="slogan-tag" lang="ur" dir="rtl">جہاں سوال لے جائے</span>',
        '<span class="slogan-tag" lang="hi" dir="ltr">जहाँ सवाल ले जाए</span>');
-  document.getElementById('demoBadge').textContent=P('16 Dec 2026','16 دسمبر 2026','16 दिसंबर 2026');
+  var _bd=new Date(),_bm={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर']};document.getElementById('demoBadge').textContent=P(_bd.getDate()+' '+_bm.en[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.ur[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.hi[_bd.getMonth()]+' '+_bd.getFullYear());
   document.getElementById('footSlogan').textContent=P('Where the question takes you','جہاں سوال لے جائے','जहाँ सवाल ले जाए');
   var _fa=document.getElementById('footAbout'); if(_fa) _fa.textContent=P('Articles, analysis and stories in English, Urdu and Hindi — technology, finance, science, history and wonder.','انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، فنانس، سائنس، تاریخ اور حیرت۔','अंग्रेज़ी, उर्दू और हिंदी में लेख, विश्लेषण और कहानियाँ — तकनीक, वित्त, विज्ञान, इतिहास और आश्चर्य।');
   document.getElementById('footBrand').textContent=P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
@@ -1571,7 +1571,7 @@ document.addEventListener('click',function(e){
 (function(){var s=document.getElementById('books');if(!s||document.getElementById('libBanner'))return;
 var d=document.createElement('div');d.id='libBanner';
 d.style.cssText='margin:18px 0;padding:20px;border-radius:18px;background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899);color:#fff';
-d.innerHTML='<h3 style="margin:0 0 6px">20 Complete Free Books</h3>'
+d.innerHTML='<h3 style="margin:0 0 6px">42 Complete Free Books</h3>'
  +'<p style="margin:0 0 12px">Pride and Prejudice, Frankenstein, Sherlock Holmes, Dracula and more — read complete books free, by category, and resume where you left off.</p>'
  +'<a href="/library/" style="display:inline-block;background:#fff;color:#111;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none">Open the Library \u2192</a>';
 var head=s.querySelector('.sec-head');if(head&&head.nextSibling)s.insertBefore(d,head.nextSibling);else s.prepend(d);})();
@@ -1773,9 +1773,9 @@ function paintCompactLabels(){
   var lt=document.getElementById('lbTitle'),lx=document.getElementById('lbText'),
       lb=document.getElementById('lbBtn'),st=document.getElementById('shuffleTitle');
   if(lt)lt.textContent=P('Curiosity Library','کیوریوسٹی لائبریری','क्यूरियोसिटी पुस्तकालय');
-  if(lx)lx.textContent=P('20 complete free books, by category — read chapter by chapter and resume exactly where you left off.',
-    '20 مکمل مفت کتابیں، زمرے کے حساب سے — باب بہ باب پڑھیں اور وہیں سے جاری رکھیں جہاں چھوڑا تھا۔',
-    '20 पूरी मुफ़्त किताबें, श्रेणी के हिसाब से — अध्याय-दर-अध्याय पढ़ें और वहीं से जारी रखें जहाँ छोड़ा था।');
+  if(lx)lx.textContent=P('42 complete free books — 20 English and 22 Urdu, by category — read chapter by chapter and resume exactly where you left off.',
+    '42 مکمل مفت کتابیں — 20 انگریزی اور 22 اردو، زمرے کے حساب سے — باب بہ باب پڑھیں اور وہیں سے جاری رکھیں جہاں چھوڑا تھا۔',
+    '42 पूरी मुफ़्त किताबें — 20 अंग्रेज़ी और 22 उर्दू, श्रेणी के हिसाब से — अध्याय-दर-अध्याय पढ़ें और वहीं से जारी रखें जहाँ छोड़ा था।');
   if(lb){lb.textContent=P('Open the Library','لائبریری کھولیں','पुस्तकालय खोलें')+' '+(LANG==='ur'?'←':'→');
     lb.href='/library/?lang='+LANG;}
   if(st)st.textContent=P('More to Explore','مزید دیکھیں','और देखें');

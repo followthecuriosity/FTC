@@ -2146,3 +2146,126 @@ html[lang="hi"] .hb-t{line-height:1.6}
  html[lang="ur"] .lead-body h1{font-size:1.28rem}
  .sec-head h2{font-size:1.25rem}
 }
+
+/* ftc-mobile-recording-2026-12-17: mobile recording fixes, mobile only, desktop untouched.
+   Cover FOLLOW THE clipped / ticker clipped / nav wraps / featured text
+   over image clipped / coverage cards huge empty + side cut / footer cut. */
+@media(max-width:760px){
+ html,body{overflow-x:clip;max-width:100%}
+ .wrap{padding-left:12px;padding-right:12px}
+ /* top bar compact, date+badge one small row */
+ .topbar .wrap{padding:6px 10px;gap:5px 8px}
+ .topbar .slogan{padding:2px 2px}
+ .topbar .demo-badge{font-size:.66rem;padding:2px 8px}
+ /* cover: taller scene so FOLLOW THE + CURIOSITY + Facts all fit,
+    logo sits above scroll button, nothing clipped at top */
+ .masthead{padding:0!important}
+ .cover-scene{aspect-ratio:2352/1020}
+ .cover-base{object-fit:cover;object-position:50% 62%}
+ .cover-logo{width:94%;bottom:40px;padding:4px 6px 2px}
+ .cover-logo .logo-follow{font-size:clamp(9px,2.7cqw,13px);line-height:1.5}
+ .cover-logo .logo-main{font-size:clamp(30px,8.6cqw,42px);line-height:1.08}
+ .cover-logo .orbit{height:6px;margin-top:3px;width:170px}
+ .cover-logo .logo-sub{font-size:clamp(11px,3cqw,15px);margin-top:3px;line-height:1.45}
+ .scroll-down{bottom:7px;padding:5px 13px;font-size:.72rem}
+ html[lang="ur"] .scroll-down{padding-top:3px;padding-bottom:5px;line-height:1.9}
+ /* ticker: Nastaliq needs full height, never clipped top/bottom */
+ .ticker{min-height:0;align-items:stretch}
+ .ticker-label{padding:6px 10px;font-size:.72rem;line-height:1.6}
+ html[lang="ur"] .ticker-label{line-height:2.1;padding:5px 12px 7px}
+ .ticker-viewport{padding:0;align-items:center}
+ .ticker-track{font-size:.88rem;line-height:1.7;padding:9px 10px 9px 20px;align-items:center}
+ html[lang="ur"] .ticker-track{font-size:.94rem;line-height:2.3;padding-top:8px;padding-bottom:10px}
+ html[lang="ur"] .ticker-track span{line-height:2.3;padding-top:3px;padding-bottom:3px}
+ html[lang="hi"] .ticker-track{line-height:1.85;padding-top:8px;padding-bottom:9px}
+ /* nav: one slim scrollable row, no wrap, no huge two-row block */
+ .nav .wrap{flex-wrap:nowrap;padding-top:4px;padding-bottom:4px;min-height:0}
+ .nav-links{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;
+   scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-item{flex:none}
+ .nav-links .nav-main{padding:6px 8px;font-size:.86rem;min-height:38px;white-space:nowrap}
+ html[lang="ur"] .nav-links .nav-main{font-size:.92rem;line-height:1.9;padding-top:3px;padding-bottom:5px}
+ .nav-links .nav-main.nav-home{padding:6px 14px}
+ .nav-links .nav-caret{padding:6px 7px 6px 0;min-height:38px}
+ /* ad slot compact on mobile */
+ .home-compact .ad-leaderboard{min-height:56px;margin:10px auto 0;padding:8px}
+ .adslot{padding:10px}
+ /* featured: picture complete on top, text below it on solid ground,
+    never over the image, never clipped */
+ .home-compact .hero{padding:12px 0 2px}
+ .home-compact .lead-card{display:flex;flex-direction:column;align-items:stretch;
+   aspect-ratio:auto;min-height:0;overflow:hidden}
+ .home-compact .lead-card img{position:relative;inset:auto;width:100%;
+   height:196px;object-fit:contain;object-position:center;background:#0a1030}
+ .home-compact .lead-card::after{display:none}
+ .home-compact .lead-body{padding:14px 16px 16px;background:linear-gradient(160deg,#131c42,#050914)}
+ .lead-body h1{font-size:1.32rem;line-height:1.4;margin:8px 0 6px}
+ html[lang="ur"] .lead-body h1{font-size:1.24rem;line-height:1.9}
+ .lead-body p{font-size:.9rem;line-height:1.6;display:-webkit-box;
+   -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ html[lang="ur"] .lead-body p{line-height:2.05}
+ .lead-body .meta{margin-top:10px}
+ /* side cards: vertical compact list, no side-cut horizontal scroll */
+ .home-compact .side-stack{display:flex;flex-direction:column;gap:10px;
+   overflow:visible;padding-bottom:0}
+ .home-compact .side-card{grid-template-columns:88px minmax(0,1fr);padding:9px;gap:11px}
+ .home-compact .side-card img{width:88px;height:76px;min-height:0;object-fit:contain}
+ .side-card h3{font-size:.96rem;line-height:1.5}
+ html[lang="ur"] .side-card h3{line-height:1.95}
+ /* coverage desk: two compact columns, auto height, no empty towers,
+    no side cut */
+ .home-compact .today-band,.home-compact .videos{padding:16px 12px}
+ .home-compact .coverage-grid{display:grid;grid-auto-flow:row;
+   grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+   overflow:visible;padding-bottom:0;align-items:start}
+ .home-compact .coverage-card{height:auto;min-height:0}
+ .home-compact .coverage-card .cc-img{height:66px}
+ .coverage-card .cc-body{padding:10px 11px 12px;gap:4px;flex:none}
+ .coverage-card h3{font-size:.94rem;line-height:1.5}
+ html[lang="ur"] .coverage-card h3{line-height:1.95}
+ .home-compact .coverage-card p{font-size:.82rem;line-height:1.55;
+   -webkit-line-clamp:2}
+ html[lang="ur"] .home-compact .coverage-card p{line-height:2;-webkit-line-clamp:2}
+ .home-compact .coverage-card .cc-latest{margin-top:6px;padding-top:7px;
+   font-size:.78rem;line-height:1.6;-webkit-line-clamp:2}
+ html[lang="ur"] .home-compact .coverage-card .cc-latest{line-height:1.95}
+ .coverage-card .slot{inset-inline-start:9px;bottom:8px;font-size:.64rem;padding:4px 9px}
+ html[lang="ur"] .coverage-card .slot{font-size:.8rem;padding:1px 10px 3px}
+ .coverage-card .cc-icon{width:32px;height:32px;inset-inline-end:9px;bottom:7px}
+ .today-date{margin-bottom:12px;padding:5px 13px;font-size:.8rem}
+ /* videos: three across compact, no side-cut scroll row */
+ .home-compact .video-grid{display:grid;grid-auto-flow:row;
+   grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:visible;padding-bottom:0}
+ .video-card .vb{padding:8px 8px 10px}
+ .video-card h3{font-size:.76rem;line-height:1.5}
+ html[lang="ur"] .video-card h3{line-height:1.95;-webkit-line-clamp:3}
+ /* latest cards compact, thumb never cut */
+ .home-compact .card .thumb{flex:0 0 96px;min-height:92px}
+ .home-compact .card-body{padding:11px 12px}
+ .home-compact .card-body h3{font-size:.98rem}
+ html[lang="ur"] .home-compact .card-body h3{line-height:1.95}
+ /* library banner compact */
+ .library-banner{padding:15px 16px;gap:12px}
+ .library-banner p{font-size:.9rem}
+ html[lang="ur"] .library-banner p{line-height:2.05}
+ /* footer: brand full row, link columns side by side, nothing cut */
+ footer{margin-top:20px;padding:24px 0 0}
+ .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding-bottom:20px}
+ .foot-grid>div:first-child{grid-column:1/-1}
+ .foot-logo{font-size:1.12rem;gap:11px}
+ .foot-logo img{width:48px;height:48px}
+ footer p{font-size:.88rem;max-width:none;overflow-wrap:anywhere}
+ html[lang="ur"] footer p{line-height:2.05}
+ footer h4{margin-bottom:8px}
+ .foot-links button,.foot-links a{font-size:.88rem;padding:5px 0;min-height:34px;
+   overflow-wrap:anywhere;line-height:1.55}
+ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{line-height:1.95}
+ .foot-bottom{padding:15px 0;font-size:.8rem}
+}
+@media(max-width:420px){
+ .cover-scene{aspect-ratio:2352/1080}
+ .home-compact .lead-card img{height:178px}
+ .home-compact .coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
+/* /ftc-mobile-recording-2026-12-17 */
