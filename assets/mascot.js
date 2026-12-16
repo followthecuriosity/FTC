@@ -12,13 +12,15 @@ function currentTheme(){
   var t=document.documentElement.getAttribute('data-theme');
   if(t==='dark'||t==='light')return t;
   var s=store('ftc-theme');if(s==='dark'||s==='light')return s;
-  return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  /* pages render dark by default; guessing from the phone's system
+     theme made the first tap set dark again (no visible change) */
+  return 'dark';
 }
-function applyTheme(t,remember){
+function applyTheme(t,remember,syncLibrary){
   document.documentElement.setAttribute('data-theme',t);
   if(remember)store('ftc-theme',t);
   /* library reader has its own page theme — keep it in step */
-  if(document.body&&document.body.dataset&&document.getElementById('themeBtn')){
+  if(syncLibrary&&document.body&&document.body.dataset&&document.getElementById('themeBtn')){
     document.body.dataset.readTheme=t;store('ftc-library-theme',t);
     var tb=document.getElementById('themeBtn');
     var lang=pageLang();
@@ -36,7 +38,8 @@ function applyTheme(t,remember){
 }
 /* remembered theme wins on every page, homepage included */
 var savedTheme=store('ftc-theme');
-if(savedTheme==='dark'||savedTheme==='light')applyTheme(savedTheme,false);
+if(savedTheme==='dark'||savedTheme==='light')applyTheme(savedTheme,false,true);
+else document.documentElement.setAttribute('data-theme','dark');
 
 function pageLang(){
   var m=location.pathname.match(/^\/(en|ur|hi)(\/|$)/);if(m)return m[1];
@@ -210,7 +213,7 @@ function showBubble(){
     store('ftc-lang',LANG);hideBubble();
   });
   document.getElementById('ftcMascotTheme').addEventListener('click',function(){
-    applyTheme(currentTheme()==='dark'?'light':'dark',true);
+    applyTheme(currentTheme()==='dark'?'light':'dark',true,true);
     this.querySelector('span').textContent=themeLabel();
   });
   clearTimeout(hideTimer);hideTimer=setTimeout(hideBubble,26000);

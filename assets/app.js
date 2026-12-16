@@ -639,6 +639,7 @@ function setLang(lang,remember){
        '<span class="slogan-tag" lang="hi" dir="ltr">जहाँ सवाल ले जाए</span>');
   document.getElementById('demoBadge').textContent=P('16 Dec 2026','16 دسمبر 2026','16 दिसंबर 2026');
   document.getElementById('footSlogan').textContent=P('Where the question takes you','جہاں سوال لے جائے','जहाँ सवाल ले जाए');
+  var _fa=document.getElementById('footAbout'); if(_fa) _fa.textContent=P('Articles, analysis and stories in English, Urdu and Hindi — technology, finance, science, history and wonder.','انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، فنانس، سائنس، تاریخ اور حیرت۔','अंग्रेज़ी, उर्दू और हिंदी में लेख, विश्लेषण और कहानियाँ — तकनीक, वित्त, विज्ञान, इतिहास और आश्चर्य।');
   document.getElementById('footBrand').textContent=P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
   document.getElementById('footFacts').textContent=P('Facts · Truth · Clarity','حقائق · سچ · وضاحت','तथ्य · सच · स्पष्टता');
   document.getElementById('mascotHint').textContent=P('Read in Urdu or Hindi?','انگریزی یا ہندی میں پڑھیں؟','उर्दू या अंग्रेज़ी में पढ़ें?');
@@ -756,7 +757,7 @@ document.addEventListener('click',function(e){
   var tile=e.target.closest('[data-cat-tile]');
   if(tile){storiesExpanded=false;activeCat=tile.dataset.catTile;activeDesk=tile.dataset.deskEn?{en:tile.dataset.deskEn,ur:tile.dataset.deskUr,hi:tile.dataset.deskHi}:null;query=tile.dataset.q||'';document.getElementById('searchInput').value=query;renderNav();renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
   var bk=e.target.closest('[data-book]');
-  if(bk){openBook(bk.dataset.book);return;}
+  if(bk){location.href='/library/?lang='+(window.LANG||'en')+'#'+encodeURIComponent(bk.dataset.book);return;}
   var op=e.target.closest('[data-open]');
   if(op){openArticle(op.dataset.open);return;}
   var pg=e.target.closest('[data-page]');
@@ -1465,9 +1466,9 @@ function buildIndex(){
         s.tags&&s.tags.en&&s.tags.en.join(' '),s.tags&&s.tags.ur&&s.tags.ur.join(' ')].join(' '))});
   });
   (window.BOOKS||[]).forEach(function(b){
-    idx.push({kind:'book',id:b.id,title:(window.LANG==='ur'&&b.titleUr)?b.titleUr:(b.titleEn||b.titleUr||''),
-      hay:norm(['book books kitab kitaab library',b.titleEn,b.titleUr,
-        b.author&&b.author.en,b.author&&b.author.ur,b.cat].join(' '))});
+    idx.push({kind:'book',id:b.id,title:(window.LANG==='ur'&&b.titleUr)?b.titleUr:(window.LANG==='hi'&&b.titleHi)?b.titleHi:(b.titleEn||b.titleUr||''),
+      hay:norm(['book books kitab kitaab library',b.titleEn,b.titleUr,b.titleHi,
+        b.author&&b.author.en,b.author&&b.author.ur,b.author&&b.author.hi,b.cat].join(' '))});
   });
   (window.DESK_GROUPS||[]).forEach(function(g){
     idx.push({kind:'category',cat:g.key,title:titleOf(g.title),hay:norm([g.title&&g.title.en,g.title&&g.title.ur,g.key].join(' '))});
@@ -1477,6 +1478,9 @@ function buildIndex(){
     });
   });
   [{"id": "pride-and-prejudice", "title": "Pride and Prejudice", "author": "Jane Austen", "category": "English Literature"}, {"id": "frankenstein", "title": "Frankenstein", "author": "Mary Shelley", "category": "Science & Tech"}, {"id": "alice-in-wonderland", "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "category": "Children & Family"}, {"id": "the-time-machine", "title": "The Time Machine", "author": "H. G. Wells", "category": "Science & Tech"}, {"id": "sherlock-holmes", "title": "The Adventures of Sherlock Holmes", "author": "Arthur Conan Doyle", "category": "English Literature"}, {"id": "tale-of-two-cities", "title": "A Tale of Two Cities", "author": "Charles Dickens", "category": "History"}, {"id": "treasure-island", "title": "Treasure Island", "author": "R. L. Stevenson", "category": "English Literature"}, {"id": "dracula", "title": "Dracula", "author": "Bram Stoker", "category": "English Literature"}, {"id": "dorian-gray", "title": "The Picture of Dorian Gray", "author": "Oscar Wilde", "category": "Philosophy"}, {"id": "art-of-war", "title": "The Art of War", "author": "Sun Tzu", "category": "History"}, {"id": "the-prince", "title": "The Prince", "author": "Niccolò Machiavelli", "category": "Philosophy"}, {"id": "the-republic", "title": "The Republic", "author": "Plato", "category": "Philosophy"}, {"id": "robinson-crusoe", "title": "Robinson Crusoe", "author": "Daniel Defoe", "category": "English Literature"}, {"id": "gullivers-travels", "title": "Gulliver's Travels", "author": "Jonathan Swift", "category": "English Literature"}, {"id": "jungle-book", "title": "The Jungle Book", "author": "Rudyard Kipling", "category": "Children & Family"}, {"id": "jekyll-hyde", "title": "Strange Case of Dr Jekyll and Mr Hyde", "author": "R. L. Stevenson", "category": "Science & Tech"}, {"id": "christmas-carol", "title": "A Christmas Carol", "author": "Charles Dickens", "category": "Children & Family"}, {"id": "great-expectations", "title": "Great Expectations", "author": "Charles Dickens", "category": "English Literature"}, {"id": "as-a-man-thinketh", "title": "As a Man Thinketh", "author": "James Allen", "category": "Self-Improvement"}, {"id": "meditations", "title": "Meditations", "author": "Marcus Aurelius", "category": "Philosophy"}].forEach(function(b){idx.push({kind:'book',lib:true,id:b.id,title:b.title,hay:norm(['book books kitab kitaab library complete free read',b.title,b.author,b.category].join(' '))});});
+  
+/* ftc-urdu-books-2026-12-16 */
+[{"id": "bagh-o-bahar", "title": "باغ و بہار — Bagh-o-Bahar", "author": "Mir Amman Dehlavi میر امن دہلوی", "category": "Urdu Dastan & Novel"}, {"id": "fasana-e-ajaib", "title": "فسانۂ عجائب — Fasana-e-Ajaib", "author": "Rajab Ali Beg Suroor رجب علی بیگ سرور", "category": "Urdu Dastan & Novel"}, {"id": "gul-bakawali", "title": "گل بکاؤلی — Gul Bakawali (Mazhab-e-Ishq)", "author": "Munshi Nihal Chand Lahori منشی نہال چند لاہوری", "category": "Urdu Dastan & Novel"}, {"id": "nau-tarz-e-murassa", "title": "نو طرز مرصع — Nau Tarz-e-Murassa", "author": "Mir Muhammad Husain Ata Khan Tehseen محمد حسین عطا خاں تحسین", "category": "Urdu Dastan & Novel"}, {"id": "nasr-e-benazir", "title": "نثر بے نظیر — Nasr-e-Benazir", "author": "Mir Bahadur Ali Hussaini میر بہادر علی حسینی", "category": "Urdu Dastan & Novel"}, {"id": "akhlaq-e-hindi", "title": "اخلاق ہندی — Akhlaq-e-Hindi", "author": "Mir Bahadur Ali Hussaini میر بہادر علی حسینی", "category": "Urdu Dastan & Novel"}, {"id": "shagufta-mohabbat", "title": "شگوفہ محبت — Shagufta-e-Mohabbat", "author": "Rajab Ali Beg Suroor رجب علی بیگ سرور", "category": "Urdu Dastan & Novel"}, {"id": "fasana-e-mubtala", "title": "فسانۂ مبتلا — Fasana-e-Mubtala", "author": "Deputy Nazir Ahmad ڈپٹی نذیر احمد", "category": "Urdu Dastan & Novel"}, {"id": "firdaus-e-barin", "title": "فردوس بریں — Firdaus-e-Barin", "author": "Abdul Halim Sharar عبد الحلیم شرر", "category": "Urdu Dastan & Novel"}, {"id": "aatish-pare", "title": "آتش پارے — Aatish Pare (stories)", "author": "Saadat Hasan Manto سعادت حسن منٹو", "category": "Urdu Dastan & Novel"}, {"id": "diwan-e-ghalib-ghazals", "title": "دیوان غالب — غزلیات — Diwan-e-Ghalib — Ghazals", "author": "Mirza Asadullah Khan Ghalib مرزا اسد اللہ خاں غالب", "category": "Urdu Poetry"}, {"id": "aab-e-hayat", "title": "آب حیات — Aab-e-Hayat", "author": "Muhammad Husain Azad محمد حسین آزاد", "category": "Urdu History & Biography"}, {"id": "bazm-e-aakhir", "title": "بزم آخر — Bazm-e-Aakhir", "author": "Munshi Faizuddin Dehlavi منشی فیض الدین دہلوی", "category": "Urdu History & Biography"}, {"id": "delhi-ki-aakhri-shama", "title": "دہلی کی آخری شمع — Delhi ki Aakhri Shama", "author": "Mirza Farhatullah Baig مرزا فرحت اللہ بیگ", "category": "Urdu History & Biography"}, {"id": "ilm-ul-iqtisad", "title": "علم الاقتصاد — Ilm-ul-Iqtisad", "author": "Allama Muhammad Iqbal علامہ محمد اقبال", "category": "Urdu Essays & Travel"}, {"id": "ajaibat-e-farang", "title": "عجائبات فرنگ — Ajaibat-e-Farang", "author": "Yusuf Khan Kambalposh یوسف خاں کمبل پوش", "category": "Urdu Essays & Travel"}, {"id": "sharar-ke-safarnamay", "title": "شرر کے سفرنامے — Sharar ke Safarnamay", "author": "Abdul Halim Sharar عبد الحلیم شرر", "category": "Urdu Essays & Travel"}, {"id": "seer-e-iran", "title": "سیر ایران — Seer-e-Iran", "author": "Muhammad Husain Azad محمد حسین آزاد", "category": "Urdu Essays & Travel"}, {"id": "marqa-e-zaban-e-delhi", "title": "مرقع زبان و بیان دہلی — Marqa-e-Zaban-o-Bayan-e-Delhi", "author": "Syed Ahmad Dehlavi سید احمد دہلوی", "category": "Urdu Language"}, {"id": "zaban-urdu-ki-taraqqi", "title": "زبان اردو کی ترقی کا مسئلہ — Zaban-e-Urdu ki Taraqqi ka Masla", "author": "Syed Sulaiman Nadvi سید سلیمان ندوی", "category": "Urdu Language"}, {"id": "iqbal-muntakhab-nazmein", "title": "اقبال — منتخب نظمیں — Iqbal — Selected Poems", "author": "Allama Muhammad Iqbal علامہ محمد اقبال", "category": "Urdu Poetry"}, {"id": "hali-muntakhab-nazmein", "title": "حالی — منتخب نظمیں — Hali — Selected Poems", "author": "Altaf Husain Hali الطاف حسین حالی", "category": "Urdu Poetry"}].forEach(function(b){idx.push({kind:'book',lib:true,id:b.id,title:b.title,hay:norm(['book books kitab kitaab library complete free read urdu کتاب اردو لائبریری',b.title,b.author,b.category].join(' '))});});
   idx.push({kind:'category',goto:'books',title:'Library / Books',
     hay:'library books book kitab kitaab لائبریری کتابیں किताबें पुस्तकालय'});
   return idx;
@@ -1513,8 +1517,13 @@ function render(){
     box.innerHTML='<div class="ss-empty">'+esc2(window.P?P('No matches found','کوئی نتیجہ نہیں ملا','कोई परिणाम नहीं मिला'):'No matches')+'</div>';
   }else{
     box.innerHTML=items.map(function(it,i){
-      return '<button type="button" role="option" data-ss="'+i+'"><span class="ss-kind">'
-        +esc2(kindLabel(it.kind))+'</span><span class="ss-title">'+esc2(it.title)+'</span></button>';
+      /* ftc-search-book-page-2026-12-16: real link to the actual page -- article static page,
+         book library page (reader / crux / free reading). */
+      var href=it.kind==='article'?'/'+(window.LANG||'en')+'/'+encodeURIComponent(it.id)+'/'
+        :it.kind==='book'?'/library/?lang='+(window.LANG||'en')+'#'+encodeURIComponent(it.id):null;
+      var inner='<span class="ss-kind">'+esc2(kindLabel(it.kind))+'</span><span class="ss-title">'+esc2(it.title)+'</span>';
+      return href?'<a role="option" data-ss="'+i+'" href="'+href+'">'+inner+'</a>'
+        :'<button type="button" role="option" data-ss="'+i+'">'+inner+'</button>';
     }).join('');
   }
   box.hidden=false;
@@ -1523,8 +1532,7 @@ function choose(it){
   box.hidden=true;input.blur();
   if(!it)return;
   if(it.kind==='article'&&window.openArticle){openArticle(it.id);return;}
-  if(it.lib){location.href='/library/?lang='+LANG+'#'+it.id;return;}
-  if(it.kind==='book'&&window.openBook){openBook(it.id);return;}
+  if(it.kind==='book'){location.href='/library/?lang='+(window.LANG||'en')+'#'+encodeURIComponent(it.id);return;}
   if(it.goto==='books'){var el=document.getElementById('books');if(el)el.scrollIntoView({behavior:'smooth'});return;}
   if(it.desk&&window.renderCards){
     window.activeDesk={en:it.desk.label.en,ur:it.desk.label.ur,hi:it.desk.label.hi||it.desk.label.en};
@@ -1541,7 +1549,7 @@ input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(r
 input.addEventListener('focus',function(){if(input.value.trim().length>=2)render();});
 input.addEventListener('keydown',function(e){
   if(box.hidden)return;
-  var btns=box.querySelectorAll('button[data-ss]');
+  var btns=box.querySelectorAll('[data-ss]');
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     e.preventDefault();if(!btns.length)return;
     active=e.key==='ArrowDown'?Math.min(active+1,btns.length-1):Math.max(active-1,0);
@@ -1550,7 +1558,7 @@ input.addEventListener('keydown',function(e){
   else if(e.key==='Escape'){box.hidden=true;}
 });
 box.addEventListener('mousedown',function(e){
-  var b=e.target.closest('button[data-ss]');if(!b)return;
+  var b=e.target.closest('[data-ss]');if(!b)return;
   e.preventDefault();choose(items[+b.dataset.ss]);
 });
 document.addEventListener('click',function(e){
@@ -1728,7 +1736,7 @@ function openFromHash(){
   var ma=h.match(/^#article-(.+)$/),mbk=h.match(/^#book-(.+)$/);
   try{
     if(ma&&window.openArticle)openArticle(decodeURIComponent(ma[1]));
-    else if(mbk&&window.openBook)openBook(decodeURIComponent(mbk[1]));
+    else if(mbk)location.href='/library/?lang='+(window.LANG||'en')+'#'+encodeURIComponent(decodeURIComponent(mbk[1]));
   }catch(e){}
   setTimeout(syncHash,0);
 }
@@ -1896,36 +1904,67 @@ function renderSidebarShuffle(){
 
 /* ftc-home-bottom-shuffle-2026-12-16 */
 (function(){
-  var grids=document.querySelectorAll('[data-hb-grid]');
-  if(!grids.length)return;
-  var SHOW=6,paused=false;
-  function paint(grid){
-    var cards=[].slice.call(grid.children);
-    cards.forEach(function(c,i){c.classList.toggle('hb-hidden',i>=SHOW);});
-  }
-  grids.forEach(paint);
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.addEventListener('visibilitychange',function(){paused=document.hidden;});
-  grids.forEach(function(grid){
-    grid.addEventListener('mouseenter',function(){paused=true;});
-    grid.addEventListener('mouseleave',function(){paused=false;});
-    grid.addEventListener('focusin',function(){paused=true;});
-    grid.addEventListener('focusout',function(){paused=false;});
+  var section=document.querySelector('.ftc-home-bottom');
+  if(!section)return;
+  /* Keep all three blocks in memory; only the selected language
+     remains in the DOM, so languages can never overlap on the page. */
+  var blocks={};
+  section.querySelectorAll('.hb-lang').forEach(function(b){
+    blocks[b.getAttribute('data-hb-lang')]=b;
   });
+  function showCount(){return window.innerWidth<=760?4:6;}
+  function paint(grid){
+    var n=showCount();
+    [].slice.call(grid.children).forEach(function(c,i){
+      c.classList.toggle('hb-hidden',i>=n);
+    });
+  }
+  function applyLang(){
+    var lang=document.documentElement.lang;
+    if(!blocks[lang])lang='en';
+    Object.keys(blocks).forEach(function(k){
+      var b=blocks[k];
+      if(k===lang){
+        b.removeAttribute('hidden');b.removeAttribute('aria-hidden');
+        if(b.parentNode!==section)section.appendChild(b);
+        var g=b.querySelector('[data-hb-grid]');if(g)paint(g);
+      }else{
+        b.setAttribute('hidden','');b.setAttribute('aria-hidden','true');
+        if(b.parentNode)b.parentNode.removeChild(b);
+      }
+    });
+  }
+  applyLang();
+  new MutationObserver(applyLang).observe(document.documentElement,
+    {attributes:true,attributeFilter:['lang']});
+  var rsz=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rsz);rsz=setTimeout(applyLang,150);
+  });
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var paused=false;
+  document.addEventListener('visibilitychange',function(){paused=document.hidden;});
+  section.addEventListener('mouseenter',function(){paused=true;});
+  section.addEventListener('mouseleave',function(){paused=false;});
+  section.addEventListener('focusin',function(){paused=true;});
+  section.addEventListener('focusout',function(){paused=false;});
   setInterval(function(){
     if(paused)return;
-    grids.forEach(function(grid){
-      if(grid.offsetParent===null)return;
-      var cards=[].slice.call(grid.children);
-      if(cards.length<=SHOW)return;
-      cards.slice(0,SHOW).forEach(function(c){c.classList.add('hb-fade');});
-      setTimeout(function(){
-        /* rotate: first 3 shown move to the end, next pages come up */
-        for(var i=0;i<3;i++)grid.appendChild(grid.children[0]);
-        paint(grid);
-        [].slice.call(grid.children).forEach(function(c){c.classList.remove('hb-fade');});
-      },420);
+    var grid=section.querySelector('[data-hb-grid]');
+    if(!grid||grid.offsetParent===null)return;
+    var n=showCount();
+    if(grid.children.length<=n)return;
+    [].slice.call(grid.children).slice(0,n).forEach(function(c){
+      c.classList.add('hb-fade');
     });
+    setTimeout(function(){
+      var step=Math.max(1,Math.floor(n/2));
+      for(var i=0;i<step;i++)grid.appendChild(grid.children[0]);
+      paint(grid);
+      [].slice.call(grid.children).forEach(function(c){
+        c.classList.remove('hb-fade');
+      });
+    },420);
   },12000);
 })();
 /* /ftc-home-bottom-shuffle-2026-12-16 */

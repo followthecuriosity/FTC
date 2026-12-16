@@ -212,7 +212,7 @@ Object.assign(T.en,{
  videosIntro:'Every documentary and Short from the Follow the Curiosity YouTube channel — Pompeii, the AI story, Mars, Baghdad, Voyager and more. Most stories are also articles here, to read and listen to.',
  aboutP1:'Follow the Curiosity covers the questions of the day in English, Urdu and Hindi — AI and new model launches, technology, finance, the world’s tech giants, viral moments and public topics, alongside the cosmos, history and science.',
  aboutP2:'This is an articles website: a daily coverage desk, full-length articles you can read or listen to, a Library of great books in Urdu translation and English, and analysis that digs out the truth behind every claim.',
- footAbout:'Where the question takes you. Articles, analysis and stories in English, Urdu and Hindi — AI, technology, finance, space, history and wonder.',
+ footAbout:'Articles, analysis and stories in English, Urdu and Hindi — technology, finance, science, history and wonder.',
  navVideos2:'YouTube Videos',navStories2:'Latest Articles',featured:'Featured Article',
  noStory:'No article found',noStorySub:'Try another word, or change the category.'
 });
@@ -231,7 +231,7 @@ Object.assign(T.ur,{
  videosIntro:'فالو دی کیوریوسٹی یوٹیوب چینل کی تمام دستاویزی فلمیں اور شارٹس — پومپی، اے آئی کی کہانی، مریخ، بغداد، وائجر اور بہت کچھ۔ زیادہ تر کہانیاں مضمون کی صورت میں یہیں بھی ہیں، پڑھنے اور سننے کے لیے۔',
  aboutP1:'فالو دی کیوریوسٹی انگریزی، اردو اور ہندی میں دن کے سوالوں کی کوریج کرتا ہے — اے آئی اور نئے ماڈلز کی لانچ، ٹیکنالوجی، فنانس، دنیا کے ٹیک جائنٹس، وائرل لمحات اور عوامی موضوعات، ساتھ کائنات، تاریخ اور سائنس۔',
  aboutP2:'یہ مضامین کی ویب سائٹ ہے: روزانہ کا کوریج ڈیسک، مکمل مضامین جو پڑھے بھی جا سکتے ہیں اور سنے بھی، اردو تراجم اور انگریزی کتابوں کی لائبریری، اور وہ تجزیہ جو ہر دعوے کے پیچھے چھپا سچ سامنے لاتا ہے۔',
- footAbout:'جہاں سوال لے جائے۔ انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — اے آئی، ٹیکنالوجی، فنانس، کائنات، تاریخ اور حیرت۔',
+ footAbout:'انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، فنانس، سائنس، تاریخ اور حیرت۔',
  navVideos2:'یوٹیوب ویڈیوز',navStories2:'تازہ مضامین',featured:'نمایاں مضمون',
  noStory:'کوئی مضمون نہیں ملا',noStorySub:'دوسرا لفظ آزمائیں یا زمرہ بدل کر دیکھیں۔'
 });

@@ -137,3 +137,35 @@ html[data-theme=light] .rel-card{background:#fff;border-color:#dde4ee;color:#0c1
 html[data-theme=light] .rel-card img{background:#eef2f7}
 html[data-theme=light] footer{border-top-color:#dde4ee}
 html[data-theme=light] a{color:#6d28d9}
+
+/* ftc-article-ads-2026-12-16: left/right/bottom slots + true light page */
+.adslot{border:1.5px dashed #44447a;border-radius:14px;background:#10102a;
+ color:#a5a3c7;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:4px;text-align:center;padding:18px 12px;
+ min-height:120px;box-sizing:border-box}
+.adslot small{font-size:.68rem;font-weight:800;letter-spacing:.22em;
+ text-transform:uppercase}
+.adslot span{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
+html[lang=ur] .adslot small,html[lang=ur] .adslot span{
+ font-family:'Noto Nastaliq Urdu',serif;letter-spacing:normal;line-height:2}
+html[lang=hi] .adslot small,html[lang=hi] .adslot span{line-height:1.7}
+.ftc-ad{margin:26px 0}
+.ftc-ad-bottom .adslot{min-height:160px}
+main.wrap{position:relative}
+@media(min-width:1280px){
+ .ftc-ad-left,.ftc-ad-right{position:absolute;top:0;bottom:0;width:160px;
+  margin:0;z-index:1}
+ .ftc-ad-left{left:-196px}
+ .ftc-ad-right{right:-196px}
+ .ftc-ad-left .adslot,.ftc-ad-right .adslot{position:sticky;top:84px;
+  height:600px;min-height:600px}
+}
+/* true light page: white background, black text (user 2026-12-16) */
+html[data-theme=light] body{background:#ffffff!important;color:#000000!important}
+html[data-theme=light] article p,html[data-theme=light] h1,
+html[data-theme=light] article h2,html[data-theme=light] .box,
+html[data-theme=light] .share-head{color:#000000}
+html[data-theme=light] .lede,html[data-theme=light] .byline,
+html[data-theme=light] figcaption{color:#1a1a1a}
+html[data-theme=light] .adslot{background:#f5f7fa;border-color:#c3cede;
+ color:#5a6a8a}

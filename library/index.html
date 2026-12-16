@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" translate="no" class="notranslate"><head>
+<meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Library — Follow the Curiosity</title><meta name="description" content="Free public-domain books by category: history, philosophy, science, literature. Read on site and resume where you left off.">
 <link rel="canonical" href="https://followthecuriosity.com/library/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -114,6 +115,37 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 .card .cover{margin-bottom:12px}
 .continue-card{display:flex;gap:14px;align-items:center}
 .continue-cover{width:54px;aspect-ratio:2/3;object-fit:contain;border-radius:6px;flex:none;background:#10102a}
+
+/* ftc-book-ads-2026-12-16: left/right/bottom slots in reader + crux */
+.adslot{border:1.5px dashed #44447a;border-radius:14px;background:#14142b;
+ color:#a5a3c7;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:4px;text-align:center;padding:18px 12px;
+ min-height:120px;box-sizing:border-box;max-width:760px;margin:0 auto}
+.adslot small{font-size:.68rem;font-weight:800;letter-spacing:.22em;
+ text-transform:uppercase}
+.adslot span{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
+html[lang=ur] .adslot small,html[lang=ur] .adslot span{
+ font-family:"Noto Nastaliq Urdu",serif;letter-spacing:normal;line-height:2}
+html[lang=hi] .adslot small,html[lang=hi] .adslot span{line-height:1.7}
+.ftc-ad{margin:26px auto;max-width:760px}
+.ftc-ad-bottom .adslot{min-height:160px}
+#reader,#cruxDetail{position:relative}
+@media(min-width:1280px){
+ #reader .ftc-ad-left,#reader .ftc-ad-right,
+ #cruxDetail .ftc-ad-left,#cruxDetail .ftc-ad-right{
+  position:absolute;top:0;bottom:0;width:160px;max-width:160px;
+  margin:0;z-index:1}
+ #reader .ftc-ad-left,#cruxDetail .ftc-ad-left{left:-6px}
+ #reader .ftc-ad-right,#cruxDetail .ftc-ad-right{right:-6px}
+ #reader .ftc-ad-left .adslot,#reader .ftc-ad-right .adslot,
+ #cruxDetail .ftc-ad-left .adslot,#cruxDetail .ftc-ad-right .adslot{
+  position:sticky;top:84px;height:600px;min-height:600px;max-width:160px}
+}
+body[data-read-theme=light] .adslot,body[data-read-theme=sepia] .adslot{
+ background:#f5f7fa;border-color:#c3cede;color:#5a6a8a}
+/* ftc-urdu-books-2026-12-16 */
+article p{white-space:pre-line}
+.card h3[lang=ur],.card p[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
 </style></head>
 <body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">
@@ -125,6 +157,7 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 <p id="status" class="status">Loading books…</p>
 <h2 id="freeHead">Free complete books</h2>
 <section class="grid" id="grid"></section>
+<section id="readSec"></section>
 <section id="cruxDetail" hidden></section>
 <section id="cruxSec"></section>
 <section id="planned"></section>
@@ -134,8 +167,8 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 <button type="button" id="prevBtn">Prev</button><button type="button" id="nextBtn">Next</button>
 <div class="prog"><i id="prog"></i></div><span id="pct"></span></div>
 <div id="toc" hidden></div><div id="shareTop"></div>
-<article id="text"></article>
-<div id="shareBottom"></div>
+<aside class="ftc-ad ftc-ad-left" data-ftc-ad="left"><div class="adslot" aria-hidden="true"><small>Advertisement</small><span>AdSense Side Slot — 160 × 600 / Responsive</span></div></aside><article id="text"></article><aside class="ftc-ad ftc-ad-right" data-ftc-ad="right"><div class="adslot" aria-hidden="true"><small>Advertisement</small><span>AdSense Side Slot — 160 × 600 / Responsive</span></div></aside>
+<div id="shareBottom"></div><aside class="ftc-ad ftc-ad-bottom" data-ftc-ad="bottom"><div class="adslot" aria-hidden="true"><small>Advertisement</small><span>AdSense Bottom Slot — Responsive</span></div></aside>
 <div class="bar"><button type="button" id="prevBtn2">← Previous chapter</button><button type="button" id="nextBtn2">Next chapter →</button></div>
 </section></main>
 <script>
@@ -146,11 +179,11 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
    state while the book file downloads; giant single-paragraph chapters are
    split into readable paragraphs; place is saved by ratio so resume lands
    correctly on any screen size. */
-var KEY='ftc-library-progress-v1',cat=null,bookLang=null,books=[],planned=[],crux=[],access=null,cur=null,ci=0,query='';
+var KEY='ftc-library-progress-v1',cat=null,bookLang=null,books=[],planned=[],crux=[],readings=[],access=null,cur=null,ci=0,query='';
 var $=function(id){return document.getElementById(id);};
 var grid=$('grid'),chips=$('chips'),plannedEl=$('planned'),continueSec=$('continueSec'),
     reader=$('reader'),chap=$('chap'),textEl=$('text'),statusEl=$('status'),tocEl=$('toc'),
-    cruxSec=$('cruxSec'),cruxDetail=$('cruxDetail'),accessChips=$('accessChips'),freeHead=$('freeHead'),langChips=$('langChips');
+    cruxSec=$('cruxSec'),cruxDetail=$('cruxDetail'),readSec=$('readSec'),accessChips=$('accessChips'),freeHead=$('freeHead'),langChips=$('langChips');
 var LANG=(function(){
   var q=(location.search||'').match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
   try{var s=localStorage.getItem('ftc-lang');if(s==='ur'||s==='hi'||s==='en')return s;}catch(e){}
@@ -168,7 +201,12 @@ var CATLABEL={
  'Science & Tech':['Science & Tech','سائنس اور ٹیکنالوجی','विज्ञान और तकनीक'],
  'Self-Improvement':['Self-Improvement','خود کو بہتر بنائیں','आत्म-सुधार'],
  'Urdu Literature':['Urdu Literature','اردو ادب','उर्दू साहित्य'],
- 'Hindi Literature':['Hindi Literature','ہندی ادب','हिन्दी साहित्य']};
+ 'Hindi Literature':['Hindi Literature','ہندی ادب','हिन्दी साहित्य'],
+ 'Urdu Dastan & Novel':['Urdu Dastan & Novel','اردو داستان و ناول','उर्दू दास्तान व उपन्यास'],
+ 'Urdu Poetry':['Urdu Poetry','اردو شاعری','उर्दू शायरी'],
+ 'Urdu History & Biography':['Urdu History & Biography','اردو تاریخ و سوانح','उर्दू इतिहास व जीवनी'],
+ 'Urdu Essays & Travel':['Urdu Essays & Travel','اردو مضامین و سفرنامے','उर्दू निबंध व यात्रा'],
+ 'Urdu Language':['Urdu Language','اردو زبان','उर्दू भाषा']};
 function catLabel(c){var x=CATLABEL[c];return x?P(x[0],x[1],x[2]):c;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function prog(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return{};}}
@@ -215,7 +253,7 @@ paintThemeBtn();
   if(q.get('access')==='free'||q.get('access')==='crux')access=q.get('access');
 })();
 fetch('catalog.json').then(function(r){if(!r.ok)throw new Error('catalog '+r.status);return r.json();}).then(function(d){
-  books=d.books||[];planned=d.planned||[];crux=d.crux||[];
+  books=d.books||[];planned=d.planned||[];crux=d.crux||[];readings=d.readings||[];
   paintAccessChips();paintLangChips();
   var cats=['All'].concat(d.categories||[]);
   chips.innerHTML=cats.map(function(c){
@@ -223,7 +261,11 @@ fetch('catalog.json').then(function(r){if(!r.ok)throw new Error('catalog '+r.sta
     return '<button type="button" data-cat="'+esc(c)+'" class="'+(on?'on':'')+'">'+esc(catLabel(c))+'</button>';}).join('');
   render();cont();
   var h=location.hash.replace('#','');
+  /* ftc-search-book-page-2026-12-16: a search/book link lands on the book's own page -- free book
+     reader, crux detail, or free-reading detail -- never a popup. */
   if(h&&books.some(function(b){return b.id===h;}))openBook(h);
+  else if(h&&crux.some(function(b){return b.id===h;}))openCrux(h);
+  else if(h&&readings.some(function(b){return b.id===h;}))openReading(h);
 }).catch(function(){
   statusEl.innerHTML='<span class="err">'+esc(P('Books could not load. Check your connection and try again.',
     'کتابیں نہیں آ سکیں۔ اپنا انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
@@ -316,17 +358,62 @@ function openCrux(id){
       'یہ ہمارے اپنے الفاظ میں خلاصہ ہے، کتاب کا متن نہیں۔ مکمل کتاب اس کے ناشر / قیمت والے نسخے کے پاس ہے۔',
       'यह हमारे अपने शब्दों में सार है, किताब का पाठ नहीं। पूरी किताब उसके प्रकाशक / सशुल्क संस्करण के पास है।'))+'</p>'
     +'<button type="button" id="cruxClose">'+esc(P('Back to books','کتابوں پر واپس','किताबों पर वापस'))+'</button></div>';
-  cruxDetail.scrollIntoView({behavior:'smooth',block:'start'});
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  cruxDetail.scrollIntoView({block:'start'});window.scrollTo(0,Math.max(0,cruxDetail.offsetTop-8));
   var c=$('cruxClose');if(c)c.onclick=function(){cruxDetail.hidden=true;cruxSec.scrollIntoView({behavior:'smooth',block:'start'});};
 }
 if(cruxSec)cruxSec.addEventListener('click',function(e){
   var c=e.target.closest('[data-crux]');if(c)openCrux(c.dataset.crux);});
+/* ftc-search-book-page-2026-12-16: Urdu classics free-reading section + own detail page */
+function renderReadings(){
+  if(!readSec)return;
+  var list=readings.filter(function(b){
+    if(access==='crux')return false;
+    if(bookLang&&b.language!==bookLang)return false;
+    if(cat&&b.category!==cat)return false;
+    if(query&&((b.titleEn+' '+(b.titleUr||'')+' '+(b.titleHi||'')+' '+cruxText(b.author)+' '+b.category).toLowerCase().indexOf(query)<0))return false;
+    return true;});
+  readSec.innerHTML=list.length?'<h2>'+esc(P('Urdu classics — free reading','اردو کلاسکس — مفت مطالعہ','उर्दू क्लासिक्स — मुफ़्त पठन'))+'</h2>'
+    +'<p class="muted">'+esc(P('Famous Urdu classics to read here free: introduction, key ideas and chapters in our words. The complete book text is added after the source and translation check.',
+      'مشہور اردو کلاسکس یہاں مفت پڑھیں: تعارف، اصل خیالات اور ابواب ہمارے اپنے الفاظ میں۔ مکمل متن اصل ماخذ اور ترجمے کی تصدیق کے بعد شامل ہوگا۔',
+      'प्रसिद्ध उर्दू क्लासिक्स यहाँ मुफ़्त पढ़ें: परिचय, मुख्य विचार और अध्याय हमारे शब्दों में। पूरा पाठ स्रोत और अनुवाद की जाँच के बाद जुड़ेगा।'))+'</p>'
+    +'<div class="grid">'+list.map(function(b){
+      return '<div class="card" data-reading="'+esc(b.id)+'" role="button" tabindex="0"><div class="cover"><img src="covers/'+esc(b.id)+'.svg" alt="'+esc(b.titleEn)+' — '+esc(cruxText(b.author))+'" loading="lazy" decoding="async"></div>'
+      +'<h3>'+esc(cruxTitle(b))+'</h3><p>'+esc(cruxText(b.author))+' · '+esc(b.year)+'</p>'
+      +'<p class="muted">'+esc(P('Free reading — introduction and chapters','مفت مطالعہ — تعارف اور ابواب','मुफ़्त पठन — परिचय और अध्याय'))+'</p>'
+      +'<p>'+esc(cruxText(b.intro))+'</p>'
+      +'<button type="button" data-reading="'+esc(b.id)+'">'+esc(P('Read free','مفت پڑھیں','मुफ़्त पढ़ें'))+'</button></div>';}).join('')+'</div>':'';
+}
+function openReading(id){
+  var b=readings.find(function(x){return x.id===id;});if(!b||!cruxDetail)return;
+  var ideas=(b.ideas&&b.ideas[LANG])||(b.ideas&&b.ideas.en)||[];
+  var chs=(b.chapters||[]).map(function(ch){
+    return '<h3>'+esc(cruxText(ch.h))+'</h3><p>'+esc(cruxText(ch.p))+'</p>';}).join('');
+  cruxDetail.hidden=false;
+  cruxDetail.innerHTML='<div class="card crux-detail"><p class="muted">'+esc(P('FREE READING','مفت مطالعہ','मुफ़्त पठन'))+'</p>'
+    +'<h2>'+esc(cruxTitle(b))+'</h2><p>'+esc(cruxText(b.author))+' · '+esc(b.year)
+    +(b.translator?' · '+esc(P('Translator','مترجم','अनुवादक'))+': '+esc(b.translator):'')+'</p>'
+    +'<p><b>'+esc(P('Introduction','تعارف','परिचय'))+'</b></p><p>'+esc(cruxText(b.intro))+'</p>'
+    +'<p><b>'+esc(P('The knowledge to take away','اصل علم جو ساتھ لے جائیں','मुख्य ज्ञान जो साथ ले जाएँ'))+'</b></p><ul>'
+    +ideas.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+    +chs
+    +'<p class="muted">'+esc(P('These chapters are in our own words. The complete book text is added after the source and translation check, so nothing here is passed off as the full book.',
+      'یہ ابواب ہمارے اپنے الفاظ میں ہیں۔ مکمل متن اصل ماخذ اور ترجمے کی تصدیق کے بعد شامل ہوگا، اس لیے یہاں کسی چیز کو مکمل کتاب نہیں کہا گیا۔',
+      'ये अध्याय हमारे अपने शब्दों में हैं। पूरा पाठ स्रोत और अनुवाद की जाँच के बाद जुड़ेगा, इसलिए यहाँ किसी चीज़ को पूरी किताब नहीं कहा गया है।'))+'</p>'
+    +'<button type="button" id="cruxClose">'+esc(P('Back to books','کتابوں پر واپس','किताबों पर वापस'))+'</button></div>';
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  cruxDetail.scrollIntoView({block:'start'});window.scrollTo(0,Math.max(0,cruxDetail.offsetTop-8));
+  var c=$('cruxClose');if(c)c.onclick=function(){cruxDetail.hidden=true;if(readSec)readSec.scrollIntoView({behavior:'smooth',block:'start'});};
+}
+if(readSec)readSec.addEventListener('click',function(e){
+  var c=e.target.closest('[data-reading]');if(c)openReading(c.dataset.reading);});
+
 function render(){
   var p=prog();
   var list=access==='crux'?[]:books.filter(function(b){
     if(cat&&b.category!==cat)return false;
     if(bookLang&&b.language!==bookLang)return false;
-    if(query&&((b.title+' '+b.author+' '+b.category+' '+b.language).toLowerCase().indexOf(query)<0))return false;
+    if(query&&((b.title+' '+(b.titleUr||'')+' '+b.author+' '+(b.authorUr||'')+' '+b.category+' '+b.language).toLowerCase().indexOf(query)<0))return false;
     return true;
   });
   if(freeHead){freeHead.hidden=access==='crux';freeHead.textContent=(bookLang?bookLang+' · ':'')+P('Free complete books — read the whole book here','مفت مکمل کتابیں — پوری کتاب یہیں پڑھیں','मुफ़्त पूरी किताबें — पूरी किताब यहीं पढ़ें');}
@@ -334,8 +421,9 @@ function render(){
     +(cat?' · '+catLabel(cat):'');
   grid.innerHTML=list.map(function(b){
     return '<div class="card" data-open="'+esc(b.id)+'" role="button" tabindex="0" aria-label="'+esc(b.title)+'">'
-      +'<div class="cover"><img src="covers/'+esc(b.id)+'.svg" alt="'+esc(b.title)+' — '+esc(b.author)+'" loading="lazy" decoding="async"></div><h3 dir="ltr">'+esc(b.title)+'</h3>'
-      +'<p dir="ltr">'+esc(b.author)+' · '+esc(b.year)+'</p>'
+      +'<div class="cover"><img src="covers/'+esc(b.id)+'.svg" alt="'+esc(b.title)+' — '+esc(b.author)+'" loading="lazy" decoding="async"></div>'
+      +(b.language==='Urdu'?'<h3 dir="rtl" lang="ur">'+esc(b.titleUr||b.title)+'</h3><p dir="rtl" lang="ur">'+esc(b.authorUr||b.author)+' · '+esc(b.year)+'</p>'
+                           :'<h3 dir="ltr">'+esc(b.title)+'</h3><p dir="ltr">'+esc(b.author)+' · '+esc(b.year)+'</p>')
       +'<p class="muted">'+esc(catLabel(b.category))+' · '+esc(b.language)+' · '+esc(b.chapters)+' '
       +esc(P('chapters · Complete free book','باب · مکمل مفت کتاب','अध्याय · पूरी मुफ़्त किताब'))+'</p>'
       +(p[b.id]?'<p>'+Math.round(p[b.id].percent||0)+'% '+esc(P('read','پڑھا گیا','पढ़ा गया'))+'</p>':'')
@@ -358,6 +446,7 @@ function render(){
                'اصل ماخذ اور ترجمے کی تصدیق کے بعد مکمل متن شامل ہوگا۔ یہ کتابیں ابھی پڑھی نہیں جا سکتیں۔',
                'स्रोत और अनुवाद की जाँच के बाद पूरा पाठ जुड़ेगा। ये किताबें अभी पढ़ी नहीं जा सकतीं।'))
         +'</p></div>';}).join(''):'';
+  renderReadings();
   renderCrux();
   if(!list.length&&!pl.length&&access!=='crux')
     grid.innerHTML='<p>'+esc(P('No complete books match — try another search or category.',
@@ -376,7 +465,7 @@ function cont(){
 }
 function showShell(title){
   grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=true;
-  if(cruxSec)cruxSec.hidden=true;if(cruxDetail)cruxDetail.hidden=true;
+  if(cruxSec)cruxSec.hidden=true;if(cruxDetail)cruxDetail.hidden=true;if(readSec)readSec.hidden=true;
   if(accessChips)accessChips.hidden=true;if(langChips)langChips.hidden=true;if(freeHead)freeHead.hidden=true;
   document.body.classList.add('reading');
   searchEl.hidden=true;reader.hidden=false;statusEl.textContent='';
@@ -435,7 +524,9 @@ function show(i,saved){
   var c=cur.chapters[ci];
   textEl.setAttribute('lang',cur.language==='Urdu'?'ur':cur.language==='Hindi'?'hi':'en');
   textEl.dir=cur.language==='Urdu'?'rtl':'ltr';
-  textEl.innerHTML='<h2 dir="ltr">'+esc(cur.title)+'</h2><p class="muted" dir="ltr">'+esc(cur.author)
+  textEl.innerHTML=(cur.language==='Urdu'
+    ?'<h2 dir="rtl" lang="ur">'+esc(cur.titleUr||cur.title)+'</h2><p class="muted" dir="rtl" lang="ur">'+esc(cur.authorUr||cur.author)
+    :'<h2 dir="ltr">'+esc(cur.title)+'</h2><p class="muted" dir="ltr">'+esc(cur.author))
     +' · '+esc(cur.rights)+'</p><h3>'+esc(chapTitle(c,ci))+'</h3>'
     +readable(c.paragraphs).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
   $('prevBtn').disabled=$('prevBtn2').disabled=ci<=0;
@@ -492,7 +583,7 @@ $('themeBtn').onclick=function(){
 $('closeBtn').onclick=function(){
   update(true);cur=null;reader.hidden=true;
   grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=false;searchEl.hidden=false;
-  if(cruxSec)cruxSec.hidden=false;if(accessChips)accessChips.hidden=false;if(langChips)langChips.hidden=false;
+  if(cruxSec)cruxSec.hidden=false;if(accessChips)accessChips.hidden=false;if(langChips)langChips.hidden=false;if(readSec)readSec.hidden=false;
   document.body.classList.remove('reading');
   history.replaceState(null,'',location.pathname+location.search);
   render();cont();scrollTo(0,0);
@@ -625,4 +716,34 @@ if(typeof _origOpenBook==='function'){
 }
 })();
 </script>
-<script src="/assets/mascot.js?v=a136541e8c" defer></script></body></html>
+<script src="/assets/mascot.js?v=6e9b2a8aa0" defer></script>
+<script>
+/* ftc-book-ads-2026-12-16: label slots in page language; crux detail
+   slots (its innerHTML is rebuilt by the library script on open) */
+(function(){
+var L={en:['Advertisement','AdSense Side Slot — 160 \u00d7 600 / Responsive','AdSense Bottom Slot — Responsive'],
+ur:['\u0627\u0634\u062a\u06c1\u0627\u0631','\u0627\u06cc\u0688\u0633\u06cc\u0646\u0633 \u0633\u0627\u0626\u06cc\u0688 \u06a9\u06cc \u062c\u06af\u06c1','\u0627\u06cc\u0688\u0633\u06cc\u0646\u0633 \u0646\u06cc\u0686\u06d2 \u06a9\u06cc \u062c\u06af\u06c1'],
+hi:['\u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928','\u090f\u0921\u0938\u0947\u0902\u0938 \u0938\u093e\u0907\u0921 \u0938\u094d\u0925\u093e\u0928','\u090f\u0921\u0938\u0947\u0902\u0938 \u0928\u0940\u091a\u0947 \u0915\u093e \u0938\u094d\u0925\u093e\u0928']};
+function lang(){var q=location.search.match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
+ try{var v=localStorage.getItem('ftc-lang');if(v==='ur'||v==='hi'||v==='en')return v;}catch(e){}
+ return 'en';}
+function slotHTML(kind){var t=L[lang()];
+ return '<aside class="ftc-ad ftc-ad-'+kind+'" data-ftc-ad="'+kind+'">'
+ +'<div class="adslot" aria-hidden="true"><small>'+t[0]+'</small><span>'
+ +(kind==='bottom'?t[2]:t[1])+'</span></div></aside>';}
+function paint(root){(root||document).querySelectorAll('[data-ftc-ad]').forEach(function(el){
+ var t=L[lang()],kind=el.getAttribute('data-ftc-ad');
+ var sm=el.querySelector('small'),sp=el.querySelector('span');
+ if(sm)sm.textContent=t[0];if(sp)sp.textContent=kind==='bottom'?t[2]:t[1];});}
+paint(document);
+var cd=document.getElementById('cruxDetail');
+if(cd&&window.MutationObserver){
+ new MutationObserver(function(){
+  if(cd.hidden||cd.querySelector('[data-ftc-ad]'))return;
+  cd.insertAdjacentHTML('afterbegin',slotHTML('left'));
+  cd.insertAdjacentHTML('beforeend',slotHTML('right')+slotHTML('bottom'));
+ }).observe(cd,{childList:true,attributes:true,attributeFilter:['hidden']});
+}
+})();
+</script>
+</body></html>
