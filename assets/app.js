@@ -1019,7 +1019,7 @@ function speakListenChunk(token,attempt){
     }
     next();
   };
-  u.onstart=function(){listenState.startedAt=Date.now();};
+  var _ftcStarted=false;u.onstart=function(){_ftcStarted=true;listenState.startedAt=Date.now();};setTimeout(function(){if(_ftcStarted||advanced||token!==listenState.token||!listenState.playing||listenState.paused)return;advanced=true;try{window.speechSynthesis.cancel();}catch(e){}if(LANG==='ur'&&listenState.fallbacks<3){var fm=listenState.mode;listenState.fallbacks++;var sk=fm==='native'?['native']:fm==='hi'?['native','hi']:['native','hi','ar'];if(chooseListenVoice(sk)){setTimeout(function(){speakListenChunk(token);},90);return;}}next();},6000); /* ftc-audio-fix-2026-12-17 */
   var wd=setTimeout(function(){
     if(advanced||token!==listenState.token||myAttempt!==listenState.attempt
        ||listenState.paused||!listenState.playing)return;
