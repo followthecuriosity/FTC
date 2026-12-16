@@ -2000,3 +2000,45 @@ footer{margin-top:26px;padding:34px 0 0}
 .topbar .fb-btn:hover{box-shadow:0 8px 20px rgba(24,119,242,.4)}
 .topbar .yt-btn:hover{box-shadow:0 8px 20px rgba(255,0,51,.35)}
 .topbar .fb-btn svg,.topbar .yt-btn svg{width:20px;height:20px;fill:#fff;flex:none}
+
+/* ftc-home-bottom-2026-12-16 */
+.ftc-home-bottom{padding:26px 20px 6px}
+.hb-lang{display:none}
+html[lang="en"] .hb-lang[data-hb-lang="en"],
+html[lang="ur"] .hb-lang[data-hb-lang="ur"],
+html[lang="hi"] .hb-lang[data-hb-lang="hi"]{display:block}
+.ftc-home-bottom h1{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.5;max-width:60ch}
+html[lang="ur"] .ftc-home-bottom h1{line-height:2.1}
+.hb-intro{color:var(--ink2);margin-top:8px;max-width:72ch;line-height:1.75}
+html[lang="ur"] .hb-intro{line-height:2.15}
+.ftc-home-bottom h2{font-size:clamp(1.15rem,2.4vw,1.45rem);margin:24px 0 14px;line-height:1.6}
+html[lang="ur"] .ftc-home-bottom h2{line-height:2.1}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hb-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);
+  transition:transform .25s,box-shadow .25s,opacity .4s}
+.hb-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.hb-card.hb-hidden{display:none}
+.hb-card.hb-fade{opacity:0}
+.hb-img{display:block;aspect-ratio:16/9;background:var(--surface2);overflow:hidden}
+.hb-img img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.hb-t{padding:12px 14px 14px;font-weight:700;font-size:.98rem;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[lang="ur"] .hb-t{line-height:2.1;-webkit-line-clamp:3;padding-top:8px;padding-bottom:18px}
+html[lang="hi"] .hb-t{line-height:1.7}
+.hb-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hb-links a{background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;
+  display:inline-flex;align-items:center;line-height:1.6}
+html[lang="ur"] .hb-links a{line-height:2}
+.ad-sidebar{min-height:250px;margin:0}
+.ad-bottom{min-height:110px;margin:22px auto 4px}
+.foot-grid{grid-template-columns:1.6fr 1fr 1fr}
+@media(max-width:760px){
+  .home-compact .ad-leaderboard{display:flex;min-height:60px}
+  .hb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ad-sidebar{min-height:200px}
+  .ftc-home-bottom{padding:20px 14px 4px}
+}
+@media(max-width:420px){.hb-grid{grid-template-columns:minmax(0,1fr)}}
+/* /ftc-home-bottom-2026-12-16 */

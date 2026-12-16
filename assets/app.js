@@ -1893,3 +1893,39 @@ function renderSidebarShuffle(){
   if(!Object.keys(spPauseReasons).length&&!reduced)spSchedule(SP_MS);
 }
 
+
+/* ftc-home-bottom-shuffle-2026-12-16 */
+(function(){
+  var grids=document.querySelectorAll('[data-hb-grid]');
+  if(!grids.length)return;
+  var SHOW=6,paused=false;
+  function paint(grid){
+    var cards=[].slice.call(grid.children);
+    cards.forEach(function(c,i){c.classList.toggle('hb-hidden',i>=SHOW);});
+  }
+  grids.forEach(paint);
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.addEventListener('visibilitychange',function(){paused=document.hidden;});
+  grids.forEach(function(grid){
+    grid.addEventListener('mouseenter',function(){paused=true;});
+    grid.addEventListener('mouseleave',function(){paused=false;});
+    grid.addEventListener('focusin',function(){paused=true;});
+    grid.addEventListener('focusout',function(){paused=false;});
+  });
+  setInterval(function(){
+    if(paused)return;
+    grids.forEach(function(grid){
+      if(grid.offsetParent===null)return;
+      var cards=[].slice.call(grid.children);
+      if(cards.length<=SHOW)return;
+      cards.slice(0,SHOW).forEach(function(c){c.classList.add('hb-fade');});
+      setTimeout(function(){
+        /* rotate: first 3 shown move to the end, next pages come up */
+        for(var i=0;i<3;i++)grid.appendChild(grid.children[0]);
+        paint(grid);
+        [].slice.call(grid.children).forEach(function(c){c.classList.remove('hb-fade');});
+      },420);
+    });
+  },12000);
+})();
+/* /ftc-home-bottom-shuffle-2026-12-16 */
