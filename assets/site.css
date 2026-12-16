@@ -2371,3 +2371,23 @@ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
   html[lang="ur"] .coverage-card h3{line-height:1.95}
   .mascot-bubble,html body .ftc-mascot-bubble{width:min(330px,calc(100vw - 24px))}
 }
+
+/* ftc-cover-orbits-voyager-2026-12-17: solar orbits + Voyager raised back to position.
+   Desktop: sun centre top 41%->34% of logo, Voyager/satellite nudged
+   up inside the slice crop. Mobile: solar top 45%->27-28%, Voyager
+   lifted 150-158 units (centre ~44%->~28% of scene, clear of the
+   rabbit/telescope), satellite lifted to match on the left. */
+.cover-solar{top:34%}
+.cv-voyager-wrap{transform:translateY(-12px)}
+.cv-sat-wrap{transform:translateY(-8px)}
+@media(max-width:760px){
+ .cover-solar{width:98%;top:27%}
+ .cv-voyager-wrap{transform:translateY(-150px)}
+ .cv-sat-wrap{transform:translateY(-132px)}
+}
+@media(max-width:420px){
+ .cover-solar{width:96%;top:28%}
+ .cv-voyager-wrap{transform:translateY(-158px)}
+ .cv-sat-wrap{transform:translateY(-140px)}
+}
+/* /ftc-cover-orbits-voyager-2026-12-17 */
