@@ -1,0 +1,12 @@
+{
+  // Follow the Curiosity — Cloudflare Workers static assets
+  // Deploy: npx wrangler deploy
+  "name": "ftc",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}
