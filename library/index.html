@@ -11,7 +11,7 @@ const prog=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
 const save=(id,p)=>{let x=prog();x[id]={...p,updated:Date.now()};localStorage.setItem(KEY,JSON.stringify(x))};
 fetch('catalog.json').then(r=>r.json()).then(d=>{books=d.books;
  chips.innerHTML=['All',...d.categories].map(c=>`<button class="${c=='All'?'on':''}" onclick="filter('${c}',this)">${c}</button>`).join('');
- planned.innerHTML='<h2>Coming after verification</h2>'+d.planned.map(p=>`<div class="card"><h3>${p.category}</h3><p class="muted">${p.titles.join(' · ')}</p><p>${p.status}</p></div>`).join('');
+ planned.innerHTML='<h2>Coming after verification</h2>'+(d.planned||[]).map(p=>`<div class="card"><h3>${p.category}</h3><p class="muted">${p.titles.join(' · ')}</p><p>${p.status}</p></div>`).join('');
  render();cont();});
 function filter(c,el){cat=c=='All'?null:c;document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render()}
 function render(){let p=prog();grid.innerHTML=books.filter(b=>!cat||b.category==cat).map(b=>`<div class="card"><div class="cover">${b.title}</div><h3>${b.title}</h3><p>${b.author} · ${b.year}</p><p class="muted">${b.category} · ${b.language} · ${b.chapters} chapters · Complete free book</p>${p[b.id]?`<p>${Math.round(p[b.id].percent||0)}% read</p>`:''}<button onclick="openBook('${b.id}')">${p[b.id]?'Continue reading':'Read free'}</button></div>`).join('')||'<p>No complete books in this category yet — see verification list below.</p>'}
