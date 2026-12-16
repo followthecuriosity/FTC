@@ -15,10 +15,13 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 /library/books/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /library/catalog.json
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/library/
+  Cache-Control: public, max-age=0, must-revalidate
 
 # ftc-static-2026-12-16: static article/listing pages
 /en/*

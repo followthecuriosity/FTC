@@ -703,10 +703,26 @@ document.getElementById('navLinks').addEventListener('click',function(e){
     closeNavMenus();if(!was){item.classList.add('open');b.setAttribute('aria-expanded','true');}
     return;
   }
+  /* Touch: first tap on a heading with subcategories opens the menu
+     (there is no hover to preview it); second tap follows the heading.
+     Without this the Library page opens before subcategories can be tapped. */
+  if(b.classList.contains('nav-main')){
+    var _item=b.closest('.nav-item');
+    if(_item&&_item.classList.contains('has-sub')&&!_item.classList.contains('open')
+       &&window.matchMedia&&window.matchMedia('(hover:none)').matches){
+      closeNavMenus();_item.classList.add('open');
+      var _c=_item.querySelector('[data-caret]');if(_c)_c.setAttribute('aria-expanded','true');
+      return;
+    }
+  }
   closeNavMenus();
   if(b.dataset.goto==='videos'){openVideosPage();return;}
   closeVideosPage();
-  if(b.dataset.bookFilterNav){location.href='/library/?lang='+LANG;return;}
+  if(b.dataset.bookFilterNav){
+    var _bf=b.dataset.bookFilterNav,_u='/library/?lang='+LANG;
+    if(_bf==='urdu')_u+='&cat='+encodeURIComponent('Urdu Literature');
+    else if(_bf==='english')_u+='&booklang=English';
+    location.href=_u;return;}
   if(b.dataset.cat){storiesExpanded=false;activeCat=b.dataset.cat;activeDesk=b.dataset.deskEn?{en:b.dataset.deskEn,ur:b.dataset.deskUr,hi:b.dataset.deskHi}:null;query=b.dataset.q||'';document.getElementById('searchInput').value=query;renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
   if(b.dataset.goto){gotoHome(b.dataset.goto);}
 });
@@ -1507,7 +1523,7 @@ function choose(it){
   box.hidden=true;input.blur();
   if(!it)return;
   if(it.kind==='article'&&window.openArticle){openArticle(it.id);return;}
-  if(it.lib){location.href='/library/#'+it.id;return;}
+  if(it.lib){location.href='/library/?lang='+LANG+'#'+it.id;return;}
   if(it.kind==='book'&&window.openBook){openBook(it.id);return;}
   if(it.goto==='books'){var el=document.getElementById('books');if(el)el.scrollIntoView({behavior:'smooth'});return;}
   if(it.desk&&window.renderCards){

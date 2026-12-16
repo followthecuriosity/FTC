@@ -51,8 +51,30 @@ article[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3}
 .ftc-share[lang="hi"] .ftc-share-head,.ftc-share[lang="hi"] .ftc-share-btn{line-height:1.7}
 @media(max-width:560px){.ftc-share{padding:12px}.ftc-share-btns{flex-basis:100%}
   .ftc-share-btn{flex:1 1 30%;padding-inline:10px}}
+
+/* ftc-qc-library-2026-12-16 */
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1;letter-spacing:normal}
+html[lang=hi] body{line-height:1.8}
+.card[data-open]{cursor:pointer}.card[data-open]:focus-visible{outline:3px solid #ec4899;outline-offset:2px}
+.langsw{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.langsw a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.langsw a[aria-current]{background:#fff;color:#14142b}
+.skel{max-width:760px;margin:30px auto;padding:22px;border-radius:16px;background:#1b1b36}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid #33335e;border-top-color:#ec4899;animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+#toc{max-width:760px;margin:10px auto;background:#1b1b36;border-radius:16px;padding:14px}
+#toc button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid #26264a;color:#f4f2ff;padding:12px 8px;cursor:pointer;font:inherit;min-height:44px}
+body[data-read-theme=sepia]{background:#f4ecd8;color:#2b2118}
+body[data-read-theme=sepia] .card,body[data-read-theme=sepia] #toc,body[data-read-theme=sepia] .skel{background:#fff8ea;color:#2b2118}
+body[data-read-theme=sepia] .bar{background:#eadfc6}body[data-read-theme=sepia] .muted{color:#6b5a44}
+body[data-read-theme=light]{background:#ffffff;color:#17172e}
+body[data-read-theme=light] .card,body[data-read-theme=light] #toc,body[data-read-theme=light] .skel{background:#f2f1fb;color:#17172e}
+body[data-read-theme=light] .bar{background:#eceaf8}body[data-read-theme=light] .muted{color:#55537a}
+body[data-read-theme=sepia] #toc button,body[data-read-theme=light] #toc button{color:inherit}
+article p{margin:0 0 1.1em}
 </style></head>
-<body><header><p><a href="/">← Follow the Curiosity</a></p><h1>Follow the Curiosity Library</h1><p>Free complete books, by category. Your place is remembered on this device.</p></header>
+<body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">
 <section id="continueSec"></section>
 <input id="libSearch" type="search" placeholder="Search books, authors, categories…" aria-label="Search books">
@@ -61,124 +83,293 @@ article[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3}
 <section class="grid" id="grid"></section>
 <section id="planned"></section>
 <section id="reader" hidden>
-<div class="bar"><button type="button" id="closeBtn">← Library</button><select id="chap" aria-label="Chapter"></select>
+<div class="bar"><button type="button" id="closeBtn">← Library</button><button type="button" id="tocBtn">Contents</button><select id="chap" aria-label="Chapter"></select><button type="button" id="themeBtn">Theme</button>
 <button type="button" id="fontMinus">A-</button><button type="button" id="fontPlus">A+</button>
 <button type="button" id="prevBtn">Prev</button><button type="button" id="nextBtn">Next</button>
 <div class="prog"><i id="prog"></i></div><span id="pct"></span></div>
-<div id="shareTop"></div>
+<div id="toc" hidden></div><div id="shareTop"></div>
 <article id="text"></article>
 <div id="shareBottom"></div>
 <div class="bar"><button type="button" id="prevBtn2">← Previous chapter</button><button type="button" id="nextBtn2">Next chapter →</button></div>
 </section></main>
 <script>
 'use strict';
-var KEY='ftc-library-progress-v1',cat=null,books=[],cur=null,ci=0,query='';
+/* ftc-qc-library-2026-12-16: trilingual library UI + smooth reader.
+   Urdu visitor gets an Urdu library (RTL, Nastaliq), not an English page.
+   Whole card opens the book; reader shell appears instantly with a loading
+   state while the book file downloads; giant single-paragraph chapters are
+   split into readable paragraphs; place is saved by ratio so resume lands
+   correctly on any screen size. */
+var KEY='ftc-library-progress-v1',cat=null,bookLang=null,books=[],planned=[],cur=null,ci=0,query='';
 var $=function(id){return document.getElementById(id);};
 var grid=$('grid'),chips=$('chips'),plannedEl=$('planned'),continueSec=$('continueSec'),
-    reader=$('reader'),chap=$('chap'),textEl=$('text'),statusEl=$('status');
+    reader=$('reader'),chap=$('chap'),textEl=$('text'),statusEl=$('status'),tocEl=$('toc');
+var LANG=(function(){
+  var q=(location.search||'').match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
+  try{var s=localStorage.getItem('ftc-lang');if(s==='ur'||s==='hi'||s==='en')return s;}catch(e){}
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(tz==='Asia/Karachi')return 'ur';
+    if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')return 'hi';}catch(e){}
+  return 'en';})();
+function P(en,ur,hi){return LANG==='ur'?ur:LANG==='hi'?hi:en;}
+var CATLABEL={
+ 'All':['All','تمام','सभी'],
+ 'Children & Family':['Children & Family','بچے اور خاندان','बच्चे और परिवार'],
+ 'English Literature':['English Literature','انگریزی ادب','अंग्रेज़ी साहित्य'],
+ 'History':['History','تاریخ','इतिहास'],
+ 'Philosophy':['Philosophy','فلسفہ','दर्शन'],
+ 'Science & Tech':['Science & Tech','سائنس اور ٹیکنالوجی','विज्ञान और तकनीक'],
+ 'Self-Improvement':['Self-Improvement','خود کو بہتر بنائیں','आत्म-सुधार'],
+ 'Urdu Literature':['Urdu Literature','اردو ادب','उर्दू साहित्य'],
+ 'Hindi Literature':['Hindi Literature','ہندی ادب','हिन्दी साहित्य']};
+function catLabel(c){var x=CATLABEL[c];return x?P(x[0],x[1],x[2]):c;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function prog(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return{};}}
 function save(id,p){try{var x=prog();x[id]=Object.assign({},p,{updated:Date.now()});localStorage.setItem(KEY,JSON.stringify(x));}catch(e){}}
+/* ---- page language ---- */
+document.documentElement.lang=LANG;
+document.documentElement.dir=LANG==='ur'?'rtl':'ltr';
+try{localStorage.setItem('ftc-lang',LANG);}catch(e){}
+document.title=P('Library — Follow the Curiosity','لائبریری — فالو دی کیوریوسٹی','पुस्तकालय — फ़ॉलो द क्यूरियोसिटी');
+$('homeLink').href='/?lang='+LANG;
+$('homeLink').textContent=(LANG==='ur'?'→ ':'← ')+P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
+$('libTitle').textContent=P('Follow the Curiosity Library','کیوریوسٹی لائبریری','क्यूरियोसिटी पुस्तकालय');
+$('libSub').textContent=P('Free complete books, by category. Your place is remembered on this device.',
+  'زمرے کے حساب سے مفت مکمل کتابیں۔ آپ جہاں چھوڑیں گے، یہیں سے دوبارہ شروع ہوگا — اسی آلے پر یاد رہے گا۔',
+  'श्रेणी के अनुसार मुफ़्त पूरी किताबें। जहाँ छोड़ेंगे, वहीं से फिर शुरू होगा — इसी डिवाइस पर याद रहेगा।');
+document.querySelectorAll('[data-langlink]').forEach(function(a){
+  if(a.dataset.langlink===LANG)a.setAttribute('aria-current','true');});
+var searchEl=$('libSearch');
+searchEl.placeholder=P('Search books, authors, categories…','کتاب، مصنف یا زمرہ تلاش کریں…','किताब, लेखक या श्रेणी खोजें…');
+searchEl.setAttribute('aria-label',searchEl.placeholder);
+statusEl.textContent=P('Loading books…','کتابیں آ رہی ہیں…','किताबें आ रही हैं…');
+$('closeBtn').textContent=(LANG==='ur'?'→ ':'← ')+P('Library','لائبریری','पुस्तकालय');
+$('tocBtn').textContent=P('Contents','فہرست','विषय-सूची');
+$('themeBtn').textContent=P('Theme','رنگ','थीम');
+$('prevBtn').textContent=P('Prev','پچھلا','पिछला');
+$('nextBtn').textContent=P('Next','اگلا','अगला');
+$('prevBtn2').textContent=(LANG==='ur'?'→ ':'← ')+P('Previous chapter','پچھلا باب','पिछला अध्याय');
+$('nextBtn2').textContent=P('Next chapter','اگلا باب','अगला अध्याय')+(LANG==='ur'?' ←':' →');
+/* font + theme remembered */
+try{
+  var _fs=parseInt(localStorage.getItem('ftc-library-font'));
+  if(_fs>=15&&_fs<=28)document.documentElement.style.setProperty('--fs',_fs+'px');
+  var _th=localStorage.getItem('ftc-library-theme');
+  if(_th==='sepia'||_th==='light')document.body.dataset.readTheme=_th;
+}catch(e){}
+/* initial filter from nav subcategory (?cat= / ?booklang=) */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('cat'))cat=q.get('cat');
+  if(q.get('booklang'))bookLang=q.get('booklang');
+})();
 fetch('catalog.json').then(function(r){if(!r.ok)throw new Error('catalog '+r.status);return r.json();}).then(function(d){
-  books=d.books||[];
+  books=d.books||[];planned=d.planned||[];
   var cats=['All'].concat(d.categories||[]);
-  chips.innerHTML=cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(c==='All'?'on':'')+'">'+esc(c)+'</button>';}).join('');
-  var planned=d.planned||[];
-  plannedEl.innerHTML=planned.length?'<h2>Coming after verification</h2>'+planned.map(function(p){
-    return '<div class="card"><h3>'+esc(p.category)+'</h3><p class="muted">'+esc((p.titles||[]).join(' · '))+'</p><p>'+esc(p.status)+'</p></div>';}).join(''):'';
-  statusEl.textContent=books.length+' complete free books';
+  chips.innerHTML=cats.map(function(c){
+    var on=(c==='All'&&!cat)||c===cat;
+    return '<button type="button" data-cat="'+esc(c)+'" class="'+(on?'on':'')+'">'+esc(catLabel(c))+'</button>';}).join('');
   render();cont();
   var h=location.hash.replace('#','');
   if(h&&books.some(function(b){return b.id===h;}))openBook(h);
-}).catch(function(e){
-  statusEl.innerHTML='<span class="err">Books could not load. Check your connection and <button type="button" onclick="location.reload()">try again</button></span>';
+}).catch(function(){
+  statusEl.innerHTML='<span class="err">'+esc(P('Books could not load. Check your connection and try again.',
+    'کتابیں نہیں آ سکیں۔ اپنا انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
+    'किताबें नहीं आ सकीं। अपना इंटरनेट देखकर फिर कोशिश करें।'))
+    +' <button type="button" onclick="location.reload()">'+esc(P('Try again','دوبارہ کوشش','फिर कोशिश'))+'</button></span>';
 });
 chips.addEventListener('click',function(e){
   var b=e.target.closest('button[data-cat]');if(!b)return;
-  cat=b.dataset.cat==='All'?null:b.dataset.cat;
+  cat=b.dataset.cat==='All'?null:b.dataset.cat;bookLang=null;
   chips.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
   render();
 });
-$('libSearch').addEventListener('input',function(e){query=e.target.value.toLowerCase().trim();render();});
-grid.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-open]');if(b)openBook(b.dataset.open);
+searchEl.addEventListener('input',function(e){query=e.target.value.toLowerCase().trim();render();});
+function cardClick(e){
+  var c=e.target.closest('[data-open]');if(c)openBook(c.dataset.open);
+}
+grid.addEventListener('click',cardClick);
+continueSec.addEventListener('click',cardClick);
+grid.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var c=e.target.closest('[data-open]');if(c){e.preventDefault();openBook(c.dataset.open);}
 });
-continueSec.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-open]');if(b)openBook(b.dataset.open);
-});
+/* warm the book file when a finger/pointer reaches the card, so the
+   tap itself feels instant even on a slow connection */
+var warmed={};
+function warm(e){
+  var c=e.target.closest?e.target.closest('[data-open]'):null;if(!c)return;
+  var b=books.find(function(x){return x.id===c.dataset.open;});
+  if(b&&!warmed[b.id]){warmed[b.id]=1;fetch(b.file).catch(function(){});}
+}
+grid.addEventListener('pointerover',warm);grid.addEventListener('touchstart',warm,{passive:true});
 function render(){
   var p=prog();
   var list=books.filter(function(b){
     if(cat&&b.category!==cat)return false;
+    if(bookLang&&b.language!==bookLang)return false;
     if(query&&((b.title+' '+b.author+' '+b.category+' '+b.language).toLowerCase().indexOf(query)<0))return false;
     return true;
   });
+  statusEl.textContent=list.length+' '+P('complete free books','مکمل مفت کتابیں','पूरी मुफ़्त किताबें')
+    +(cat?' · '+catLabel(cat):'');
   grid.innerHTML=list.map(function(b){
-    return '<div class="card"><div class="cover">'+esc(b.title)+'</div><h3>'+esc(b.title)+'</h3>'
-      +'<p>'+esc(b.author)+' · '+esc(b.year)+'</p>'
-      +'<p class="muted">'+esc(b.category)+' · '+esc(b.language)+' · '+esc(b.chapters)+' chapters · Complete free book</p>'
-      +(p[b.id]?'<p>'+Math.round(p[b.id].percent||0)+'% read</p>':'')
-      +'<button type="button" data-open="'+esc(b.id)+'">'+(p[b.id]?'Continue reading':'Read free')+'</button></div>';
-  }).join('')||'<p>No complete books match — try another search or category.</p>';
+    return '<div class="card" data-open="'+esc(b.id)+'" role="button" tabindex="0" aria-label="'+esc(b.title)+'">'
+      +'<div class="cover" dir="ltr">'+esc(b.title)+'</div><h3 dir="ltr">'+esc(b.title)+'</h3>'
+      +'<p dir="ltr">'+esc(b.author)+' · '+esc(b.year)+'</p>'
+      +'<p class="muted">'+esc(catLabel(b.category))+' · '+esc(b.language)+' · '+esc(b.chapters)+' '
+      +esc(P('chapters · Complete free book','باب · مکمل مفت کتاب','अध्याय · पूरी मुफ़्त किताब'))+'</p>'
+      +(p[b.id]?'<p>'+Math.round(p[b.id].percent||0)+'% '+esc(P('read','پڑھا گیا','पढ़ा गया'))+'</p>':'')
+      +'<button type="button" data-open="'+esc(b.id)+'">'
+      +esc(p[b.id]?P('Continue reading','پڑھنا جاری رکھیں','पढ़ना जारी रखें')
+                  :P('Read free','مفت پڑھیں','मुफ़्त पढ़ें'))+'</button></div>';
+  }).join('');
+  /* planned (Urdu/Hindi) titles: visible in their category, clearly
+     labelled as not-yet-readable instead of an empty page */
+  var pl=planned.filter(function(x){
+    if(cat&&x.category!==cat)return false;
+    if(query&&((x.category+' '+(x.titles||[]).join(' ')).toLowerCase().indexOf(query)<0))return false;
+    return true;});
+  plannedEl.innerHTML=pl.length?'<h2>'+esc(P('Coming after verification','تصدیق کے بعد آئیں گی','जाँच के बाद आएँगी'))+'</h2>'
+    +pl.map(function(x){
+      return '<div class="card"><h3>'+esc(catLabel(x.category))+'</h3><p class="muted" dir="ltr">'
+        +esc((x.titles||[]).join(' · '))+'</p><p>'
+        +esc(P('Full text is added after the source and translation check. These titles cannot be read yet.',
+               'اصل ماخذ اور ترجمے کی تصدیق کے بعد مکمل متن شامل ہوگا۔ یہ کتابیں ابھی پڑھی نہیں جا سکتیں۔',
+               'स्रोत और अनुवाद की जाँच के बाद पूरा पाठ जुड़ेगा। ये किताबें अभी पढ़ी नहीं जा सकतीं।'))
+        +'</p></div>';}).join(''):'';
+  if(!list.length&&!pl.length)
+    grid.innerHTML='<p>'+esc(P('No complete books match — try another search or category.',
+      'اس تلاش یا زمرے میں کوئی مکمل کتاب نہیں ملی — کوئی اور زمرہ دیکھیں۔',
+      'इस खोज या श्रेणी में कोई पूरी किताब नहीं मिली — कोई और श्रेणी देखें।'))+'</p>';
 }
 function cont(){
   var p=prog(),ids=Object.keys(p).sort(function(a,b){return (p[b].updated||0)-(p[a].updated||0);});
-  continueSec.innerHTML=ids.length?'<h2>Continue where you left off</h2>'+ids.slice(0,4).map(function(id){
-    var b=books.find(function(x){return x.id===id;});
-    return b?'<div class="card"><b>'+esc(b.title)+'</b> — '+Math.round(p[id].percent||0)
-      +'% <button type="button" data-open="'+esc(id)+'">Resume</button></div>':'';
-  }).join(''):'';
+  continueSec.innerHTML=ids.length?'<h2>'+esc(P('Continue where you left off','جہاں چھوڑا تھا، وہیں سے','जहाँ छोड़ा था, वहीं से'))+'</h2>'
+    +ids.slice(0,4).map(function(id){
+      var b=books.find(function(x){return x.id===id;});
+      return b?'<div class="card" data-open="'+esc(id)+'" role="button" tabindex="0"><b dir="ltr">'+esc(b.title)+'</b> — '
+        +Math.round(p[id].percent||0)+'% <button type="button" data-open="'+esc(id)+'">'
+        +esc(P('Resume','جاری رکھیں','जारी रखें'))+'</button></div>':'';
+    }).join(''):'';
+}
+function showShell(title){
+  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=true;
+  searchEl.hidden=true;reader.hidden=false;statusEl.textContent='';
+  tocEl.hidden=true;
+  textEl.innerHTML='<div class="skel"><div class="spin"></div><p style="text-align:center">'
+    +esc(P('Opening','کتاب کھل رہی ہے','किताब खुल रही है'))+' <b dir="ltr">'+esc(title)+'</b>…</p></div>';
+  scrollTo(0,0);
 }
 function openBook(id){
   var b=books.find(function(x){return x.id===id;});if(!b)return;
-  statusEl.textContent='Opening '+b.title+'…';
+  showShell(b.title);
   fetch(b.file).then(function(r){if(!r.ok)throw new Error('book '+r.status);return r.json();}).then(function(data){
-    cur=data;var p=prog()[id]||{};ci=Math.min(p.chapter||0,(cur.chapters||[]).length-1);
-    grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=true;
-    $('libSearch').hidden=true;reader.hidden=false;statusEl.textContent='';
-    chap.innerHTML=(cur.chapters||[]).map(function(c,i){return '<option value="'+i+'">'+esc(c.title||('Chapter '+(i+1)))+'</option>';}).join('');
+    cur=data;var p=prog()[id]||{};
+    ci=Math.min(p.chapter||0,(cur.chapters||[]).length-1);
+    chap.innerHTML=(cur.chapters||[]).map(function(c,i){
+      return '<option value="'+i+'">'+esc(chapTitle(c,i))+'</option>';}).join('');
+    tocEl.innerHTML=(cur.chapters||[]).map(function(c,i){
+      return '<button type="button" data-ch="'+i+'">'+esc(chapTitle(c,i))+'</button>';}).join('');
     if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-    show(ci,p.scroll||0);
+    show(ci,p);
   }).catch(function(){
-    statusEl.innerHTML='<span class="err">This book could not open. Check your connection and tap Read again.</span>';
+    textEl.innerHTML='<div class="skel"><p>'+esc(P('This book could not open. Check your connection and try again.',
+      'یہ کتاب نہیں کھل سکی۔ اپنا انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
+      'यह किताब नहीं खुल सकी। अपना इंटरनेट देखकर फिर कोशिश करें।'))
+      +'</p><button type="button" id="retryBook">'+esc(P('Try again','دوبارہ کوشش','फिर कोशिश'))+'</button></div>';
+    var rb=$('retryBook');if(rb)rb.onclick=function(){openBook(id);};
   });
 }
-function show(i,scroll){
+function chapTitle(c,i){
+  var t=String((c&&c.title)||'').trim();
+  if(!t||/^\[?illustration/i.test(t)||t.length>90)
+    return P('Chapter ','باب ','अध्याय ')+(i+1)+(t&&t.length<=90&&!/^\[?illustration/i.test(t)?' — '+t:'');
+  return t;
+}
+/* Some source books store a whole chapter as one giant paragraph.
+   Split those into readable paragraphs (sentences grouped), leave
+   normal paragraphs untouched. */
+function readable(paras){
+  var out=[];
+  (paras||[]).forEach(function(p){
+    p=String(p||'').trim();if(!p)return;
+    if(p.length<=900){out.push(p);return;}
+    var sents=p.match(/[^.!?؟۔]+[.!?؟۔]+["'”’)]?\s*/g)||[p],buf='';
+    sents.forEach(function(s){
+      if((buf+s).length>520&&buf){out.push(buf.trim());buf=s;}
+      else buf+=s;
+    });
+    if(buf.trim())out.push(buf.trim());
+  });
+  return out;
+}
+function show(i,saved){
   if(!cur||!cur.chapters||!cur.chapters.length)return;
   ci=Math.max(0,Math.min(i,cur.chapters.length-1));chap.value=ci;
   var c=cur.chapters[ci];
-  textEl.innerHTML='<h2>'+esc(cur.title)+'</h2><p class="muted">'+esc(cur.author)+' · '+esc(cur.rights)+'</p><h3>'+esc(c.title)+'</h3>'
-    +(c.paragraphs||[]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+  textEl.setAttribute('lang',cur.language==='Urdu'?'ur':cur.language==='Hindi'?'hi':'en');
+  textEl.dir=cur.language==='Urdu'?'rtl':'ltr';
+  textEl.innerHTML='<h2 dir="ltr">'+esc(cur.title)+'</h2><p class="muted" dir="ltr">'+esc(cur.author)
+    +' · '+esc(cur.rights)+'</p><h3>'+esc(chapTitle(c,ci))+'</h3>'
+    +readable(c.paragraphs).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
   $('prevBtn').disabled=$('prevBtn2').disabled=ci<=0;
   $('nextBtn').disabled=$('nextBtn2').disabled=ci>=cur.chapters.length-1;
-  requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollTo(0,scroll||0);update();});});
+  tocEl.hidden=true;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var max=document.body.scrollHeight-innerHeight,y=0;
+    if(saved&&typeof saved.ratio==='number')y=saved.ratio*Math.max(0,max);
+    else if(saved&&saved.scroll)y=saved.scroll;
+    window.scrollTo(0,y);update(true);
+  });});
 }
 var saveTimer=null;
-function update(){
-  if(!cur)return;
-  var max=document.body.scrollHeight-innerHeight,s=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-  var percent=((ci+s)/cur.chapters.length)*100;
-  $('prog').style.width=percent+'%';
-  $('pct').textContent=Math.round(percent)+'% · Chapter '+(ci+1)+' of '+cur.chapters.length+' · saved on this device';
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(function(){save(cur.id,{chapter:ci,scroll:scrollY,percent:percent});},250);
+function currentPlace(){
+  var max=document.body.scrollHeight-innerHeight;
+  var ratio=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  return {ratio:ratio,percent:((ci+ratio)/cur.chapters.length)*100};
 }
-addEventListener('scroll',function(){if(cur&&!reader.hidden)update();},{passive:true});
-chap.addEventListener('change',function(){show(+chap.value,0);});
-function next(){show(ci+1,0);}function prev(){show(ci-1,0);}
+function update(now){
+  if(!cur||reader.hidden)return;
+  var place=currentPlace();
+  $('prog').style.width=place.percent+'%';
+  $('pct').textContent=Math.round(place.percent)+'% · '
+    +P('Chapter ','باب ','अध्याय ')+(ci+1)+' '+P('of','از','/')+' '+cur.chapters.length
+    +' · '+P('saved on this device','اسی آلے پر محفوظ','इसी डिवाइस पर सुरक्षित');
+  var write=function(){save(cur.id,{chapter:ci,ratio:place.ratio,percent:place.percent});};
+  clearTimeout(saveTimer);
+  if(now)write();else saveTimer=setTimeout(write,250);
+}
+addEventListener('scroll',function(){update(false);},{passive:true});
+addEventListener('pagehide',function(){update(true);});
+document.addEventListener('visibilitychange',function(){if(document.hidden)update(true);});
+chap.addEventListener('change',function(){show(+chap.value,null);});
+tocEl.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ch]');if(b)show(+b.dataset.ch,null);
+});
+$('tocBtn').onclick=function(){tocEl.hidden=!tocEl.hidden;};
+function next(){show(ci+1,null);}function prev(){show(ci-1,null);}
 $('nextBtn').onclick=next;$('nextBtn2').onclick=next;$('prevBtn').onclick=prev;$('prevBtn2').onclick=prev;
 function font(d){
   var s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;
-  document.documentElement.style.setProperty('--fs',Math.max(15,Math.min(28,s+d*2))+'px');
+  s=Math.max(15,Math.min(28,s+d*2));
+  document.documentElement.style.setProperty('--fs',s+'px');
+  try{localStorage.setItem('ftc-library-font',String(s));}catch(e){}
 }
 $('fontMinus').onclick=function(){font(-1);};$('fontPlus').onclick=function(){font(1);};
+$('themeBtn').onclick=function(){
+  var order=['','sepia','light'],now=document.body.dataset.readTheme||'';
+  var nxt=order[(order.indexOf(now)+1)%order.length];
+  if(nxt)document.body.dataset.readTheme=nxt;else delete document.body.dataset.readTheme;
+  try{localStorage.setItem('ftc-library-theme',nxt);}catch(e){}
+};
 $('closeBtn').onclick=function(){
-  cur=null;reader.hidden=true;
-  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=false;$('libSearch').hidden=false;
-  history.replaceState(null,'',location.pathname);
-  statusEl.textContent=books.length+' complete free books';
+  update(true);cur=null;reader.hidden=true;
+  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=false;searchEl.hidden=false;
+  history.replaceState(null,'',location.pathname+location.search);
   render();cont();scrollTo(0,0);
 };
+
 </script><script>
 (function(){
 /* ftc-share-pass 2026-12-16 */
