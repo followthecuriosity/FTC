@@ -2410,3 +2410,6 @@ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
  .cv-sat-wrap{transform:translateY(-170px)}
 }
 /* /ftc-cover-solar-higher-2026-12-17 */
+
+/* roadmap 2026-12-17: dummy ad placeholders hidden until AdSense approval */
+.adslot,.ftc-ad{display:none!important}

@@ -167,3 +167,6 @@ html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
   .ftc-ad-left,.ftc-ad-right{position:static;width:auto;margin:26px 0}
   .ftc-ad-left .adslot,.ftc-ad-right .adslot{
     position:static;height:auto;min-height:120px}}
+
+/* roadmap 2026-12-17: dummy ad placeholders hidden until AdSense approval */
+.adslot,.ftc-ad{display:none!important}
