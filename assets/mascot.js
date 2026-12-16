@@ -206,6 +206,7 @@ function showBubble(){
   bubble.querySelectorAll('[data-ftc-mascot-lang]').forEach(function(b){
     b.addEventListener('click',function(){
       store('ftc-lang',b.dataset.ftcMascotLang);
+      hideBubble();
       location.href=langURL(b.dataset.ftcMascotLang);
     });
   });
@@ -214,9 +215,9 @@ function showBubble(){
   });
   document.getElementById('ftcMascotTheme').addEventListener('click',function(){
     applyTheme(currentTheme()==='dark'?'light':'dark',true,true);
-    this.querySelector('span').textContent=themeLabel();
+    hideBubble();
   });
-  clearTimeout(hideTimer);hideTimer=setTimeout(hideBubble,26000);
+  clearTimeout(hideTimer);hideTimer=setTimeout(hideBubble,5000); /* ftc-mascot-autoclose-2026-12-16 */
 }
 function hideBubble(){
   bubble.classList.remove('show');bubble.innerHTML='';

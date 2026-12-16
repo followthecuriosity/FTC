@@ -1318,9 +1318,9 @@ function showMascotBubble(){
   document.getElementById('mascotTheme').addEventListener('click',function(){
     document.documentElement.setAttribute('data-theme',currentTheme()==='dark'?'light':'dark');
     paintThemeLabels();
-    this.querySelector('span').textContent=themeLabel();
+    hideMascotBubble();
   });
-  setTimeout(hideMascotBubble,26000);
+  setTimeout(hideMascotBubble,5000); /* ftc-mascot-autoclose-2026-12-16 */
 }
 function hideMascotBubble(){bubble.classList.remove('show');bubble.innerHTML='';}
 window.addEventListener('scroll',function(){
