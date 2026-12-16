@@ -2269,3 +2269,22 @@ html[lang="hi"] .hb-t{line-height:1.6}
  .home-compact .coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 }
 /* /ftc-mobile-recording-2026-12-17 */
+
+/* ftc-trending-clip-2026-12-17: first letters clipped fix, smaller text */
+.trending-panel .t{font-size:.86rem;line-height:1.55;padding-inline:.35em;overflow:visible}
+html[lang="ur"] .trending-panel .t{font-size:.92rem;line-height:2.25!important;padding-inline:.4em;padding-top:.28em;padding-bottom:.4em}
+.trending-panel h2{padding-inline:.3em;padding-top:.15em;padding-bottom:.25em;overflow:visible}
+html[lang="ur"] .trending-panel h2{line-height:2.25!important}
+.trending-panel button{padding-inline:12px;overflow:visible}
+.hb-t{font-size:.84rem;line-height:1.5;padding:9px 14px 11px;overflow:visible}
+html[lang="ur"] .hb-t{font-size:.9rem;line-height:2.2;-webkit-line-clamp:unset;display:block;padding:10px 16px 16px;overflow:visible}
+html[lang="hi"] .hb-t{font-size:.86rem;line-height:1.65;padding-inline:14px}
+.hb-card{overflow:hidden}
+.ftc-home-bottom h1,.ftc-home-bottom h2,.hb-intro{padding-inline:.25em;overflow:visible}
+@media(max-width:760px){
+ .trending-panel .t{font-size:.82rem}
+ html[lang="ur"] .trending-panel .t{font-size:.88rem}
+ .hb-t{font-size:.8rem;padding:8px 12px 10px}
+ html[lang="ur"] .hb-t{font-size:.86rem;padding:9px 14px 14px}
+}
+/* /ftc-trending-clip-2026-12-17 */

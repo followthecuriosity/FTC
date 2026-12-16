@@ -401,6 +401,11 @@ function renderCrux(){
       +'<p>'+esc(cruxText(b.intro))+'</p>'
       +'<button type="button" data-crux="'+esc(b.id)+'">'+esc(P('Read the crux','خلاصہ پڑھیں','सार पढ़ें'))+'</button></div>';}).join('')+'</div>':'';
 }
+
+function cruxDeep(b){var t=(b.deep&&b.deep[LANG])||(b.deep&&b.deep.en)||'';if(!t)return '';
+  return t.split(/\n\s*\n/).map(function(p){var lines=p.split('\n');
+    if(lines.length>1&&lines[0].length<90)return '<p><b>'+esc(lines[0])+'</b></p><p>'+esc(lines.slice(1).join(' '))+'</p>';
+    return '<p>'+esc(p)+'</p>';}).join('');}
 function openCrux(id){
   var b=crux.find(function(x){return x.id===id;});if(!b||!cruxDetail)return;
   var ideas=(b.ideas&&b.ideas[LANG])||(b.ideas&&b.ideas.en)||[];
@@ -410,6 +415,7 @@ function openCrux(id){
     +'<p><b>'+esc(P('What this book is about','یہ کتاب کس بارے میں ہے','यह किताब किस बारे में है'))+'</b></p><p>'+esc(cruxText(b.intro))+'</p>'
     +'<p><b>'+esc(P('The knowledge to take away','اصل علم جو ساتھ لے جائیں','मुख्य ज्ञान जो साथ ले जाएँ'))+'</b></p><ul>'
     +ideas.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+    +cruxDeep(b)
     +'<p class="muted">'+esc(P('This is our own-words crux, not the book text. The complete book remains with its publisher / paid edition.',
       'یہ ہمارے اپنے الفاظ میں خلاصہ ہے، کتاب کا متن نہیں۔ مکمل کتاب اس کے ناشر / قیمت والے نسخے کے پاس ہے۔',
       'यह हमारे अपने शब्दों में सार है, किताब का पाठ नहीं। पूरी किताब उसके प्रकाशक / सशुल्क संस्करण के पास है।'))+'</p>'
