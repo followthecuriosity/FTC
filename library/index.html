@@ -146,6 +146,34 @@ body[data-read-theme=light] .adslot,body[data-read-theme=sepia] .adslot{
 /* ftc-urdu-books-2026-12-16 */
 article p{white-space:pre-line}
 .card h3[lang=ur],.card p[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+
+/* ftc-mobile-text-2026-12-16: mobile-only smaller friendly text, desktop untouched */
+@media(max-width:760px){
+ html{font-size:15px}
+ body{line-height:1.55}
+ html[lang=ur] body{line-height:2}
+ header{padding:20px 4vw}
+ header h1{font-size:1.55rem;line-height:1.45}
+ html[lang=ur] header h1{line-height:1.9}
+ .wrap{padding:16px 4vw}
+ .card{padding:14px}
+ .card h2,.card h3{font-size:1.02rem;line-height:1.5}
+ .card p,.muted{font-size:.88rem;line-height:1.6}
+ .chips button,.card button,.bar button{font-size:.88rem;padding:8px 13px}
+ #libSearch{font-size:16px;min-height:46px}
+ article{font-size:var(--fs,17px);line-height:1.8}
+ article[lang=ur]{line-height:2.15}
+ .crux-detail{font-size:.96rem;line-height:1.75}
+ .crux-detail h2{font-size:1.3rem}
+ #freeHead,#cruxSec h2{font-size:1.3rem}
+ .ftc-share-head{font-size:.94rem}
+ .ftc-share-btn{font-size:.85rem}
+}
+@media(max-width:420px){
+ html{font-size:14.5px}
+ header h1{font-size:1.45rem}
+ article{font-size:var(--fs,16.5px)}
+}
 </style></head>
 <body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">

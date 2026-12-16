@@ -2099,3 +2099,50 @@ html[lang="hi"] .hb-t{line-height:1.6}
   .hb-intro{font-size:.9rem}
 }
 /* /ftc-home-bottom-single-2026-12-16 */
+
+/* ftc-mobile-text-2026-12-16: mobile-only smaller friendly text, desktop untouched */
+@media(max-width:760px){
+ html{font-size:15px}
+ body{line-height:1.5}
+ html[lang="ur"] body{line-height:1.95}
+ html[lang="hi"] body{line-height:1.65}
+ .wrap{padding-left:14px;padding-right:14px}
+ .topbar{font-size:.76rem}
+ .topbar .slogan{font-size:.92rem}
+ .lang-switch button{font-size:.8rem;padding:6px 12px}
+ .theme-btn,.yt-btn{font-size:.78rem;padding:7px 12px}
+ .masthead{padding:26px 14px 24px}
+ .logo-main{font-size:clamp(2.25rem,11vw,3.4rem)}
+ .logo-tag{font-size:1rem}
+ .logo-sub{font-size:.78rem}
+ .nav-links button{font-size:.84rem;padding:8px 6px}
+ .searchbox input{font-size:16px} /* prevents iOS zoom, visually compact container */
+ .ticker-label{font-size:.7rem;padding:8px 12px}
+ .ticker-track{font-size:.85rem}
+ .hero{padding-top:18px}
+ .lead-body{padding:20px}
+ .lead-body h1{font-size:1.45rem;line-height:1.35}
+ html[lang="ur"] .lead-body h1{font-size:1.35rem;line-height:1.85}
+ .lead-body p{font-size:.92rem}
+ .side-card h3{font-size:1rem}
+ .side-card p{font-size:.82rem}
+ section{padding:24px 0}
+ .sec-head{margin-bottom:16px}
+ .sec-head h2{font-size:1.35rem;line-height:1.45}
+ .sec-head .alt-name{font-size:1rem}
+ h2{font-size:1.3rem}
+ h3{font-size:1.02rem}
+ p,li{font-size:.94rem}
+ .card h3,.story-card h3,.video-card h3,.coverage-card h3{font-size:1rem;line-height:1.45}
+ .card p,.story-card p,.video-card p,.coverage-card p{font-size:.86rem;line-height:1.55}
+ .meta{font-size:.78rem}
+ footer{font-size:.88rem}
+ footer h3,footer h4{font-size:1rem}
+ .adslot span{font-size:.8rem}
+}
+@media(max-width:420px){
+ html{font-size:14.5px}
+ .lead-body h1{font-size:1.35rem}
+ html[lang="ur"] .lead-body h1{font-size:1.28rem}
+ .sec-head h2{font-size:1.25rem}
+}

@@ -169,3 +169,35 @@ html[data-theme=light] .lede,html[data-theme=light] .byline,
 html[data-theme=light] figcaption{color:#1a1a1a}
 html[data-theme=light] .adslot{background:#f5f7fa;border-color:#c3cede;
  color:#5a6a8a}
+
+/* ftc-mobile-text-2026-12-16: mobile-only smaller friendly text, desktop untouched */
+@media(max-width:760px){
+ html{font-size:15px}
+ body{line-height:1.65}
+ html[lang=ur] body{line-height:2.05}
+ html[lang=hi] body{line-height:1.75}
+ .wrap{padding-left:15px;padding-right:15px;padding-bottom:44px}
+ .brand{font-size:.98rem}
+ nav.topnav a{font-size:.9rem;padding:5px 3px}
+ .kicker{margin-top:24px;font-size:.92rem}
+ h1{font-size:1.5rem;line-height:1.4}
+ html[lang=ur] h1{line-height:1.9}
+ .lede{font-size:1rem;line-height:1.65}
+ html[lang=ur] .lede{line-height:2}
+ .meta,.byline{font-size:.86rem}
+ figcaption{font-size:.88rem;padding:10px 13px}
+ article p{font-size:1rem;line-height:1.75}
+ html[lang=ur] article p{line-height:2.1}
+ article h2{font-size:1.25rem;margin:26px 0 8px}
+ .box{padding:15px 16px}
+ .box li{font-size:.95rem}
+ .share-head{font-size:.95rem}
+ .share-btn{font-size:.86rem;min-height:42px;padding:8px 12px}
+ .rel-card span{font-size:.94rem;padding:10px 12px}
+ footer{font-size:.9rem}
+}
+@media(max-width:420px){
+ html{font-size:14.5px}
+ h1{font-size:1.42rem}
+ article p{font-size:.98rem}
+}
