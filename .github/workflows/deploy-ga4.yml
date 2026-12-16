@@ -1,0 +1,61 @@
+name: Deploy GA4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-ga4.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-ga4
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Replace website files from package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACKAGE="ftc-website-cloudflare-ga4-20261216.zip"
+          test -f "$PACKAGE"
+          rm -rf /tmp/ftc-deploy
+          mkdir -p /tmp/ftc-deploy
+          unzip -q "$PACKAGE" -d /tmp/ftc-deploy
+          SOURCE="/tmp/ftc-deploy"
+          if [ ! -f "$SOURCE/wrangler.toml" ]; then
+            FOUND="$(find /tmp/ftc-deploy -mindepth 2 -maxdepth 3 -name wrangler.toml -print -quit)"
+            test -n "$FOUND"
+            SOURCE="$(dirname "$FOUND")"
+          fi
+          test -f "$SOURCE/wrangler.toml"
+          test -f "$SOURCE/public/index.html"
+          test -f "$SOURCE/public/styles.css"
+          test -f "$SOURCE/public/script.js"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SOURCE"/. .
+          rm -f "$PACKAGE" .github/workflows/deploy-ga4.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+
+      - name: Commit deployed website
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy GA4 website"
+          git push origin HEAD:main
