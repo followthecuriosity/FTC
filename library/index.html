@@ -19,6 +19,38 @@ article[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3}
 #libSearch{width:100%;min-height:48px;border-radius:999px;border:1px solid #444;padding:10px 18px;margin:8px 0 14px;font:inherit;background:#1b1b36;color:#fff}
 .status{padding:18px}.err{background:#3b1530;border-radius:14px;padding:16px}
 @media(max-width:760px){.wrap{padding:16px 4vw}article{font-size:var(--fs,18px)}.cover{min-height:120px}}
+
+/* share bar: library book reader (ftc-share-pass) */
+.ftc-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0;
+  padding:14px 16px;border:1px solid #33335e;border-radius:16px;background:#1b1b36;max-width:100%;box-sizing:border-box}
+.ftc-share-compact{padding:10px 14px}
+.ftc-share-head{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#f4f2ff;line-height:1.5}
+.ftc-share-head svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto}
+.ftc-share-btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 320px;min-width:0}
+.ftc-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:9px 14px;border:0;border-radius:999px;color:#fff;font:inherit;font-weight:800;font-size:.9rem;
+  line-height:1.35;text-decoration:none;cursor:pointer;flex:1 1 auto;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.ftc-share-btn svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto}
+.ftc-share-btn:hover{filter:brightness(1.08)}
+.ftc-share-btn:focus-visible{outline:3px solid #ec4899;outline-offset:2px}
+.ftc-share-facebook{background:#1877f2}.ftc-share-whatsapp{background:#1faa55}
+.ftc-share-instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.ftc-share-tiktok{background:#111}.ftc-share-x{background:#000}.ftc-share-telegram{background:#229ed9}
+.ftc-share-copy{background:#26264a;color:#fff;border:1px solid #44447a}
+.ftc-share-more{background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)}
+.ftc-share-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:9999;
+  background:#f4f2ff;color:#14142b;font-weight:800;padding:13px 20px;border-radius:999px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;
+  max-width:min(92vw,560px);text-align:center;line-height:1.6}
+.ftc-share-toast.show{opacity:1;transform:translate(-50%,0)}
+.ftc-share[lang="ur"],.ftc-share[lang="ur"] *,.ftc-share-toast[lang="ur"]{
+  font-family:"Noto Nastaliq Urdu",serif;letter-spacing:normal!important;word-spacing:normal!important}
+.ftc-share[lang="ur"] .ftc-share-head{line-height:2.1;padding:4px 2px}
+.ftc-share[lang="ur"] .ftc-share-btn{line-height:2;padding-top:8px;padding-bottom:10px}
+.ftc-share-toast[lang="ur"]{line-height:2.1;padding-top:10px;padding-bottom:14px}
+.ftc-share[lang="hi"] .ftc-share-head,.ftc-share[lang="hi"] .ftc-share-btn{line-height:1.7}
+@media(max-width:560px){.ftc-share{padding:12px}.ftc-share-btns{flex-basis:100%}
+  .ftc-share-btn{flex:1 1 30%;padding-inline:10px}}
 </style></head>
 <body><header><p><a href="/">← Follow the Curiosity</a></p><h1>Follow the Curiosity Library</h1><p>Free complete books, by category. Your place is remembered on this device.</p></header>
 <main class="wrap">
@@ -33,7 +65,9 @@ article[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3}
 <button type="button" id="fontMinus">A-</button><button type="button" id="fontPlus">A+</button>
 <button type="button" id="prevBtn">Prev</button><button type="button" id="nextBtn">Next</button>
 <div class="prog"><i id="prog"></i></div><span id="pct"></span></div>
+<div id="shareTop"></div>
 <article id="text"></article>
+<div id="shareBottom"></div>
 <div class="bar"><button type="button" id="prevBtn2">← Previous chapter</button><button type="button" id="nextBtn2">Next chapter →</button></div>
 </section></main>
 <script>
@@ -145,4 +179,131 @@ $('closeBtn').onclick=function(){
   statusEl.textContent=books.length+' complete free books';
   render();cont();scrollTo(0,0);
 };
-</script></body></html>
+</script><script>
+(function(){
+/* ftc-share-pass 2026-12-16 */
+var BASE='https://followthecuriosity.com';
+var SLANG=(function(){var q=(location.search||'').match(/[?&]lang=(ur|hi|en)\b/);var s=q?q[1]:null;if(!s){try{s=localStorage.getItem('ftc-lang');}catch(e){}}return s==='ur'||s==='hi'?s:'en';})();function lang(){return SLANG;}
+function pp(en,ur,hi){return lang()==='ur'?ur:lang()==='hi'?hi:en;}
+function escS(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var ICONS={
+ facebook:'<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/>',
+ whatsapp:'<path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm5.2 13.4c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/>',
+ instagram:'<path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.6 1.3-3.8 3.9-3.9 1-.1 1.3-.1 3.8-.1M12 2.5c-2.6 0-2.9 0-3.9.1-3.4.2-5.2 2-5.4 5.4 0 1-.1 1.3-.1 4s0 3 .1 4c.2 3.4 2 5.2 5.4 5.4 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.2-2 5.4-5.4.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.4-2-5.2-5.4-5.4-1-.1-1.3-.1-3.9-.1z"/>',
+ tiktok:'<path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 15c0-3.1 2.6-5.5 5.9-5.3v3.1c-1.5-.3-2.8.7-2.8 2.2 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-2.9V3h3.1z"/>',
+ x:'<path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/>',
+ telegram:'<path d="M21.9 4.6 18.7 19.3c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13.3 2.3 11.9c-1-.3-1-1 .2-1.5l17.9-6.9c.8-.3 1.6.2 1.5 1.1z"/>',
+ copy:'<path d="M10.6 13.4a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.7 1.7 1.4 1.4 1.7-1.7a2.5 2.5 0 1 1 3.6 3.6l-3 3a2.5 2.5 0 0 1-3.6 0l-1.4 1.4zM13.4 10.6a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.7-1.7-1.4-1.4-1.7 1.7a2.5 2.5 0 1 1-3.6-3.6l3-3a2.5 2.5 0 0 1 3.6 0l1.4-1.4z"/>',
+ more:'<path d="M18 16.1a3 3 0 0 0-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1a3 3 0 1 0-.9-1.7l-7 4.1a3 3 0 1 0 0 4.8l7.1 4.2a3 3 0 1 0 2.9-2.5z"/>',
+ share:'<path d="M18 16.1a3 3 0 0 0-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1a3 3 0 1 0-.9-1.7l-7 4.1a3 3 0 1 0 0 4.8l7.1 4.2a3 3 0 1 0 2.9-2.5z"/>'
+};
+function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+ICONS[n]+'</svg>';}
+function shareHTML(kind,title,url,compact){
+  var text=title+' \u2014 Follow the Curiosity';
+  var eu=encodeURIComponent(url),et=encodeURIComponent(text),ett=encodeURIComponent(title);
+  var items=[
+   {k:'facebook',label:pp('Facebook','\u0641\u06cc\u0633 \u0628\u06a9','\u092b\u0947\u0938\u092c\u0941\u0915'),
+    href:'https://www.facebook.com/sharer/sharer.php?u='+eu},
+   {k:'whatsapp',label:pp('WhatsApp','\u0648\u0627\u0679\u0633 \u0627\u06cc\u067e','\u0935\u094d\u0939\u093e\u091f\u094d\u0938\u090f\u092a'),
+    href:'https://wa.me/?text='+encodeURIComponent(text+'\n'+url)},
+   {k:'instagram',label:pp('Instagram','\u0627\u0646\u0633\u0679\u0627\u06af\u0631\u0627\u0645','\u0907\u0902\u0938\u094d\u091f\u093e\u0917\u094d\u0930\u093e\u092e'),copy:'instagram'},
+   {k:'tiktok',label:pp('TikTok','\u0679\u06a9 \u0679\u0627\u06a9','\u091f\u093f\u0915\u091f\u0949\u0915'),copy:'tiktok'},
+   {k:'x',label:pp('X','\u0627\u06cc\u06a9\u0633','\u090f\u0915\u094d\u0938'),
+    href:'https://x.com/intent/post?text='+ett+'&url='+eu},
+   {k:'telegram',label:pp('Telegram','\u0679\u06cc\u0644\u06cc \u06af\u0631\u0627\u0645','\u091f\u0947\u0932\u0940\u0917\u094d\u0930\u093e\u092e'),
+    href:'https://t.me/share/url?url='+eu+'&text='+et},
+   {k:'copy',label:pp('Copy Link','\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u06a9\u0631\u06cc\u06ba','\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902'),copy:'copy'}
+  ];
+  if(navigator.share)items.push({k:'more',
+    label:pp('More','\u0645\u0632\u06cc\u062f','\u0914\u0930 \u0935\u093f\u0915\u0932\u094d\u092a'),native:true});
+  var head=kind==='book'
+    ?pp('Share this book','\u0627\u0633 \u06a9\u062a\u0627\u0628 \u06a9\u0648 \u0634\u06cc\u0626\u0631 \u06a9\u0631\u06cc\u06ba','\u0907\u0938 \u0915\u093f\u0924\u093e\u092c \u0915\u094b \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902')
+    :pp('Share this article','\u0627\u0633 \u0645\u0636\u0645\u0648\u0646 \u06a9\u0648 \u0634\u06cc\u0626\u0631 \u06a9\u0631\u06cc\u06ba','\u0907\u0938 \u0932\u0947\u0916 \u0915\u094b \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902');
+  function aria(it){
+    if(it.copy==='copy')return it.label;
+    if(it.native)return pp('More sharing options','\u0645\u0632\u06cc\u062f \u0634\u06cc\u0626\u0631 \u06a9\u06d2 \u0637\u0631\u06cc\u0642\u06d2','\u0914\u0930 \u0938\u093e\u091d\u093e \u0915\u0930\u0928\u0947 \u0915\u0947 \u0935\u093f\u0915\u0932\u094d\u092a');
+    return lang()==='ur'?it.label+' \u067e\u0631 \u0634\u06cc\u0626\u0631 \u06a9\u0631\u06cc\u06ba'
+      :lang()==='hi'?it.label+' \u092a\u0930 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902'
+      :'Share on '+it.label;
+  }
+  return '<div class="ftc-share'+(compact?' ftc-share-compact':'')+'" data-share-kind="'+kind
+    +'" data-share-title="'+escS(title)+'" data-share-url="'+escS(url)+'">'
+    +'<span class="ftc-share-head">'+icon('share')+escS(head)+'</span>'
+    +'<span class="ftc-share-btns">'+items.map(function(it){
+      var inner=icon(it.k)+'<span>'+escS(it.label)+'</span>';
+      var cls='ftc-share-btn ftc-share-'+it.k;
+      if(it.href)return '<a class="'+cls+'" href="'+escS(it.href)
+        +'" target="_blank" rel="noopener noreferrer" aria-label="'+escS(aria(it))+'">'+inner+'</a>';
+      return '<button type="button" class="'+cls+'" aria-label="'+escS(aria(it))+'"'
+        +(it.native?' data-share-native="1"':' data-share-copy="'+it.copy+'"')+'>'+inner+'</button>';
+    }).join('')+'</span></div>';
+}
+window.__ftcShareHTML=shareHTML;
+var toastEl=null,toastTimer=null;
+function toast(msg){
+  if(!toastEl){toastEl=document.createElement('div');toastEl.className='ftc-share-toast';
+    toastEl.setAttribute('role','status');toastEl.setAttribute('lang',lang());toastEl.dir=lang()==='ur'?'rtl':'ltr';toastEl.setAttribute('aria-live','polite');
+    document.body.appendChild(toastEl);}
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},3400);
+}
+function copyFallback(txt){
+  return new Promise(function(resolve,reject){
+    var ta=document.createElement('textarea');ta.value=txt;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();ok?resolve():reject(new Error('copy failed'));
+  });
+}
+function copyText(txt){
+  if(navigator.clipboard&&window.isSecureContext)
+    return navigator.clipboard.writeText(txt).catch(function(){return copyFallback(txt);});
+  return copyFallback(txt);
+}
+document.addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('[data-share-copy],[data-share-native]'):null;
+  if(!btn)return;
+  var bar=btn.closest('.ftc-share');if(!bar)return;
+  var url=bar.getAttribute('data-share-url')||location.href;
+  var title=bar.getAttribute('data-share-title')||document.title;
+  if(btn.hasAttribute('data-share-native')){
+    if(navigator.share)navigator.share({title:title,
+      text:title+' \u2014 Follow the Curiosity',url:url}).catch(function(){});
+    return;
+  }
+  var where=btn.getAttribute('data-share-copy');
+  copyText(url).then(function(){
+    if(where==='instagram')toast(pp('Link copied \u2014 paste it in Instagram',
+      '\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u06c1\u0648 \u06af\u06cc\u0627 \u2014 \u0627\u0646\u0633\u0679\u0627\u06af\u0631\u0627\u0645 \u067e\u0631 \u067e\u06cc\u0633\u0679 \u06a9\u0631\u06cc\u06ba',
+      '\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0939\u094b \u0917\u092f\u093e \u2014 \u0907\u0902\u0938\u094d\u091f\u093e\u0917\u094d\u0930\u093e\u092e \u092a\u0930 \u092a\u0947\u0938\u094d\u091f \u0915\u0930\u0947\u0902'));
+    else if(where==='tiktok')toast(pp('Link copied \u2014 paste it in TikTok',
+      '\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u06c1\u0648 \u06af\u06cc\u0627 \u2014 \u0679\u06a9 \u0679\u0627\u06a9 \u067e\u0631 \u067e\u06cc\u0633\u0679 \u06a9\u0631\u06cc\u06ba',
+      '\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0939\u094b \u0917\u092f\u093e \u2014 \u091f\u093f\u0915\u091f\u0949\u0915 \u092a\u0930 \u092a\u0947\u0938\u094d\u091f \u0915\u0930\u0947\u0902'));
+    else toast(pp('Link copied!','\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u06c1\u0648 \u06af\u06cc\u0627!','\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0939\u094b \u0917\u092f\u093e!'));
+  }).catch(function(){
+    toast(pp('Could not copy \u2014 copy the link from the address bar',
+      '\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u0646\u06c1\u06cc\u06ba \u06c1\u0648\u0627 \u2014 \u0627\u06cc\u0688\u0631\u06cc\u0633 \u0628\u0627\u0631 \u0633\u06d2 \u06a9\u0627\u067e\u06cc \u06a9\u0631\u06cc\u06ba',
+      '\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906 \u2014 \u090f\u0921\u094d\u0930\u0947\u0938 \u092c\u093e\u0930 \u0938\u0947 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902'));
+  });
+});
+function renderBookShare(id,title){
+  var url=BASE+'/library/#'+encodeURIComponent(id);
+  var top=document.getElementById('shareTop'),bot=document.getElementById('shareBottom');
+  if(top){top.innerHTML=shareHTML('book',title,url,true);
+    var t=top.firstElementChild;if(t){t.setAttribute('lang',lang());t.dir=lang()==='ur'?'rtl':'ltr';}}
+  if(bot){bot.innerHTML=shareHTML('book',title,url,false);
+    var b2=bot.firstElementChild;if(b2){b2.setAttribute('lang',lang());b2.dir=lang()==='ur'?'rtl':'ltr';}}
+}
+var _origOpenBook=window.openBook;
+if(typeof _origOpenBook==='function'){
+  window.openBook=function(id){
+    var b=(window.books||[]).find(function(x){return x.id===id;});
+    if(b)renderBookShare(b.id,b.title+(b.author?' \u2014 '+b.author:''));
+    return _origOpenBook(id);
+  };
+}
+})();
+</script>
+</body></html>
