@@ -1,0 +1,46 @@
+name: Deploy temp
+on:
+  push:
+    paths:
+      - 'ftc-website-cloudflare.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract package and commit
+        run: |
+          set -eux
+          test -f ftc-website-cloudflare.zip
+          rm -rf /tmp/extract
+          mkdir -p /tmp/extract
+          unzip -q ftc-website-cloudflare.zip -d /tmp/extract
+          SRC=/tmp/extract
+          if [ ! -e "$SRC/index.html" ]; then
+            count=$(find "$SRC" -mindepth 1 -maxdepth 1 ! -name __MACOSX | wc -l)
+            if [ "$count" = "1" ]; then
+              only=$(find "$SRC" -mindepth 1 -maxdepth 1 ! -name __MACOSX)
+              if [ -d "$only" ]; then SRC="$only"; fi
+            fi
+          fi
+          echo "Source: $SRC"
+          ls -la "$SRC"
+          test -e "$SRC/index.html"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name ftc-website-cloudflare.zip -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          find . -name .DS_Store -delete
+          rm -f ftc-website-cloudflare.zip
+          rm -f .github/workflows/deploy-temp.yml
+          find .github -type d -empty -delete 2>/dev/null || true
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 200
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Deploy full ftc-website-cloudflare.zip"
+          git push origin HEAD:main
