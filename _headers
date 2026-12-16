@@ -10,3 +10,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/*.html
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/library/books/*
+  Cache-Control: public, max-age=604800
+
+/library/catalog.json
+  Cache-Control: public, max-age=3600, must-revalidate

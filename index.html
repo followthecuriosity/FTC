@@ -84,7 +84,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Lora:ital,wght@0,500;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -1849,8 +1849,45 @@ html[lang="hi"] .topbar .top-search input::placeholder{line-height:1.8}
   .topbar .top-search input{min-width:0;padding:6px 4px}
   html[lang="ur"] .topbar .top-search input{padding:6px 6px;line-height:2.1}
 }
+
+/* speed pass 2026-12-16 */
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+img{height:auto}
+
+/* responsive pass: complete images, no crop, no overflow, text folds */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg{max-width:100%}
+img{height:auto}
+p,h1,h2,h3,h4,span,a,button,li{overflow-wrap:break-word;word-break:normal}
+.article p,.article li,.card-body p,.lead-body p{overflow-wrap:anywhere}
+.grid,.cards,.hero-grid,.layout,.side-stack{min-width:0}
+.grid>*,.cards>*,.hero-grid>*,.layout>*{min-width:0}
+/* article/lead/card pictures: whole picture visible, never cropped */
+.lead-card img,.card .thumb img,.article figure img,.x-card .x-pic img,
+.coverage-card .cc-img img,.hub-tile img,.cat-tile img,.side-card img,
+.ranked .thumb img,.niche-card img{
+  object-fit:contain!important;object-position:center!important;
+  background:var(--surface2,#101736)}
+.lead-card img{background:#0a1030}
+.card .thumb,.x-card .x-pic{aspect-ratio:16/9;background:var(--surface2,#101736)}
+.article figure img{width:100%;height:auto;aspect-ratio:auto;max-height:72vh}
+.lead-card{min-height:min(480px,78vw)}
+@media(max-width:760px){
+  .lead-card{min-height:0;aspect-ratio:4/3.4}
+  .lead-body{padding:18px}
+  .card .thumb{aspect-ratio:16/10}
+  .side-card{grid-template-columns:96px minmax(0,1fr)}
+  .side-card img{width:96px;height:auto;aspect-ratio:1}
+  section{padding:24px 0}
+}
+@media(max-width:420px){
+  .lead-card{aspect-ratio:4/4.1}
+  .lead-body h1{font-size:1.45rem}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Follow the Curiosity","alternateName":"Jahan Sawal Le Jaye","url":"https://followthecuriosity.com/","inLanguage":["en","ur","hi"],"publisher":{"@type":"Organization","name":"Follow the Curiosity","url":"https://followthecuriosity.com/","logo":"https://followthecuriosity.com/assets/icon-512.png","sameAs":["https://www.youtube.com/@followthecuriosity"]}}</script>
+<link rel="alternate" hreflang="en" href="https://followthecuriosity.com/?lang=en"><link rel="alternate" hreflang="ur" href="https://followthecuriosity.com/?lang=ur"><link rel="alternate" hreflang="hi" href="https://followthecuriosity.com/?lang=hi"><link rel="alternate" hreflang="x-default" href="https://followthecuriosity.com/"><meta name="twitter:card" content="summary_large_image"><link rel="dns-prefetch" href="https://www.youtube.com"><link rel="dns-prefetch" href="https://i.ytimg.com">
 </head>
 <body>
 
@@ -6901,6 +6938,20 @@ try{
     }).catch(function(){});
   }
 }catch(e){}
+</script>
+<script>
+(function(){function fix(){var imgs=document.querySelectorAll('img');imgs.forEach(function(im,i){im.decoding='async';if(i>2&&!im.hasAttribute('loading'))im.loading='lazy';});}
+if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
+new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true});})();
+</script>
+<script>
+(function(){function fix(){document.querySelectorAll('img[src*="assets/img/img-"]').forEach(function(im){
+ if(im.dataset.srcsetDone)return;var m=im.getAttribute('src').match(/img-(\d+)\.webp/);if(!m)return;
+ im.srcset='assets/img/img-'+m[1]+'-480.webp 480w, '+im.getAttribute('src')+' 1024w';
+ im.sizes='(max-width:760px) 100vw, (max-width:1200px) 50vw, 640px';
+ im.decoding='async';im.dataset.srcsetDone='1';});}
+if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
+new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});})();
 </script>
 </body>
 </html>

@@ -24,3 +24,8 @@ Cloudflare creates the DNS records itself — do not add A records manually.
 ## Updating content
 Edit `index.html` (article data lives in its script blocks), add new
 images under `assets/img/`, bump `sitemap.xml` lastmod, push to `main`.
+
+## Library
+Categorized public-domain library at /library/ (catalog.json + books/*.json, separate from index.html).
+Rebuild/extend first batch: python3 ~/workspace/ftc-tools/library_build.py
+Reader resume: localStorage key ftc-library-progress-v1 (chapter, scroll, percent per book).

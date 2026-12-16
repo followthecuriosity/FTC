@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://followthecuriosity.com/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://followthecuriosity.com/</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://followthecuriosity.com/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://followthecuriosity.com/?lang=ur"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://followthecuriosity.com/?lang=hi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://followthecuriosity.com/"/>
+  </url>
+  <url><loc>https://followthecuriosity.com/about.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+  </url>
+  <url><loc>https://followthecuriosity.com/privacy.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.3</priority>
+  </url>
+  <url><loc>https://followthecuriosity.com/contact.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
   </url>
 </urlset>
