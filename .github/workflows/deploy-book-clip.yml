@@ -1,0 +1,24 @@
+name: Deploy book clip
+
+on:
+  push:
+    paths:
+      - ".github/workflows/deploy-book-clip.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit package
+        run: |
+          unzip -o ftc-website-cloudflare-book-clip-20261216.zip
+          rm ftc-website-cloudflare-book-clip-20261216.zip .github/workflows/deploy-book-clip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy book clip package"
+          git push
