@@ -2391,3 +2391,22 @@ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
  .cv-sat-wrap{transform:translateY(-140px)}
 }
 /* /ftc-cover-orbits-voyager-2026-12-17 */
+
+/* ftc-cover-solar-higher-2026-12-17: solar system raised further into the empty sky.
+   Desktop sun centre top 34%->22% of logo; mobile 27%->14%
+   (<=420px 28%->15%), width 98/96%->94/92% against top clipping.
+   Voyager/satellite lifted a little more to match. */
+.cover-solar{top:22%}
+.cv-voyager-wrap{transform:translateY(-22px)}
+.cv-sat-wrap{transform:translateY(-18px)}
+@media(max-width:760px){
+ .cover-solar{width:94%;top:14%}
+ .cv-voyager-wrap{transform:translateY(-185px)}
+ .cv-sat-wrap{transform:translateY(-162px)}
+}
+@media(max-width:420px){
+ .cover-solar{width:92%;top:15%}
+ .cv-voyager-wrap{transform:translateY(-193px)}
+ .cv-sat-wrap{transform:translateY(-170px)}
+}
+/* /ftc-cover-solar-higher-2026-12-17 */
