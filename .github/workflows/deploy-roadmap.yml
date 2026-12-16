@@ -1,0 +1,57 @@
+name: Deploy roadmap
+
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-roadmap.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy roadmap package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PKG="ftc-website-roadmap-20261217.zip"
+          test -f "$PKG"
+          test "$(cat CNAME)" = "followthecuriosity.com"
+          cp CNAME /tmp/CNAME.preserved
+          rm -rf /tmp/ftc-roadmap
+          mkdir -p /tmp/ftc-roadmap
+          unzip -q "$PKG" -d /tmp/ftc-roadmap
+          SRC=/tmp/ftc-roadmap
+          if [ ! -f "$SRC/index.html" ]; then
+            SRC="$(find /tmp/ftc-roadmap -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          fi
+          test -n "$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/about.html"
+          test -f "$SRC/sitemap.xml"
+          count="$(find "$SRC" -type f | wc -l)"
+          echo "Package file count: $count"
+          test "$count" -gt 50
+          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude="$PKG" --exclude='CNAME' "$SRC"/ ./
+          cp /tmp/CNAME.preserved CNAME
+          rm -f "$PKG" .github/workflows/deploy-roadmap.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          test "$(cat CNAME)" = "followthecuriosity.com"
+          test -f index.html
+          test -f about.html
+          test -f sitemap.xml
+          test ! -e "$PKG"
+          test ! -e .github/workflows/deploy-roadmap.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy roadmap package"
+          git push
