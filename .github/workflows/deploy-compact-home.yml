@@ -1,0 +1,41 @@
+name: Deploy compact home package
+on:
+  push:
+    branches: [main]
+    paths:
+      - ftc-website-cloudflare-compact-home.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit compact home package
+        run: |
+          set -euo pipefail
+          ZIP=ftc-website-cloudflare-compact-home.zip
+          test -f "$ZIP"
+          rm -rf /tmp/pkg
+          mkdir -p /tmp/pkg
+          unzip -q "$ZIP" -d /tmp/pkg
+          echo "Package contents (top levels):"
+          find /tmp/pkg -maxdepth 2 -print | sort | head -n 200
+          SRC=/tmp/pkg
+          count=$(find /tmp/pkg -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/pkg -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ]; then SRC="$only"; fi
+          fi
+          echo "Deploying from: $SRC"
+          ls -la "$SRC"
+          test -n "$(find "$SRC" -name '*.html' -print -quit)"
+          rsync -a --exclude=.git/ --exclude=.github/ --exclude=__MACOSX/ --exclude=.DS_Store --exclude="$ZIP" "$SRC"/ ./
+          rm -f "$ZIP" .github/workflows/deploy-compact-home.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy compact home package"
+          git push
