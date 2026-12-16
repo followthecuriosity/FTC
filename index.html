@@ -85,7 +85,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Lora:ital,wght@0,500;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1caf9d4d22">
+<link rel="stylesheet" href="assets/site.css?v=8008724c63">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Follow the Curiosity","alternateName":"Jahan Sawal Le Jaye","url":"https://followthecuriosity.com/","inLanguage":["en","ur","hi"],"publisher":{"@type":"Organization","name":"Follow the Curiosity","url":"https://followthecuriosity.com/","logo":"https://followthecuriosity.com/assets/icon-512.png","sameAs":["https://www.youtube.com/@followthecuriosity"]}}</script>
 <link rel="alternate" hreflang="en" href="https://followthecuriosity.com/?lang=en"><link rel="alternate" hreflang="ur" href="https://followthecuriosity.com/?lang=ur"><link rel="alternate" hreflang="hi" href="https://followthecuriosity.com/?lang=hi"><link rel="alternate" hreflang="x-default" href="https://followthecuriosity.com/"><meta name="twitter:card" content="summary_large_image"><link rel="dns-prefetch" href="https://www.youtube.com"><link rel="dns-prefetch" href="https://i.ytimg.com">
 </head>
@@ -287,7 +287,7 @@
 </nav>
 
 
-<main class="wrap" id="home">
+<main class="wrap home-compact" id="home">
   <div class="adslot ad-leaderboard" aria-hidden="true">
     <small>Advertisement</small>
     <span>AdSense Leaderboard Slot — 728 &times; 90 / Responsive</span>
@@ -319,19 +319,6 @@
   </section>
 
 
-  <div class="home-niches" id="homeNiches"></div>
-
-  <section id="viral" style="padding-top:6px">
-    <div class="viral-band reveal">
-      <div class="sec-head">
-        <h2 data-i18n="viralTitle">Viral Desk — Fast, But Verified</h2>
-        <span class="rule"></span>
-        <p data-i18n="viralIntro">When a moment goes viral, speed matters — but truth matters more. Our viral coverage answers five questions before anything is shared: what happened, where and when, who is the source, what is confirmed, and what happens next.</p>
-      </div>
-      <div class="viral-grid" id="viralGrid"></div>
-      <div class="x-desk" id="xDesk"></div>
-    </div>
-  </section>
 
   <section id="stories">
     <div class="sec-head reveal">
@@ -340,146 +327,40 @@
       <p data-i18n="storiesIntro">Daily desk coverage and full-length articles in one place — AI models, finance, tech giants, viral moments, public topics, space, history and more. Use search above, or the sections at the top.</p>
     </div>
     <div class="layout">
-      <div class="cards" id="cards"></div>
+      <div class="stories-col"><div class="cards" id="cards"></div><div class="stories-more" id="storiesMore"></div></div>
       <aside class="sidebar">
         <div class="panel reveal most-read-panel">
           <h3 data-i18n="mostRead">Most Read</h3>
           <div class="mr-progress" aria-hidden="true"><span></span></div>
           <ol class="ranked" id="ranked"></ol>
         </div>
-        <div class="panel sawal reveal">
-          <h3 data-i18n="qToday">Question of the Day</h3>
-          <div class="q" data-i18n="qText">If the Sun suddenly went out, when would we find out?</div>
-          <p data-i18n="qAns">Sunlight takes about 8 minutes to reach Earth — so for 8 minutes, we would notice nothing at all. Answers to questions like this, every day.</p>
-          <button data-open="voyager" data-i18n="qBtn">Read a Story of the Cosmos</button>
-        </div>
-        <div class="adslot ad-rect" aria-hidden="true">
-          <small>Advertisement</small>
-          <span>AdSense Rectangle Slot<br>300 &times; 250</span>
-        </div>
-        <div class="panel subscribe-panel reveal">
-          <h3 data-i18n="subTitle">Every New Story, First</h3>
-          <p data-i18n="subText">Subscribe to the YouTube channel — every new video and article reaches you before anyone else.</p>
-          <a class="yt-btn" href="https://www.youtube.com/@followthecuriosity" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
-            <span data-i18n="subBtn">Subscribe</span>
-          </a>
-          <div class="soon-note"><b data-i18n="soonTitle">Membership — coming soon.</b> <span data-i18n="soonText">For now, everything on this website is completely free to read.</span></div>
+        <div class="panel reveal shuffle-panel" id="shufflePanel">
+          <h3 id="shuffleTitle">More to Explore</h3>
+          <div class="shuffle-progress" aria-hidden="true"><span></span></div>
+          <div class="shuffle-preview" id="shufflePreview" aria-live="off"></div>
+          <div class="shuffle-nav">
+            <button type="button" id="shufflePrev" aria-label="Previous preview">&#8592;</button>
+            <span class="shuffle-dots" id="shuffleDots" aria-hidden="true"></span>
+            <button type="button" id="shuffleNext" aria-label="Next preview">&#8594;</button>
+          </div>
         </div>
       </aside>
     </div>
   </section>
 
-
-  <section id="categories" style="padding-top:6px">
-    <div class="sec-head reveal">
-      <h2 data-i18n="hubTitle">All Categories</h2>
-      <span class="rule"></span>
-      <p data-i18n="hubIntro">Every main section has five desks, named in simple words: AI &amp; New Models, NASA &amp; Space Discoveries, Drones &amp; Robots, Gold &amp; Dollar, Crypto &amp; Bitcoin, Stock Market — pick the one that pulls you.</p>
-    </div>
-    <div class="reveal" id="hubGrid"></div>
-  </section>
-
-  <section id="ai-atlas" style="padding-top:6px">
-    <div class="atlas-band reveal">
-      <div class="sec-head">
-        <h2 data-i18n="atlasTitle">AI Model Atlas — Company by Company, Model by Model</h2>
-        <span class="rule"></span>
-        <p data-i18n="atlasIntro">Simply organised: each company under its official logo mark and name, its full current main line-up underneath (retired legacy models are not listed), and for every model its real capabilities and the real use-case solutions it is best for. Tap a company to open its full model line-up.</p>
+  <section id="books" class="library-banner-sec">
+    <div class="library-banner reveal" id="libBanner">
+      <div class="lb-text">
+        <h2 id="lbTitle">Curiosity Library</h2>
+        <p id="lbText">20 complete free books, by category — read chapter by chapter and resume exactly where you left off.</p>
       </div>
-      <div class="snapshot-note" id="atlasNote"></div>
-      <div class="company-grid" id="companyGrid"></div>
-      <div class="company-detail" id="companyDetail"></div>
-      <div class="launch-desk" id="launchDesk"></div>
-    </div>
-  </section>
-
-  <section id="giants-deep" style="padding-top:6px">
-    <div class="giants-band reveal">
-      <div class="sec-head">
-        <h2 data-i18n="giantsTitle">Tech Giants — History, Achievements &amp; Pipeline</h2>
-        <span class="rule"></span>
-        <p data-i18n="giantsIntro">How the world’s biggest technology companies started, what they have achieved, and what is in their pipeline now — plus the global competition, America versus China, explained in total and simple clarity.</p>
-      </div>
-      <div class="giants-grid" id="giantsGrid"></div>
-      <div class="race-panel" id="racePanel"></div>
-      <div class="beats-grid" id="giantsBeats"></div>
+      <a class="lb-btn" id="lbBtn" href="/library/">Open the Library</a>
     </div>
   </section>
 
 
-  <div class="adslot ad-between" aria-hidden="true">
-    <small>Advertisement</small>
-    <span>AdSense In-Feed Slot — Responsive</span>
-  </div>
-
-  <section id="books" style="padding-top:6px">
-    <div class="books-band reveal">
-      <div class="sec-head">
-        <h2 data-i18n="booksTitle">Library</h2>
-        <span class="rule"></span>
-        <p data-i18n="booksIntro">Great informative books of the world whose Urdu translations exist — history, science, space, technology and philosophy. Public-domain classics can be read right here, chapter by chapter. For modern copyrighted books you will find an introduction, the key ideas, and where to read or buy the Urdu edition.</p>
-      </div>
-      <div class="book-filters" id="bookFilters"></div>
-      <div class="book-grid" id="bookGrid"></div>
-      <div class="books-note">
-        <span><b data-i18n="booksNoteTitle">How reading works here:</b> <span data-i18n="booksNote">books marked “Public Domain” open in our scrollable reader. Books marked “Copyrighted” show a summary and a link to the Urdu edition — their full text belongs to their authors and publishers.</span></span>
-        <span><b data-i18n="soonTitle2">Membership coming soon</b> — <span data-i18n="soonText2">reading is free for everyone right now.</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section id="frombooks" style="padding-top:6px">
-    <div class="sec-head reveal">
-      <h2 data-i18n="fromBooksTitle">Stories From the Books</h2>
-      <span class="rule"></span>
-      <p data-i18n="fromBooksIntro">Curiosity articles drawn from the great books in our library. At the end of each article you will find the source book — and a door straight into it.</p>
-    </div>
-    <div class="cards" id="fromBookCards"></div>
-  </section>
-
-
-  <section id="updates">
-    <div class="two-col">
-      <div>
-        <div class="sec-head reveal">
-          <h2 data-i18n="updatesTitle">Daily Updates</h2>
-          <span class="rule"></span>
-          <p data-i18n="updatesIntro">Short but fascinating news from technology, science and history — daily, brief and in simple language.</p>
-        </div>
-        <ul class="timeline reveal" id="timeline"></ul>
-      </div>
-      <div>
-        <div class="sec-head reveal">
-          <h2 data-i18n="catsTitle">Categories</h2>
-          <span class="rule"></span>
-        </div>
-        <div class="cat-grid reveal" id="catGrid"></div>
-        <div class="adslot ad-rect" style="margin-top:16px;min-height:180px" aria-hidden="true">
-          <small>Advertisement</small>
-          <span>AdSense In-Feed Slot — Responsive</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" style="padding-bottom:10px">
-    <div class="about reveal">
-      <div>
-        <img class="about-logo" src="assets/img/img-001.webp" alt="Follow the Curiosity logo">
-        <br><span class="chip">Follow the Curiosity</span>
-        <h2 style="margin-top:14px" data-i18n="aboutTitle">Behind Every Question There Is a Story</h2>
-        <p data-i18n="aboutP1">Follow the Curiosity covers the questions of the day in English, Urdu and Hindi — AI and new model launches, technology, finance, the world’s tech giants, viral moments and public topics, alongside the cosmos, history and science.</p>
-        <p data-i18n="aboutP2">This is an articles website: a daily coverage desk, full-length articles you can read or listen to, a Library of great books in Urdu translation and English, and analysis that digs out the truth behind every claim.</p>
-        <a class="yt-btn" href="https://www.youtube.com/@followthecuriosity" target="_blank" rel="noopener" style="margin-top:8px">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
-          <span data-i18n="visitChannel">Visit the Channel</span>
-        </a>
-      </div>
-      <div class="pillars" id="pillars"></div>
-    </div>
-  </section>
 </main>
+<!-- ftc-home-compact-2026-12-16 -->
 
 <section class="wrap videos-page" id="videosPage" hidden aria-label="Videos">
   <div class="videos videos-all">
@@ -524,10 +405,8 @@
           <li><a href="#books" data-i18n="navBooks2">The Library</a></li>
           <li><a href="#stories" data-i18n="navStories2">Latest Articles</a></li>
           <li><a href="#today" data-i18n="navToday2">Today’s Desk</a></li>
-          <li><a href="#categories" data-i18n="navCats2">All Categories</a></li>
-          <li><a href="#viral" data-i18n="navViral2">Viral Desk</a></li>
-          <li><a href="#ai-atlas" data-i18n="navAtlas2">AI Model Atlas</a></li>
-          <li><a href="#giants-deep" data-i18n="navGiants2">Tech Giants Deep Desk</a></li>
+          <li><a href="#today" data-i18n="navCats2">All Categories</a></li>
+          <li><a href="#stories" data-i18n="navViral2">Viral Desk</a></li>
         </ul>
       </div>
     </div>
@@ -610,6 +489,6 @@
 <!-- ftc-static-2026-12-16 -->
 <script src="assets/data-core.js?v=c323726b58" defer></script>
 <script src="assets/stories-lite.js?v=77539707fe" defer></script>
-<script src="assets/app.js?v=1ce4803250" defer></script>
+<script src="assets/app.js?v=1ff6b5a4dc" defer></script>
 </body>
 </html>

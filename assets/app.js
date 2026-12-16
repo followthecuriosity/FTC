@@ -1,7 +1,7 @@
 
 function byId(id){for(var i=0;i<STORIES.length;i++)if(STORIES[i].id===id)return STORIES[i];return null;}
 function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];return null;}
-var activeCat='all',query='',bookFilter='all',openStoryId=null,openBookId=null,activeDesk=null;
+var activeCat='all',query='',bookFilter='all',openStoryId=null,openBookId=null,activeDesk=null,storiesExpanded=false;
 
 /* ---------- theme (dark / bright) ---------- */
 function currentTheme(){
@@ -61,6 +61,7 @@ function renderHero(){
 }
 
 function renderHomeNiches(){
+  if(!document.getElementById('homeNiches'))return;
   var niches=['ai','tech','finance','viral','space','history'];
   var cards=niches.map(function(k){
     var story=null;
@@ -116,9 +117,30 @@ function renderCards(){
     return okCat&&(!q||hay.indexOf(q)>-1);
   });
   document.getElementById('storiesTitle').textContent=activeDesk?t('storiesOf')(L(activeDesk)):(activeCat==='all'?t('stories'):t('storiesOf')(catLabel(activeCat)));
-  document.getElementById('cards').innerHTML=list.length?list.map(cardHTML).join('')
+  /* Compact homepage: a few articles only. Category/search views show
+     more, and the rest stays one tap away (show more / all articles),
+     so the homepage itself closes at the footer in 3-4 pages. */
+  var filtered=(activeCat!=='all'||!!activeDesk||!!query.trim());
+  var limit=storiesExpanded?list.length:(filtered?8:4);
+  var shown=list.slice(0,limit);
+  document.getElementById('cards').innerHTML=shown.length?shown.map(cardHTML).join('')
     :'<div class="empty"><h3 style="margin-bottom:8px">'+esc(t('noStory'))+'</h3><p>'+esc(t('noStorySub'))+'</p></div>';
-  document.getElementById('fromBookCards').innerHTML=STORIES.filter(function(s){return s.bookId;}).map(cardHTML).join('');
+  var more=document.getElementById('storiesMore');
+  if(more){
+    var btn='';
+    if(list.length>limit)btn='<button type="button" id="storiesShowMore">'
+      +esc(P('Show more articles','مزید مضامین دکھائیں','और लेख दिखाएँ'))
+      +' ('+(list.length-limit)+')</button>';
+    else if(storiesExpanded&&list.length>(filtered?8:4))btn='<button type="button" id="storiesShowLess">'
+      +esc(P('Show less','کم دکھائیں','कम दिखाएँ'))+'</button>';
+    more.innerHTML=btn+'<a href="/'+LANG+'/">'
+      +esc(P('All articles','تمام مضامین','सभी लेख'))+' '+(LANG==='ur'?'←':'→')+'</a>';
+    var sm=document.getElementById('storiesShowMore');
+    if(sm)sm.addEventListener('click',function(){storiesExpanded=true;renderCards();});
+    var sl=document.getElementById('storiesShowLess');
+    if(sl)sl.addEventListener('click',function(){storiesExpanded=false;renderCards();
+      document.getElementById('stories').scrollIntoView({behavior:'smooth'});});
+  }
 }
 
 function renderToday(){
@@ -159,6 +181,7 @@ function renderToday(){
    +'</div><div class="dd-track"><div class="dd-fill" style="width:'+dayPct+'%"></div></div></div>';
 }
 function renderHub(){
+  if(!document.getElementById('hubGrid'))return;
   document.getElementById('hubGrid').innerHTML=DESK_GROUPS.map(function(g){
     var tiles=g.desks.map(function(d){
       var n=d.count&&d.cat?STORIES.filter(function(x){return x.cat===d.cat;}).length:0;
@@ -174,6 +197,7 @@ function renderHub(){
   }).join('');
 }
 function renderViral(){
+  if(!document.getElementById('viralGrid'))return;
   var steps=[
    {h:{en:'What happened?',ur:'کیا ہوا؟'},p:{en:'The moment itself, described plainly before any opinion.',ur:'لمحہ خود، کسی رائے سے پہلے سادگی سے بیان۔'}},
    {h:{en:'Where and when?',ur:'کہاں اور کب؟'},p:{en:'Place, date and time checked against weather, language and shadows.',ur:'مقام، تاریخ اور وقت موسم، زبان اور سایوں سے پرکھے ہوئے۔'}},
@@ -208,6 +232,7 @@ function logoMark(co){
   return '<span class="logo-mark keep-latin" dir="ltr" style="background:'+co.bg+';color:#fff" role="img" aria-label="'+esc(co.name)+' logo">'+co.mark+'</span>';
 }
 function renderAtlas(){
+  if(!document.getElementById('companyGrid'))return;
   var ur=LANG==='ur';
   document.getElementById('atlasNote').innerHTML='<span><b>'+(P('Snapshot: December 2026.','اسنیپ شاٹ: دسمبر 2026ء۔',"झलक: दिसंबर 2026।"))+'</b> '
    +(P('Models, prices (per million tokens, in / out) and tiers checked 14–15 December 2026. This atlas updates with every launch — company claims, user feedback and the prospective are reviewed on the Launch Desk below.','ماڈلز، قیمتیں (فی دس لاکھ ٹوکن، اندر / باہر) اور درجے 14–15 دسمبر 2026ء کو جانچے گئے۔ ہر نئی لانچ پر یہ اٹلس تازہ ہوگا — کمپنی کے دعوے، صارفین کی رائے اور مستقبل کا جائزہ نیچے لانچ ڈیسک میں۔',"मॉडल, कीमतें (प्रति मिलियन टोकन, इन/आउट) और स्तरों की जांच 14-15 दिसंबर 2026 को की गई। यह एटलस हर लॉन्च के साथ अपडेट होता है - कंपनी के दावे, उपयोगकर्ता प्रतिक्रिया और संभावित की समीक्षा नीचे लॉन्च डेस्क पर की जाती है।"))
@@ -250,6 +275,7 @@ function renderAtlas(){
    +' <button class="grad-btn" data-open="ai-astra-launch" style="margin-inline-start:10px">'+(P('Full launch article','مکمل لانچ مضمون',"पूरा लॉन्च लेख"))+' '+(ur?'←':'→')+'</button></div>';
 }
 function renderGiants(){
+  if(!document.getElementById('giantsGrid'))return;
   var ur=LANG==='ur';
   document.getElementById('giantsGrid').innerHTML=GIANTS.map(function(g){
     return '<article class="giant-card"><div class="giant-head">'+logoMark(g)
@@ -274,6 +300,7 @@ function renderGiants(){
   }).join('');
 }
 function renderXDesk(){
+  if(!document.getElementById('xDesk'))return;
   var ur=LANG==='ur';
   var statusTxt={confirmed:P('Confirmed','تصدیق شدہ',"पुष्टि हुई"),developing:P('Developing','جاری / غیر حتمی',"जारी / अंतिम नहीं")};
   document.getElementById('xDesk').innerHTML=
@@ -544,6 +571,7 @@ function renderVideos(){
   if(!Object.keys(vdPauseReasons).length)vdSchedule(VD_MS);
 }
 function renderUpdates(){
+  if(!document.getElementById('timeline'))return;
   document.getElementById('timeline').innerHTML=UPDATES.map(function(u){
     var inner='<span class="dot"></span><span><span class="when">'+esc(catLabel(u.cat))+'</span><h4>'+esc(L(u.title))+'</h4><p>'+esc(L(u.text))+'</p></span>';
     return '<li>'+(u.id?'<button data-open="'+u.id+'" style="display:flex;gap:18px;background:none;border:0;color:inherit;text-align:start;width:100%;padding:0;font:inherit;cursor:pointer">'+inner+'</button>':'<span style="display:flex;gap:18px">'+inner+'</span>')+'</li>';
@@ -555,6 +583,7 @@ function renderUpdates(){
   document.getElementById('catGrid').innerHTML=tiles;
 }
 function renderPillars(){
+  if(!document.getElementById('pillars'))return;
   document.getElementById('pillars').innerHTML=t('pillars').map(function(p){
     return '<div class="pillar"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';}).join('');
 }
@@ -570,6 +599,7 @@ function renderBookFilters(){
     return '<button data-book-filter="'+x[0]+'" class="'+(bookFilter===x[0]?'active':'')+'">'+esc(x[1])+'</button>';}).join('');
 }
 function renderBooks(){
+  if(!document.getElementById('bookGrid'))return;
   renderBookFilters();
   var list=BOOKS.filter(function(b){
     if(bookFilter==='all')return true;
@@ -619,7 +649,7 @@ function setLang(lang,remember){
       sp.textContent=lang==='en'?sp.dataset.en:P('','ایڈسینس اشتہار کی جگہ','एडसेंस विज्ञापन का स्थान');}
   });
   paintDate();paintThemeLabels();
-  renderHero();renderHomeNiches();renderNav();renderToday();renderHub();renderCards();renderTicker();renderRanked();renderViral();renderAtlas();renderGiants();renderXDesk();renderVideos();renderUpdates();renderPillars();renderBooks();
+  renderHero();renderNav();renderToday();renderCards();renderTicker();renderRanked();renderVideos();renderSidebarShuffle();paintCompactLabels();
   if(openStoryId&&document.getElementById('reader').classList.contains('open'))openArticle(openStoryId,true);
   if(openBookId&&document.getElementById('modal').classList.contains('open'))openBook(openBookId);
   hideMascotBubble();
@@ -676,14 +706,15 @@ document.getElementById('navLinks').addEventListener('click',function(e){
   closeNavMenus();
   if(b.dataset.goto==='videos'){openVideosPage();return;}
   closeVideosPage();
-  if(b.dataset.bookFilterNav){bookFilter=b.dataset.bookFilterNav;renderBooks();document.getElementById('books').scrollIntoView({behavior:'smooth'});return;}
-  if(b.dataset.cat){activeCat=b.dataset.cat;activeDesk=b.dataset.deskEn?{en:b.dataset.deskEn,ur:b.dataset.deskUr,hi:b.dataset.deskHi}:null;query=b.dataset.q||'';document.getElementById('searchInput').value=query;renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
-  if(b.dataset.goto){if(b.dataset.goto==='home'){activeCat='all';activeDesk=null;query='';document.getElementById('searchInput').value='';renderCards();window.scrollTo({top:0,behavior:'smooth'});}else document.getElementById(b.dataset.goto).scrollIntoView({behavior:'smooth'});}
+  if(b.dataset.bookFilterNav){location.href='/library/?lang='+LANG;return;}
+  if(b.dataset.cat){storiesExpanded=false;activeCat=b.dataset.cat;activeDesk=b.dataset.deskEn?{en:b.dataset.deskEn,ur:b.dataset.deskUr,hi:b.dataset.deskHi}:null;query=b.dataset.q||'';document.getElementById('searchInput').value=query;renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
+  if(b.dataset.goto){gotoHome(b.dataset.goto);}
 });
 document.addEventListener('click',function(e){if(!e.target.closest('.nav-item'))closeNavMenus();});
-document.getElementById('searchInput').addEventListener('input',function(e){query=e.target.value;closeVideosPage();renderCards();});
+document.getElementById('searchInput').addEventListener('input',function(e){query=e.target.value;storiesExpanded=false;closeVideosPage();renderCards();});
 document.getElementById('videosBack').addEventListener('click',function(){closeVideosPage();document.getElementById('videos').scrollIntoView({behavior:'smooth'});});
-document.getElementById('bookFilters').addEventListener('click',function(e){
+var _bf=document.getElementById('bookFilters');
+if(_bf)_bf.addEventListener('click',function(e){
   var b=e.target.closest('[data-book-filter]');if(!b)return;
   bookFilter=b.dataset.bookFilter;renderBooks();
 });
@@ -692,8 +723,7 @@ document.addEventListener('click',function(e){
   if(go&&!go.closest('#navLinks')){
     if(go.dataset.goto==='videos'){openVideosPage();return;}
     closeVideosPage();
-    if(go.dataset.goto==='home')window.scrollTo({top:0,behavior:'smooth'});
-    else document.getElementById(go.dataset.goto).scrollIntoView({behavior:'smooth'});
+    gotoHome(go.dataset.goto);
     return;
   }
   var anch=e.target.closest('a[href^="#"]');
@@ -708,7 +738,7 @@ document.addEventListener('click',function(e){
   var comp=e.target.closest('[data-company]');
   if(comp){activeCompany=comp.dataset.company;renderAtlas();document.getElementById('companyDetail').scrollIntoView({behavior:'smooth',block:'nearest'});return;}
   var tile=e.target.closest('[data-cat-tile]');
-  if(tile){activeCat=tile.dataset.catTile;activeDesk=tile.dataset.deskEn?{en:tile.dataset.deskEn,ur:tile.dataset.deskUr,hi:tile.dataset.deskHi}:null;query=tile.dataset.q||'';document.getElementById('searchInput').value=query;renderNav();renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
+  if(tile){storiesExpanded=false;activeCat=tile.dataset.catTile;activeDesk=tile.dataset.deskEn?{en:tile.dataset.deskEn,ur:tile.dataset.deskUr,hi:tile.dataset.deskHi}:null;query=tile.dataset.q||'';document.getElementById('searchInput').value=query;renderNav();renderCards();document.getElementById('stories').scrollIntoView({behavior:'smooth'});return;}
   var bk=e.target.closest('[data-book]');
   if(bk){openBook(bk.dataset.book);return;}
   var op=e.target.closest('[data-open]');
@@ -1482,11 +1512,12 @@ function choose(it){
   if(it.goto==='books'){var el=document.getElementById('books');if(el)el.scrollIntoView({behavior:'smooth'});return;}
   if(it.desk&&window.renderCards){
     window.activeDesk={en:it.desk.label.en,ur:it.desk.label.ur,hi:it.desk.label.hi||it.desk.label.en};
-    window.query=it.desk.q||'';input.value=window.query;renderCards();
+    window.activeCat=it.desk.cat||(it.desk.goto==='ai-atlas'?'ai':it.desk.goto==='giants-deep'?'giants':'all');
+    window.query=it.desk.q||'';input.value=window.query;window.storiesExpanded=false;renderCards();
     var st=document.getElementById('stories');if(st)st.scrollIntoView({behavior:'smooth'});return;
   }
   if(it.cat&&window.renderCards){
-    window.activeCat=it.cat==='scitech'?'all':it.cat;window.activeDesk=null;renderCards();
+    window.activeCat=it.cat==='scitech'?'all':it.cat==='viralpublic'?'viral':it.cat;window.activeDesk=null;window.storiesExpanded=false;renderCards();
     var st2=document.getElementById('stories');if(st2)st2.scrollIntoView({behavior:'smooth'});
   }
 }
@@ -1688,3 +1719,161 @@ function openFromHash(){
 window.addEventListener('hashchange',openFromHash);
 openFromHash();
 })();
+
+/* ftc-home-compact-2026-12-16: category routing + sidebar shuffle.
+   Removed homepage sections live in menus: their old goto targets now
+   open the matching filtered article view (or the Library / Videos
+   page), so no menu item dead-ends. */
+function gotoHome(target){
+  closeVideosPage();
+  function toStories(cat,desk,q){
+    storiesExpanded=false;activeCat=cat;activeDesk=desk||null;query=q||'';
+    var si=document.getElementById('searchInput');if(si)si.value=query;
+    renderCards();
+    document.getElementById('stories').scrollIntoView({behavior:'smooth'});
+  }
+  if(target==='home'){
+    storiesExpanded=false;activeCat='all';activeDesk=null;query='';
+    var si2=document.getElementById('searchInput');if(si2)si2.value='';
+    renderCards();window.scrollTo({top:0,behavior:'smooth'});return;
+  }
+  if(target==='books'||target==='frombooks'){location.href='/library/?lang='+LANG;return;}
+  if(target==='ai-atlas'){toStories('ai',null,'');return;}
+  if(target==='giants-deep'){toStories('giants',null,'');return;}
+  if(target==='viral'){toStories('viral',null,'');return;}
+  if(target==='categories'){document.getElementById('today').scrollIntoView({behavior:'smooth'});return;}
+  var el=document.getElementById(target);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+function paintCompactLabels(){
+  var lt=document.getElementById('lbTitle'),lx=document.getElementById('lbText'),
+      lb=document.getElementById('lbBtn'),st=document.getElementById('shuffleTitle');
+  if(lt)lt.textContent=P('Curiosity Library','کیوریوسٹی لائبریری','क्यूरियोसिटी पुस्तकालय');
+  if(lx)lx.textContent=P('20 complete free books, by category — read chapter by chapter and resume exactly where you left off.',
+    '20 مکمل مفت کتابیں، زمرے کے حساب سے — باب بہ باب پڑھیں اور وہیں سے جاری رکھیں جہاں چھوڑا تھا۔',
+    '20 पूरी मुफ़्त किताबें, श्रेणी के हिसाब से — अध्याय-दर-अध्याय पढ़ें और वहीं से जारी रखें जहाँ छोड़ा था।');
+  if(lb){lb.textContent=P('Open the Library','لائبریری کھولیں','पुस्तकालय खोलें')+' '+(LANG==='ur'?'←':'→');
+    lb.href='/library/?lang='+LANG;}
+  if(st)st.textContent=P('More to Explore','مزید دیکھیں','और देखें');
+}
+/* Sidebar shuffle preview: article / book / video / category / question
+   previews rotate in one bounded panel (10s), pausing on hover, focus,
+   hidden tab and reduced-motion. Prev/next + dots for manual control. */
+var SP_MS=10000,spIndex=0,spTimer=null,spStart=0,spRemain=SP_MS,spPauseReasons={};
+function spItems(){
+  var items=[];
+  ['space','history','science','wonder','public','tech'].forEach(function(c){
+    for(var i=0;i<STORIES.length;i++)if(STORIES[i].cat===c&&STORIES[i].img){
+      items.push({kind:'article',story:STORIES[i]});break;}
+  });
+  (BOOKS||[]).slice(0,4).forEach(function(b){items.push({kind:'book',book:b});});
+  (vdPool||[]).slice(0,4).forEach(function(v){items.push({kind:'video',video:v});});
+  (DESK_GROUPS||[]).forEach(function(g){(g.desks||[]).forEach(function(d){
+    if(d.cat)items.push({kind:'category',desk:d});});});
+  items.push({kind:'question'});
+  /* interleave kinds so consecutive previews differ */
+  var byKind={},order=['article','book','video','category','question'],out=[],added=true;
+  items.forEach(function(it){(byKind[it.kind]=byKind[it.kind]||[]).push(it);});
+  while(added){added=false;order.forEach(function(k){
+    if(byKind[k]&&byKind[k].length){out.push(byKind[k].shift());added=true;}});}
+  return out;
+}
+function spKindLabel(k){
+  return k==='article'?P('Article','مضمون','लेख')
+    :k==='book'?P('Library Book','لائبریری کی کتاب','पुस्तकालय की किताब')
+    :k==='video'?P('YouTube Video','یوٹیوب ویڈیو','यूट्यूब वीडियो')
+    :k==='category'?P('Category','زمرہ','श्रेणी')
+    :P('Question of the Day','آج کا سوال','आज का सवाल');
+}
+function spHTML(it){
+  var kind='<span class="sp-kind">'+esc(spKindLabel(it.kind))+'</span>';
+  if(it.kind==='article'){var s=it.story;
+    return '<button type="button" class="sp-card" data-open="'+s.id+'">'
+      +'<span class="sp-img"><img src="'+s.img+'" alt="" loading="lazy">'+kind+'</span>'
+      +'<h4>'+esc(L(s.title))+'</h4><p>'+esc(catLabel(s.cat))+' · '+s.mins+' '+esc(t('minRead'))+'</p></button>';}
+  if(it.kind==='book'){var b=it.book;
+    return '<button type="button" class="sp-card" data-book="'+b.id+'">'
+      +'<span class="sp-img" style="background:'+b.cover+'">'+kind+'</span>'
+      +'<h4>'+esc(bookTitle(b))+'</h4><p>'+esc(L(b.author))+' · '+esc(catLabel(b.cat))+'</p></button>';}
+  if(it.kind==='video'){var v=it.video;
+    return '<a class="sp-card" href="'+v.url+'" target="_blank" rel="noopener">'
+      +'<span class="sp-img"><img src="'+v.img+'" alt="" loading="lazy">'+kind+'</span>'
+      +'<h4>'+esc(v.title)+'</h4><p>'+esc(v.cat)+' · '+esc(v.dur)+'</p></a>';}
+  if(it.kind==='category'){var d=it.desk;
+    return '<button type="button" class="sp-card" data-cat-tile="'+d.cat+'"'
+      +' data-desk-en="'+esc(d.label.en)+'" data-desk-ur="'+esc(d.label.ur)+'"'
+      +' data-desk-hi="'+esc(d.label.hi||d.label.en)+'"'+(d.q?' data-q="'+esc(d.q)+'"':'')+'>'
+      +'<span class="sp-img"><img src="'+d.img+'" alt="" loading="lazy">'+kind+'</span>'
+      +'<h4>'+esc(L(d.label))+'</h4><p>'+esc(L(d.desc))+'</p></button>';}
+  return '<button type="button" class="sp-card" data-open="voyager">'
+    +'<span class="sp-img"><img src="assets/img/img-013.webp" alt="" loading="lazy">'+kind+'</span>'
+    +'<h4>'+esc(t('qText'))+'</h4><p>'+esc(t('qAns'))+'</p></button>';
+}
+function spPaint(){
+  /* helpers are appended after the initial setLang() call, so the
+     var initialisers above may not have run yet on first paint */
+  if(typeof spIndex!=='number'||isNaN(spIndex))spIndex=0;
+  if(typeof SP_MS!=='number')SP_MS=10000;
+  if(!spPauseReasons)spPauseReasons={};
+  var box=document.getElementById('shufflePreview');if(!box)return;
+  var items=spItems();if(!items.length)return;
+  spIndex=((spIndex%items.length)+items.length)%items.length;
+  box.innerHTML=spHTML(items[spIndex]);
+  var dots=document.getElementById('shuffleDots');
+  if(dots){var n=Math.min(items.length,8),html='';
+    for(var i=0;i<n;i++)html+='<i class="'+(i===spIndex%n?'on':'')+'"></i>';
+    dots.innerHTML=html;}
+}
+function spProgress(ms){
+  var sp=document.querySelector('.shuffle-progress span');if(!sp)return;
+  var from=Math.max(0,(1-ms/SP_MS)*100);
+  sp.style.transition='none';sp.style.width=from+'%';void sp.offsetWidth;
+  sp.style.transition='width '+ms+'ms linear';sp.style.width='100%';
+}
+function spSchedule(ms){
+  clearTimeout(spTimer);spRemain=ms;spStart=Date.now();
+  spTimer=setTimeout(function(){spStep(1);},ms);spProgress(ms);
+}
+function spStep(dir){
+  var box=document.getElementById('shufflePreview');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(box&&!reduced){
+    box.classList.add('sp-out');
+    setTimeout(function(){spIndex+=dir;spPaint();box.classList.remove('sp-out');},380);
+  }else{spIndex+=dir;spPaint();}
+  if(!Object.keys(spPauseReasons).length&&!reduced)spSchedule(SP_MS);
+}
+function spPause(r){
+  if(spPauseReasons[r])return;
+  var first=!Object.keys(spPauseReasons).length;spPauseReasons[r]=1;
+  if(!first)return;
+  clearTimeout(spTimer);
+  spRemain=Math.max(800,spRemain-(Date.now()-spStart));
+  var sp=document.querySelector('.shuffle-progress span');
+  if(sp){var w=getComputedStyle(sp).width;sp.style.transition='none';sp.style.width=w;}
+}
+function spResume(r){
+  if(!spPauseReasons[r])return;
+  delete spPauseReasons[r];
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!Object.keys(spPauseReasons).length&&!reduced)spSchedule(spRemain);
+}
+function renderSidebarShuffle(){
+  var panel=document.getElementById('shufflePanel');if(!panel)return;
+  spPaint();
+  if(!panel.dataset.spBound){
+    panel.dataset.spBound='1';
+    panel.addEventListener('mouseenter',function(){spPause('hover');});
+    panel.addEventListener('mouseleave',function(){spResume('hover');});
+    panel.addEventListener('focusin',function(){spPause('focus');});
+    panel.addEventListener('focusout',function(){spResume('focus');});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden)spPause('hidden');else spResume('hidden');});
+    var pv=document.getElementById('shufflePrev'),nx=document.getElementById('shuffleNext');
+    if(pv)pv.addEventListener('click',function(){spStep(-1);});
+    if(nx)nx.addEventListener('click',function(){spStep(1);});
+  }
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!Object.keys(spPauseReasons).length&&!reduced)spSchedule(SP_MS);
+}
+
