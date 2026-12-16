@@ -1572,7 +1572,7 @@ html[lang="ur"] .videos-page .video-card h3{font-weight:700;line-height:2}
    loaded. It first sat at the end of the slogan row, but the long
    English slogan ran underneath it and neither could be read. The
    badge now has its own slim row under the controls, right-aligned,
-   so "Demo v45 · 16 Dec 2026" stands clear of the slogan in every
+   so "16 Dec 2026" stands clear of the slogan in every
    language. ---------- */
 @media(max-width:760px){
   .topbar .wrap{grid-template-areas:"slogan slogan slogan slogan" "yt search lang theme" "badge badge badge badge"}
@@ -1774,6 +1774,26 @@ html[lang="ur"] .adslot span,html[lang="ur"] .ticker-track{
   padding-left:.18em;padding-right:.18em}
 html[lang="ur"] .ticker-label{padding-left:16px;padding-right:16px}
 html[lang="ur"] footer p{padding-left:.1em;padding-right:.1em}
+
+/* production mobile header fix 2026-12-16 */
+.topbar .demo-badge{border-color:transparent}
+@media(max-width:760px){
+  .topbar .wrap{grid-template-areas:"slogan slogan slogan slogan" "yt search lang theme";overflow:visible}
+  .topbar .slogan{display:flex;align-items:center;flex-wrap:wrap;white-space:normal;max-width:100%;overflow:visible;padding:6px 4px;gap:4px 8px;line-height:1.5}
+  html[lang="ur"] .topbar .slogan *,html[lang="ur"] .topbar .slogan{letter-spacing:normal!important}
+  .topbar .slogan-brand{font-size:.92rem;letter-spacing:.02em;white-space:nowrap}
+  .topbar .slogan-tag{white-space:nowrap;overflow:visible;padding:4px 6px}
+  .topbar .slogan-tag[lang="ur"]{font-family:'Noto Nastaliq Urdu',serif;font-size:1rem;line-height:2.2;padding:6px 8px}
+  .topbar .slogan-tag[lang="hi"]{line-height:1.7;padding:4px 6px}
+  .topbar .slogan-tag[lang="en"]{font-size:.82rem}
+  .ticker{min-height:52px;overflow:hidden}
+  .ticker-label{padding:8px 12px;line-height:1.6;align-items:center}
+  html[lang="ur"] .ticker-label{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1;padding:8px 14px}
+  .ticker-viewport{overflow:hidden;padding:6px 0}
+  .ticker-track{padding:8px 12px 8px 24px;line-height:1.7;align-items:center}
+  html[lang="ur"] .ticker-track{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;padding-top:10px;padding-bottom:10px}
+  html[lang="hi"] .ticker-track{line-height:1.8;padding-top:8px;padding-bottom:8px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Follow the Curiosity","alternateName":"Jahan Sawal Le Jaye","url":"https://followthecuriosity.com/","inLanguage":["en","ur","hi"],"publisher":{"@type":"Organization","name":"Follow the Curiosity","url":"https://followthecuriosity.com/","logo":"https://followthecuriosity.com/assets/icon-512.png","sameAs":["https://www.youtube.com/@followthecuriosity"]}}</script>
 </head>
@@ -1787,7 +1807,7 @@ html[lang="ur"] footer p{padding-left:.1em;padding-right:.1em}
       <input id="searchInput" type="search" placeholder="Search articles…" aria-label="Search articles">
     </label>
     <span class="date" id="todayDate"></span>
-    <span class="demo-badge" id="demoBadge">Demo v45 · 16 Dec 2026</span>
+    <span class="demo-badge" id="demoBadge">16 Dec 2026</span>
     <a class="yt-btn keep-latin" href="https://www.youtube.com/@followthecuriosity" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
       <span data-i18n="watchYt">Watch on YouTube</span>
@@ -6094,7 +6114,7 @@ function setLang(lang,remember){
     +P('<span class="slogan-tag" lang="en" dir="ltr">Where the Question Takes You</span>',
        '<span class="slogan-tag" lang="ur" dir="rtl">جہاں سوال لے جائے</span>',
        '<span class="slogan-tag" lang="hi" dir="ltr">जहाँ सवाल ले जाए</span>');
-  document.getElementById('demoBadge').textContent=P('Demo v45 · 16 Dec 2026','ڈیمو v45 · 16 دسمبر 2026','डेमो v45 · 16 दिसंबर 2026');
+  document.getElementById('demoBadge').textContent=P('16 Dec 2026','16 دسمبر 2026','16 दिसंबर 2026');
   document.getElementById('footSlogan').textContent=P('Where the question takes you','جہاں سوال لے جائے','जहाँ सवाल ले जाए');
   document.getElementById('footBrand').textContent=P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
   document.getElementById('footFacts').textContent=P('Facts · Truth · Clarity','حقائق · سچ · وضاحت','तथ्य · सच · स्पष्टता');
