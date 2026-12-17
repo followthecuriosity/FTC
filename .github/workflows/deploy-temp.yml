@@ -20,7 +20,11 @@ jobs:
           cp CNAME /tmp/CNAME.keep
           mkdir -p /tmp/site
           unzip -q /tmp/bundle/ftc-website-og-preview-fix-20261217.zip -d /tmp/site
-          if [ -f /tmp/site/index.html ]; then SRC=/tmp/site; else SRC=$(dirname "$(find /tmp/site -maxdepth 3 -name index.html | head -n1)")"; fi
+          SRC=/tmp/site
+          if [ ! -f /tmp/site/index.html ]; then
+            FOUND=$(find /tmp/site -maxdepth 3 -name index.html | head -n1)
+            SRC=$(dirname "$FOUND")
+          fi
           echo "Source: $SRC"
           ls -la "$SRC" | head -n 50
           test -f "$SRC/index.html"
