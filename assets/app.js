@@ -29,7 +29,7 @@ function paintDate(){
               ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],
               hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']};
   document.getElementById('todayDate').textContent=days[LANG][d.getDay()]+', '+d.getDate()+' '+months[LANG][d.getMonth()]+' '+d.getFullYear();
-  document.getElementById('year').textContent=d.getFullYear();
+  var _yr=document.getElementById('year');if(_yr)_yr.textContent=d.getFullYear();
 }
 (function(){
   var box=document.getElementById('stars'),html='';
