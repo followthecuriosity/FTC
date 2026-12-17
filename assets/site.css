@@ -2505,3 +2505,29 @@ html[data-theme] .ftc-share-btn.ftc-share-tiktok{box-shadow:2px 2px 0 rgba(37,24
 .ftc-share-btn svg{fill:#fff!important;opacity:1!important}
 @media(max-width:560px){.ftc-share-btn{width:34px;height:34px;min-height:34px}
  .ftc-share-btn svg{width:17px;height:17px}}
+
+/* ftc-mascot-home-original-article-topleft-20261217: homepage mascot ORIGINAL place (exact bottom-left, bubble
+   above, nav padding normal) — cover/logo clear, not top-left */
+.mascot-wrap,html[lang="ur"] .mascot-wrap,body:has(.reader.open) .mascot-wrap{
+ position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:auto;
+ top:auto;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px));
+ margin:0;width:max-content;height:auto;z-index:150;display:flex;
+ flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}
+.mascot-btn{width:46px;height:46px;transform:none!important;
+ animation:mascotFloat 3.2s ease-in-out infinite;background:transparent;
+ border:0;box-shadow:none;filter:drop-shadow(0 8px 16px rgba(139,92,246,.40))}
+html[data-theme="dark"] .mascot-btn{background:transparent}
+.mascot-bubble,html[lang="ur"] .mascot-bubble{position:absolute;
+ bottom:calc(100% + 10px);top:auto;left:0;right:auto;
+ transform:translateY(10px) scale(.96);border-radius:20px;
+ border-bottom-left-radius:6px;border-top-left-radius:20px}
+.mascot-bubble.show{transform:none}
+.mascot-hint,html[lang="ur"] .mascot-hint{left:54px;right:auto;top:auto;bottom:14px}
+.nav .wrap,html[dir="rtl"] .nav .wrap{padding-left:20px;padding-right:20px}
+@media(max-width:640px){
+ .mascot-wrap,html[lang="ur"] .mascot-wrap,body:has(.reader.open) .mascot-wrap{
+  left:max(8px,env(safe-area-inset-left,0px));top:auto;margin:0}
+ .mascot-btn{width:40px;height:40px}
+ .nav .wrap,html[dir="rtl"] .nav .wrap{padding-left:16px;padding-right:16px}
+ .mascot-bubble,html[lang="ur"] .mascot-bubble{bottom:calc(100% + 8px);top:auto}}
+@media(prefers-reduced-motion:reduce){.mascot-btn{animation:none}}

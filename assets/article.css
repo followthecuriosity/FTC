@@ -283,3 +283,12 @@ html[data-theme] .share-btn.share-tiktok{box-shadow:2px 2px 0 rgba(37,244,238,.6
 .share-btn svg{fill:#fff!important;opacity:1!important}
 @media(max-width:560px){.share-btn{width:34px;height:34px;min-height:34px}
  .share-btn svg{width:17px;height:17px}}
+
+/* ftc-mascot-home-original-article-topleft-20261217: article header back to normal (mascot NOT over brand/heading/
+   cover); reading page reserves a top lane for the mascot above the
+   kicker/heading, below the sticky header */
+.top-in{padding-left:18px;padding-right:18px}
+@media(max-width:640px){.top-in{padding-left:18px;padding-right:18px}}
+main.wrap:has(>article){padding-top:58px}
+main.wrap:has(>article)>.kicker{margin-top:6px}
+@media(max-width:760px){main.wrap:has(>article){padding-top:54px}}

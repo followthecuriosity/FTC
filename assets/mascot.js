@@ -123,6 +123,25 @@ var css=''
 +'html[data-theme="dark"] body.ftc-plain a{color:#c4b5fd}'
 +'html[data-theme="light"] body.ftc-darkpage{background:#f5f7fa!important;color:#0c1222!important}'
 +'html[data-theme="light"] body.ftc-darkpage .card{background:#fff;border-color:#dde4ee}';
+/* ftc-mascot-home-original-article-topleft-20261217: default (listings/library/trust) back to original
+   bottom-left; article reading page gets top-left lane class */
+css+='.ftc-mascot-wrap{top:auto;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px));left:max(10px,env(safe-area-inset-left,0px));right:auto}'
++'.ftc-mascot-bubble{order:1;border-radius:20px;border-bottom-left-radius:6px;border-top-left-radius:20px;transform:translateY(14px) scale(.96)}'
++'.ftc-mascot-bubble.show{transform:none}'
++'.ftc-mascot-btn{order:2;width:58px;height:58px;border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 10px 20px rgba(90,60,200,.45));animation:ftcMascotFloat 3.2s ease-in-out infinite}'
++'html[data-theme="dark"] .ftc-mascot-btn{background:transparent}'
++'.ftc-mascot-hint{left:66px;right:auto;top:auto;bottom:16px}'
++'@media(max-width:640px){.ftc-mascot-btn{width:50px;height:50px}}'
+/* article reading page ONLY: top-left of the reading page, own
+   reserved lane below header, above heading, not on cover */
++'.ftc-mascot-wrap.ftc-mascot-article{position:absolute;top:8px;bottom:auto;left:18px;right:auto;z-index:5}'
++'.ftc-mascot-article .ftc-mascot-btn{order:1;width:44px;height:44px;border:1.5px solid #a97ef0;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(90,60,200,.35);filter:none;animation:none}'
++'html[data-theme="dark"] .ftc-mascot-article .ftc-mascot-btn{background:rgba(14,21,40,.92)}'
++'.ftc-mascot-article .ftc-mascot-bubble{order:2;position:absolute;top:52px;bottom:auto;left:0;right:auto;border-radius:20px;border-top-left-radius:6px;border-bottom-left-radius:20px;transform:translateY(-8px) scale(.96)}'
++'.ftc-mascot-article .ftc-mascot-bubble.show{transform:none}'
++'.ftc-mascot-article .ftc-mascot-hint{left:50px;right:auto;top:12px;bottom:auto}'
++'@media(max-width:760px){.ftc-mascot-wrap.ftc-mascot-article{left:15px;top:8px}.ftc-mascot-article .ftc-mascot-btn{width:40px;height:40px}.ftc-mascot-article .ftc-mascot-bubble{top:48px}}'
++'@media(prefers-reduced-motion:reduce){.ftc-mascot-btn{animation:none}}';
 var style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
 /* fonts for the bubble scripts, only if the page lacks them */
 if(!document.querySelector('link[href*="Noto+Nastaliq"]')){
@@ -165,7 +184,13 @@ wrap.innerHTML='<div class="ftc-mascot-bubble" id="ftcMascotBubble" role="dialog
 +'<button type="button" class="ftc-mascot-btn" id="ftcMascotBtn" aria-haspopup="dialog" aria-expanded="false" '
 +'aria-label="'+P(LANG,'Rabbit mascot — switch language or dark / light mode','خرگوش — زبان یا گہرا / ہلکا انداز بدلیں','खरगोश — भाषा या गहरा / हल्का रूप बदलें')+'">'
 +rabbit+'</button>';
-document.body.appendChild(wrap);
+/* ftc-mascot-home-original-article-topleft-20261217: article reading page -> mascot inside main.wrap
+   top-left lane; every other page -> body, bottom-left */
+var ftcMain=document.querySelector('main.wrap');
+var ftcIsArticle=/^\/(en|ur|hi)\/[^\/]+\/$/.test(location.pathname)
+  &&ftcMain&&ftcMain.querySelector(':scope > article');
+if(ftcIsArticle){wrap.classList.add('ftc-mascot-article');ftcMain.appendChild(wrap);}
+else document.body.appendChild(wrap);
 var bubble=document.getElementById('ftcMascotBubble');
 var btn=document.getElementById('ftcMascotBtn');
 var seen=false,hideTimer=null;
