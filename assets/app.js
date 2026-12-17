@@ -1658,11 +1658,11 @@ function shareHTML(kind,title,url,compact){
     +'" data-share-title="'+escS(title)+'" data-share-url="'+escS(url)+'">'
     +'<span class="ftc-share-head">'+icon('share')+escS(head)+'</span>'
     +'<span class="ftc-share-btns">'+items.map(function(it){
-      var inner=icon(it.k)+'<span>'+escS(it.label)+'</span>';
+      var inner=icon(it.k);
       var cls='ftc-share-btn ftc-share-'+it.k;
       if(it.href)return '<a class="'+cls+'" href="'+escS(it.href)
-        +'" target="_blank" rel="noopener noreferrer" aria-label="'+escS(aria(it))+'">'+inner+'</a>';
-      return '<button type="button" class="'+cls+'" aria-label="'+escS(aria(it))+'"'
+        +'" target="_blank" rel="noopener noreferrer" aria-label="'+escS(aria(it))+'" title="'+escS(it.label)+'">'+inner+'</a>';
+      return '<button type="button" class="'+cls+'" aria-label="'+escS(aria(it))+'" title="'+escS(it.label)+'"'
         +(it.native?' data-share-native="1"':' data-share-copy="'+it.copy+'"')+'>'+inner+'</button>';
     }).join('')+'</span></div>';
 }

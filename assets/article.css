@@ -219,3 +219,46 @@ html[data-theme=light] .comment-item .c-when{color:#5a6a8a}
 html[lang=ur] .engage h2,html[lang=ur] .like-btn,html[lang=ur] .comment-post{line-height:1.95}
 html[lang=ur] .comment-form input,html[lang=ur] .comment-form textarea{line-height:2}
 @media(max-width:560px){.comment-post{justify-self:stretch}}
+
+/* ftc-share-icons-compact-20261217: small original-brand icon share buttons, compact comments,
+   heart-only like */
+.share{gap:8px 12px;margin:16px 0;padding:10px 12px;border-radius:14px}
+.share-head{font-size:.92rem;line-height:1.5}
+.share-btns{gap:7px;flex:0 1 auto}
+.share-btn{width:38px;height:38px;min-height:38px;padding:0;flex:0 0 auto;
+ border-radius:50%;color:#fff!important;line-height:1}
+.share-btn svg{width:19px;height:19px;fill:currentColor;display:block}
+.share-btn:hover,.share-btn:focus-visible{filter:brightness(1.12);transform:translateY(-1px)}
+.share-facebook{background:#1877f2!important;border:0}
+.share-whatsapp{background:#25d366!important;border:0}
+.share-x{background:#000!important;border:1px solid #333}
+.share-telegram{background:#229ed9!important;border:0}
+.share-instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)!important;border:0}
+.share-tiktok{background:#111!important;border:1px solid #333;
+ box-shadow:2px 2px 0 rgba(37,244,238,.55),-2px -2px 0 rgba(254,44,85,.55)}
+.share-copy{background:#26264a!important;border:1px solid #44447a}
+.share-more{background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)!important;border:0}
+html[data-theme=light] .share-copy{background:#eef2f7!important;border-color:#c9d4e6;color:#0c1222!important}
+.share-facebook{order:1}.ftc-share-facebook{order:1}.share-whatsapp{order:2}.ftc-share-whatsapp{order:2}.share-x{order:3}.ftc-share-x{order:3}.share-telegram{order:4}.ftc-share-telegram{order:4}.share-instagram{order:5}.ftc-share-instagram{order:5}.share-tiktok{order:6}.ftc-share-tiktok{order:6}.share-copy{order:7}.ftc-share-copy{order:7}.share-more{order:8}.ftc-share-more{order:8}
+.engage{margin:16px 0;padding:12px 14px;border-radius:14px}
+.engage-head{gap:8px}
+.engage h2{font-size:1.08rem;line-height:1.5}
+html[lang=ur] .engage h2{line-height:1.95}
+.like-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;
+ justify-content:center;line-height:1!important}
+.like-btn .heart{font-size:1.3rem;line-height:1;color:#f472b6}
+.like-btn[aria-pressed="true"]{background:#e11d48;border-color:transparent}
+.like-btn[aria-pressed="true"] .heart{color:#fff}
+.comment-form{gap:8px;margin-top:10px}
+.comment-form input,.comment-form textarea{padding:9px 12px;border-radius:10px}
+.comment-form textarea{min-height:54px}
+html[lang=ur] .comment-form input,html[lang=ur] .comment-form textarea{line-height:1.95}
+.comment-post{min-height:38px;padding:7px 18px;line-height:1.5}
+html[lang=ur] .comment-post{line-height:1.9;padding-top:5px;padding-bottom:8px}
+.comment-list{gap:8px;margin-top:10px}
+.comment-list:empty{margin-top:0}
+.comment-item{padding:9px 11px;border-radius:10px}
+.comment-item .c-text{margin:3px 0 0}
+.comment-item .c-del{margin-top:2px;padding:2px 0}
+@media(max-width:560px){.share-btn{width:37px;height:37px;flex:0 0 auto}
+ .comment-post{justify-self:start}}

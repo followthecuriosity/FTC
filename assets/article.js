@@ -284,14 +284,14 @@ if(btn&&'speechSynthesis' in window&&window.SpeechSynthesisUtterance){
  function paintLike(){var on=!!read(likeKey,false);
   likeBtn.setAttribute('aria-pressed',on?'true':'false');
   likeBtn.querySelector('.heart').textContent=on?'\u2764':'\u2661';
-  likeBtn.querySelector('.like-label').textContent=on?likeBtn.getAttribute('data-liked'):likeBtn.getAttribute('data-like');}
+  var ll=on?likeBtn.getAttribute('data-liked'):likeBtn.getAttribute('data-like');likeBtn.setAttribute('aria-label',ll);likeBtn.title=ll;}
  likeBtn.addEventListener('click',function(){write(likeKey,!read(likeKey,false));paintLike();});
  paintLike();
  var list=box.querySelector('.comment-list'),empty=box.querySelector('.comment-empty');
  var form=box.querySelector('.comment-form');
  function render(){
   var items=read(comKey,[]);list.innerHTML='';
-  empty.style.display=items.length?'none':'';
+  if(empty)empty.style.display=items.length?'none':'';
   items.slice().reverse().forEach(function(it){
    var d=document.createElement('div');d.className='comment-item';
    var head=document.createElement('div');

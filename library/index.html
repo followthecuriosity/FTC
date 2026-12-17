@@ -207,7 +207,28 @@ html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
 html[data-theme=light] #libSearch{background:#fff;color:#17172e;border-color:#c9c6e8}
 html[data-theme=light] .chips button{background:#eceaf8;color:#17172e}
 html[data-theme=light] .chips button.on{background:#ec4899;color:#fff}
-</style></head>
+</style><style>
+/* ftc-share-icons-compact-20261217: small original-brand icon share buttons (library) */
+.ftc-share{gap:8px 12px;margin:14px 0;padding:10px 12px!important;border-radius:14px}
+.ftc-share-head{font-size:.92rem!important;gap:6px}
+.ftc-share-head svg{width:16px;height:16px}
+.ftc-share-btns{gap:7px;flex:0 1 auto}
+.ftc-share-btn{width:38px;height:38px;min-height:38px;padding:0!important;
+ flex:0 0 auto!important;border-radius:50%;line-height:1!important;color:#fff}
+.ftc-share-btn svg{width:19px;height:19px}
+.ftc-share-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ftc-share-facebook{background:#1877f2}
+.ftc-share-whatsapp{background:#25d366}
+.ftc-share-x{background:#000;border:1px solid #333}
+.ftc-share-telegram{background:#229ed9}
+.ftc-share-instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.ftc-share-tiktok{background:#111;border:1px solid #333;
+ box-shadow:2px 2px 0 rgba(37,244,238,.55),-2px -2px 0 rgba(254,44,85,.55)}
+.share-facebook{order:1}.ftc-share-facebook{order:1}.share-whatsapp{order:2}.ftc-share-whatsapp{order:2}.share-x{order:3}.ftc-share-x{order:3}.share-telegram{order:4}.ftc-share-telegram{order:4}.share-instagram{order:5}.ftc-share-instagram{order:5}.share-tiktok{order:6}.ftc-share-tiktok{order:6}.share-copy{order:7}.ftc-share-copy{order:7}.share-more{order:8}.ftc-share-more{order:8}
+@media(max-width:560px){.ftc-share-btns{flex-basis:auto}
+ .ftc-share-btn{width:37px;height:37px;padding-inline:0!important}}
+</style>
+</head>
 <body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">
 <input id="libSearch" type="search" placeholder="Search books, authors, categories…" aria-label="Search books">
@@ -767,11 +788,11 @@ function shareHTML(kind,title,url,compact){
     +'" data-share-title="'+escS(title)+'" data-share-url="'+escS(url)+'">'
     +'<span class="ftc-share-head">'+icon('share')+escS(head)+'</span>'
     +'<span class="ftc-share-btns">'+items.map(function(it){
-      var inner=icon(it.k)+'<span>'+escS(it.label)+'</span>';
+      var inner=icon(it.k);
       var cls='ftc-share-btn ftc-share-'+it.k;
       if(it.href)return '<a class="'+cls+'" href="'+escS(it.href)
-        +'" target="_blank" rel="noopener noreferrer" aria-label="'+escS(aria(it))+'">'+inner+'</a>';
-      return '<button type="button" class="'+cls+'" aria-label="'+escS(aria(it))+'"'
+        +'" target="_blank" rel="noopener noreferrer" aria-label="'+escS(aria(it))+'" title="'+escS(it.label)+'">'+inner+'</a>';
+      return '<button type="button" class="'+cls+'" aria-label="'+escS(aria(it))+'" title="'+escS(it.label)+'"'
         +(it.native?' data-share-native="1"':' data-share-copy="'+it.copy+'"')+'>'+inner+'</button>';
     }).join('')+'</span></div>';
 }

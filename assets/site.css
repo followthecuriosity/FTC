@@ -2425,3 +2425,44 @@ html[lang="ur"] .foot-links button,html[lang="ur"] .foot-links a{
 /*ftc-light-persist-20261217*/
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
+
+/* ftc-share-icons-compact-20261217: small original-brand icon share buttons + mascot exact
+   bottom-left corner on every language */
+.ftc-share{gap:8px 12px;margin:14px 0;padding:10px 12px;border-radius:14px}
+.ftc-share-compact{padding:9px 12px}
+.ftc-share-head{font-size:.92rem;gap:6px}
+.ftc-share-head svg{width:16px;height:16px}
+.ftc-share-btns{gap:7px;flex:0 1 auto}
+.ftc-share-btn{width:38px;height:38px;min-height:38px;padding:0!important;
+ flex:0 0 auto;border-radius:50%;line-height:1!important;color:#fff}
+.ftc-share-btn svg{width:19px;height:19px}
+.ftc-share-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ftc-share-facebook{background:#1877f2}
+.ftc-share-whatsapp{background:#25d366}
+.ftc-share-x{background:#000;border:1px solid #333}
+.ftc-share-telegram{background:#229ed9}
+.ftc-share-instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.ftc-share-tiktok{background:#111;border:1px solid #333;
+ box-shadow:2px 2px 0 rgba(37,244,238,.55),-2px -2px 0 rgba(254,44,85,.55)}
+.ftc-share-copy{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.share-facebook{order:1}.ftc-share-facebook{order:1}.share-whatsapp{order:2}.ftc-share-whatsapp{order:2}.share-x{order:3}.ftc-share-x{order:3}.share-telegram{order:4}.ftc-share-telegram{order:4}.share-instagram{order:5}.ftc-share-instagram{order:5}.share-tiktok{order:6}.ftc-share-tiktok{order:6}.share-copy{order:7}.ftc-share-copy{order:7}.share-more{order:8}.ftc-share-more{order:8}
+@media(max-width:560px){.ftc-share{padding:10px 12px}
+ .ftc-share-btns{flex-basis:auto}
+ .ftc-share-btn{width:37px;height:37px;flex:0 0 auto;padding-inline:0}}
+/* mascot: exact physical bottom-left corner, all languages */
+.mascot-wrap,html[lang="ur"] .mascot-wrap,body:has(.reader.open) .mascot-wrap{
+ position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:auto;
+ top:auto;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px));
+ margin:0;width:max-content;height:auto;z-index:150}
+.nav .wrap,html[dir="rtl"] .nav .wrap{padding-left:20px;padding-right:20px}
+.mascot-bubble,html[lang="ur"] .mascot-bubble{position:absolute;
+ bottom:calc(100% + 10px);top:auto;left:0;right:auto;
+ transform:translateY(10px) scale(.96);border-end-end-radius:20px;
+ border-bottom-left-radius:6px}
+.mascot-bubble.show{transform:none}
+.mascot-hint,html[lang="ur"] .mascot-hint{left:54px;right:auto;top:auto;bottom:14px}
+@media(max-width:640px){
+ .mascot-wrap,html[lang="ur"] .mascot-wrap,body:has(.reader.open) .mascot-wrap{
+  left:max(8px,env(safe-area-inset-left,0px));top:auto;margin:0}
+ .nav .wrap,html[dir="rtl"] .nav .wrap{padding-left:16px;padding-right:16px}
+ .mascot-bubble,html[lang="ur"] .mascot-bubble{bottom:calc(100% + 8px);top:auto}}
