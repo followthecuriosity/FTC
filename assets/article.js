@@ -271,3 +271,46 @@ if(btn&&'speechSynthesis' in window&&window.SpeechSynthesisUtterance){
   :lang==='hi'?'इस ब्राउज़र में ऑडियो नहीं चलता'
   :'Audio not supported on this browser');}
 })();
+
+/* ftc-broad-overview-engage-20261217: like + light comments (device-local, static site) */
+(function(){
+ var box=document.querySelector('.engage');if(!box)return;
+ var lang=document.documentElement.lang||'en';
+ var slug=(location.pathname.replace(/\/+$/,'').split('/').pop()||'home');
+ var likeKey='ftc-like-'+lang+'-'+slug, comKey='ftc-comments-'+lang+'-'+slug;
+ function read(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ var likeBtn=box.querySelector('.like-btn');
+ function paintLike(){var on=!!read(likeKey,false);
+  likeBtn.setAttribute('aria-pressed',on?'true':'false');
+  likeBtn.querySelector('.heart').textContent=on?'\u2764':'\u2661';
+  likeBtn.querySelector('.like-label').textContent=on?likeBtn.getAttribute('data-liked'):likeBtn.getAttribute('data-like');}
+ likeBtn.addEventListener('click',function(){write(likeKey,!read(likeKey,false));paintLike();});
+ paintLike();
+ var list=box.querySelector('.comment-list'),empty=box.querySelector('.comment-empty');
+ var form=box.querySelector('.comment-form');
+ function render(){
+  var items=read(comKey,[]);list.innerHTML='';
+  empty.style.display=items.length?'none':'';
+  items.slice().reverse().forEach(function(it){
+   var d=document.createElement('div');d.className='comment-item';
+   var head=document.createElement('div');
+   var nm=document.createElement('span');nm.className='c-name';nm.textContent=it.name||box.getAttribute('data-anon');
+   var wh=document.createElement('span');wh.className='c-when';
+   try{wh.textContent=new Date(it.when).toLocaleDateString(lang==='ur'?'ur-PK':lang==='hi'?'hi-IN':'en-GB');}catch(e){}
+   head.appendChild(nm);head.appendChild(wh);
+   var tx=document.createElement('p');tx.className='c-text';tx.textContent=it.text;
+   var del=document.createElement('button');del.type='button';del.className='c-del';
+   del.textContent=box.getAttribute('data-delete');
+   del.addEventListener('click',function(){
+    write(comKey,read(comKey,[]).filter(function(x){return x.id!==it.id;}));render();});
+   d.appendChild(head);d.appendChild(tx);d.appendChild(del);list.appendChild(d);});}
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var name=form.querySelector('[name=cname]').value.trim().slice(0,60);
+  var text=form.querySelector('[name=ctext]').value.trim().slice(0,1000);
+  if(!text)return;
+  var items=read(comKey,[]);
+  items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:name,text:text,when:Date.now()});
+  write(comKey,items.slice(-50));form.reset();render();});
+ render();
+})();
