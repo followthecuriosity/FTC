@@ -262,3 +262,24 @@ html[lang=ur] .comment-post{line-height:1.9;padding-top:5px;padding-bottom:8px}
 .comment-item .c-del{margin-top:2px;padding:2px 0}
 @media(max-width:560px){.share-btn{width:37px;height:37px;flex:0 0 auto}
  .comment-post{justify-self:start}}
+
+/* ftc-mascot-topleft-share-brand-20261217: mascot top-left lane + original-brand static share icons */
+.top-in{padding-left:58px}
+@media(max-width:640px){.top-in{padding-left:54px}}
+.share{display:block}
+.share-head{display:block;margin:0 0 9px}
+.share-btns{display:flex;flex-wrap:nowrap;gap:6px;direction:ltr;
+ justify-content:flex-start;flex:none}
+.share-btn{transition:none!important;opacity:1!important}
+html[data-theme] .share-btn.share-facebook,html[data-theme] .share-btn.share-facebook:hover,html[data-theme] .share-btn.share-facebook:focus-visible{background:#1877f2!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-whatsapp,html[data-theme] .share-btn.share-whatsapp:hover,html[data-theme] .share-btn.share-whatsapp:focus-visible{background:#25d366!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-x,html[data-theme] .share-btn.share-x:hover,html[data-theme] .share-btn.share-x:focus-visible{background:#000!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-telegram,html[data-theme] .share-btn.share-telegram:hover,html[data-theme] .share-btn.share-telegram:focus-visible{background:#229ed9!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-instagram,html[data-theme] .share-btn.share-instagram:hover,html[data-theme] .share-btn.share-instagram:focus-visible{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-tiktok,html[data-theme] .share-btn.share-tiktok:hover,html[data-theme] .share-btn.share-tiktok:focus-visible{background:#111!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-copy,html[data-theme] .share-btn.share-copy:hover,html[data-theme] .share-btn.share-copy:focus-visible{background:#26264a!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-more,html[data-theme] .share-btn.share-more:hover,html[data-theme] .share-btn.share-more:focus-visible{background:linear-gradient(120deg,#2563eb,#9333ea,#ec4899)!important;color:#fff!important;border:0;filter:none;transform:none;box-shadow:none}
+html[data-theme] .share-btn.share-tiktok{box-shadow:2px 2px 0 rgba(37,244,238,.6),-2px -2px 0 rgba(254,44,85,.6)}}
+.share-btn svg{fill:#fff!important;opacity:1!important}
+@media(max-width:560px){.share-btn{width:34px;height:34px;min-height:34px}
+ .share-btn svg{width:17px;height:17px}}

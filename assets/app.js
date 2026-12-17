@@ -1700,7 +1700,9 @@ document.addEventListener('click',function(e){
       text:title+' \u2014 Follow the Curiosity',url:url}).catch(function(){});
     return;
   }
-  var where=btn.getAttribute('data-share-copy');
+  var where=btn.getAttribute('data-share-copy'); /* ftc-mascot-topleft-share-brand-20261217 */
+  if(where==='instagram')window.open('https://www.instagram.com/','_blank','noopener');
+  else if(where==='tiktok')window.open('https://www.tiktok.com/upload','_blank','noopener');
   copyText(url).then(function(){
     if(where==='instagram')toast(pp('Link copied \u2014 paste it in Instagram',
       '\u0644\u0646\u06a9 \u06a9\u0627\u067e\u06cc \u06c1\u0648 \u06af\u06cc\u0627 \u2014 \u0627\u0646\u0633\u0679\u0627\u06af\u0631\u0627\u0645 \u067e\u0631 \u067e\u06cc\u0633\u0679 \u06a9\u0631\u06cc\u06ba',

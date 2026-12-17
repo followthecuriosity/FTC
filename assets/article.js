@@ -18,7 +18,9 @@ document.addEventListener('click',function(e){
  var url=location.href,title=document.title;
  if(b.hasAttribute('data-native')){if(navigator.share)
   navigator.share({title:title,url:url}).catch(function(){});return;}
- var app=b.getAttribute('data-copy');
+ var app=b.getAttribute('data-copy'); /* ftc-mascot-topleft-share-brand-20261217 */
+ if(app==='instagram')window.open('https://www.instagram.com/','_blank','noopener');
+ else if(app==='tiktok')window.open('https://www.tiktok.com/upload','_blank','noopener');
  copyText(url).then(function(){
   toast(app?b.getAttribute('data-copied-in'):b.getAttribute('data-copied'));
  }).catch(function(){toast(url);});});
