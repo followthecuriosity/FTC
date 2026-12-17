@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" translate="no" class="notranslate"><head>
+<!doctype html><html lang="en" translate="no" class="notranslate"><head><script>/*ftc-light-persist-20261217 prepaint: remembered theme before first paint*/try{var _t=localStorage.getItem('ftc-theme');if(_t!=='dark'&&_t!=='light')_t='dark';document.documentElement.setAttribute('data-theme',_t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <!-- ftc-ga4-2026-12-16 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X3NE3N231Q"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X3NE3N231Q');</script>
@@ -116,8 +116,6 @@ body.reading[data-read-theme=sepia] #reader article{color:#2b2118}
 .cover{min-height:0;padding:0;background:transparent;display:block;overflow:hidden;border-radius:12px}
 .cover img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#10102a}
 .card .cover{margin-bottom:12px}
-.continue-card{display:flex;gap:14px;align-items:center}
-.continue-cover{width:54px;aspect-ratio:2/3;object-fit:contain;border-radius:6px;flex:none;background:#10102a}
 /* ftc-urdu-books-2026-12-16 */
 article p{white-space:pre-line}
 .card h3[lang=ur],.card p[lang=ur]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
@@ -196,7 +194,6 @@ html[lang=ur] .crux-detail,html[lang=ur] .crux-detail li{line-height:2.15}
 html[lang=hi] .crux-detail{line-height:1.85}
 html[lang=ur] #toc button{line-height:1.95;padding-top:10px;padding-bottom:12px}
 #libSearch{padding-inline:20px}
-.continue-card{min-width:0;flex-wrap:wrap}
 html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
 @media(max-width:760px){
   html[lang=ur] .card h2,html[lang=ur] .card h3{line-height:1.95}
@@ -205,10 +202,14 @@ html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
 
 /* roadmap 2026-12-17: dummy ad placeholders hidden until AdSense approval */
 .adslot,.ftc-ad{display:none!important}
+
+/*ftc-light-persist-20261217-libcss: library shell follows light choice*/
+html[data-theme=light] #libSearch{background:#fff;color:#17172e;border-color:#c9c6e8}
+html[data-theme=light] .chips button{background:#eceaf8;color:#17172e}
+html[data-theme=light] .chips button.on{background:#ec4899;color:#fff}
 </style></head>
 <body><header><p><a id="homeLink" href="/">← Follow the Curiosity</a></p><h1 id="libTitle">Follow the Curiosity Library</h1><p id="libSub">Free complete books, by category. Your place is remembered on this device.</p><nav class="langsw" aria-label="Language"><a href="?lang=ur" data-langlink="ur">اردو</a><a href="?lang=en" data-langlink="en">English</a><a href="?lang=hi" data-langlink="hi">हिन्दी</a></nav></header>
 <main class="wrap">
-<section id="continueSec"></section>
 <input id="libSearch" type="search" placeholder="Search books, authors, categories…" aria-label="Search books">
 <div class="chips" id="langChips" aria-label="Book language"></div>
 <div class="chips" id="accessChips" aria-label="Free or crux"></div>
@@ -238,9 +239,9 @@ html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
    state while the book file downloads; giant single-paragraph chapters are
    split into readable paragraphs; place is saved by ratio so resume lands
    correctly on any screen size. */
-var KEY='ftc-library-progress-v1',cat=null,bookLang=null,books=[],planned=[],crux=[],readings=[],access=null,cur=null,ci=0,query='';
+var KEY='ftc-library-progress-v1',cat=null,bookLang=null,books=[],planned=[],crux=[],readings=[],access=null,cur=null,ci=0,query='',resumePending=null;
 var $=function(id){return document.getElementById(id);};
-var grid=$('grid'),chips=$('chips'),plannedEl=$('planned'),continueSec=$('continueSec'),
+var grid=$('grid'),chips=$('chips'),plannedEl=$('planned'),
     reader=$('reader'),chap=$('chap'),textEl=$('text'),statusEl=$('status'),tocEl=$('toc'),
     cruxSec=$('cruxSec'),cruxDetail=$('cruxDetail'),readSec=$('readSec'),accessChips=$('accessChips'),freeHead=$('freeHead'),langChips=$('langChips');
 var LANG=(function(){
@@ -300,8 +301,9 @@ $('nextBtn2').textContent=P('Next chapter','اگلا باب','अगला अ�
 try{
   var _fs=parseInt(localStorage.getItem('ftc-library-font'));
   if(_fs>=15&&_fs<=28)document.documentElement.style.setProperty('--fs',_fs+'px');
-  var _th=localStorage.getItem('ftc-library-theme');
-  document.body.dataset.readTheme=(_th==='dark'||_th==='sepia')?_th:'light';
+  var _th=localStorage.getItem('ftc-theme');
+  if(_th!=='dark'&&_th!=='light')_th=localStorage.getItem('ftc-library-theme');
+  document.body.dataset.readTheme=(_th==='dark'||_th==='sepia')?_th:'light'; /*ftc-light-persist-20261217*/
 }catch(e){}
 paintThemeBtn();
 /* initial filter from nav subcategory (?cat= / ?booklang=) */
@@ -318,7 +320,7 @@ fetch('catalog.json').then(function(r){if(!r.ok)throw new Error('catalog '+r.sta
   chips.innerHTML=cats.map(function(c){
     var on=(c==='All'&&!cat)||c===cat;
     return '<button type="button" data-cat="'+esc(c)+'" class="'+(on?'on':'')+'">'+esc(catLabel(c))+'</button>';}).join('');
-  render();cont();
+  render();
   var h=location.hash.replace('#','');
   /* ftc-search-book-page-2026-12-16: a search/book link lands on the book's own page -- free book
      reader, crux detail, or free-reading detail -- never a popup. */
@@ -342,7 +344,6 @@ function cardClick(e){
   var c=e.target.closest('[data-open]');if(c)openBook(c.dataset.open);
 }
 grid.addEventListener('click',cardClick);
-continueSec.addEventListener('click',cardClick);
 grid.addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.key!==' ')return;
   var c=e.target.closest('[data-open]');if(c){e.preventDefault();openBook(c.dataset.open);}
@@ -518,18 +519,8 @@ function render(){
       'اس تلاش یا زمرے میں کوئی مکمل کتاب نہیں ملی — کوئی اور زمرہ دیکھیں۔',
       'इस खोज या श्रेणी में कोई पूरी किताब नहीं मिली — कोई और श्रेणी देखें।'))+'</p>';
 }
-function cont(){
-  var p=prog(),ids=Object.keys(p).sort(function(a,b){return (p[b].updated||0)-(p[a].updated||0);});
-  continueSec.innerHTML=ids.length?'<h2>'+esc(P('Continue where you left off','جہاں چھوڑا تھا، وہیں سے','जहाँ छोड़ा था, वहीं से'))+'</h2>'
-    +ids.slice(0,4).map(function(id){
-      var b=books.find(function(x){return x.id===id;});
-      return b?'<div class="card continue-card" data-open="'+esc(id)+'" role="button" tabindex="0"><img class="continue-cover" src="covers/'+esc(b.id)+'.svg" alt="" loading="lazy" decoding="async"><span><b dir="ltr">'+esc(b.title)+'</b> — '
-        +Math.round(p[id].percent||0)+'% <button type="button" data-open="'+esc(id)+'">'
-        +esc(P('Resume','جاری رکھیں','जारी रखें'))+'</button></span></div>':'';
-    }).join(''):'';
-}
 function showShell(title){
-  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=true;
+  grid.hidden=chips.hidden=plannedEl.hidden=true;
   if(cruxSec)cruxSec.hidden=true;if(cruxDetail)cruxDetail.hidden=true;if(readSec)readSec.hidden=true;
   if(accessChips)accessChips.hidden=true;if(langChips)langChips.hidden=true;if(freeHead)freeHead.hidden=true;
   document.body.classList.add('reading');
@@ -540,18 +531,86 @@ function showShell(title){
   reader.scrollIntoView({block:'start'});window.scrollTo(0,reader.offsetTop);
   var cb=$('closeBtn');if(cb)cb.focus({preventScroll:true});
 }
+/* ftc-resume-choice-20261217: reopening a book with a saved place offers
+   a choice inside the reader — continue, or start from the beginning.
+   Resume is never forced. Labels written independently per language. */
+function hasSavedPlace(p){
+  return !!(p&&((p.chapter||0)>0||(p.percent||0)>=1||(p.ratio||0)>0.02));
+}
+function hideResumePrompt(){var el=$('resumePrompt');if(el)el.hidden=true;}
+function clearResumeChoice(){resumePending=null;hideResumePrompt();}
+function showResumePrompt(id,p){
+  var el=$('resumePrompt');
+  if(!el){
+    el=document.createElement('div');el.id='resumePrompt';
+    textEl.parentNode.insertBefore(el,textEl);
+  }
+  if(!$('resumePromptCss')){
+    var st=document.createElement('style');st.id='resumePromptCss';
+    st.textContent='.resume-prompt{max-width:760px;margin:16px auto;padding:20px;'
+      +'border:2px solid #a97ef0;border-radius:18px;background:#ffffff;color:#17172e;'
+      +'box-shadow:0 14px 36px rgba(10,18,40,.16);box-sizing:border-box}'
+      +'.resume-prompt h3{margin:0 0 8px;font-size:1.2rem;line-height:1.6}'
+      +'.resume-prompt p{margin:0 0 16px;line-height:1.9}'
+      +'.resume-prompt[lang="ur"]{font-family:"Noto Nastaliq Urdu",serif}'
+      +'.resume-prompt[lang="ur"] p,.resume-prompt[lang="ur"] h3{line-height:2.2}'
+      +'.resume-prompt[lang="hi"]{font-family:"Noto Sans Devanagari",sans-serif}'
+      +'.resume-prompt .rp-actions{display:flex;flex-wrap:wrap;gap:10px}'
+      +'.resume-prompt button{border:0;border-radius:999px;padding:12px 20px;'
+      +'min-height:48px;cursor:pointer;font:inherit;font-weight:800;line-height:1.6}'
+      +'.resume-prompt .rp-continue{background:linear-gradient(92deg,#2563eb,#9333ea,#ec4899);color:#fff}'
+      +'.resume-prompt .rp-restart{background:rgba(127,140,180,.16);color:inherit;'
+      +'border:1.5px solid rgba(127,140,180,.5)}'
+      +'body[data-read-theme="dark"] .resume-prompt{background:#1b1b36;color:#f4f2ff}'
+      +'body[data-read-theme="sepia"] .resume-prompt{background:#fff8ea;color:#2b2118}';
+    document.head.appendChild(st);
+  }
+  var ch=(p.chapter||0)+1,pct=Math.max(1,Math.round(p.percent||0));
+  el.className='resume-prompt';el.hidden=false;
+  el.setAttribute('role','dialog');
+  el.setAttribute('lang',LANG);el.dir=LANG==='ur'?'rtl':'ltr';
+  el.setAttribute('aria-label',P('Continue reading this book?',
+    'کیا اس کتاب کو وہیں سے آگے پڑھیں؟','क्या इस किताब को वहीं से आगे पढ़ें?'));
+  el.innerHTML='<h3>'+esc(P('Welcome back to this book',
+      'کتاب میں واپسی خوش آمدید','किताब में फिर स्वागत है'))+'</h3>'
+    +'<p>'+esc(P('You left this book at Chapter '+ch+', about '+pct+'% read. '
+        +'Would you like to pick up from there, or start again from the first page?',
+      'آپ نے یہ کتاب باب '+ch+' پر چھوڑی تھی، تقریباً '+pct+' فیصد پڑھی ہوئی ہے۔ '
+        +'کیا آپ وہیں سے آگے بڑھنا چاہیں گے یا پہلے صفحے سے نئی شروعات کریں گے؟',
+      'आपने यह किताब अध्याय '+ch+' पर छोड़ी थी, करीब '+pct+' प्रतिशत पढ़ी हुई है। '
+        +'क्या आप वहीं से आगे बढ़ना चाहेंगे या पहले पृष्ठ से नई शुरुआत करेंगे?'))+'</p>'
+    +'<div class="rp-actions">'
+    +'<button type="button" class="rp-continue" id="resumeContinueBtn">'
+    +esc(P('Continue from where I left off','وہیں سے آگے بڑھیں','वहीं से आगे बढ़ें'))
+    +'</button>'
+    +'<button type="button" class="rp-restart" id="resumeRestartBtn">'
+    +esc(P('Start from the beginning','شروع سے پڑھیں','शुरुआत से पढ़ें'))
+    +'</button></div>';
+  $('resumeContinueBtn').onclick=function(){
+    var saved=resumePending?resumePending.saved:p;
+    clearResumeChoice();
+    var target=Math.min(saved.chapter||0,(cur.chapters||[]).length-1);
+    show(Math.max(0,target),saved);
+  };
+  $('resumeRestartBtn').onclick=function(){
+    clearResumeChoice();
+    save(id,{chapter:0,ratio:0,percent:0});
+    show(0,null);
+  };
+}
 function openBook(id){
   var b=books.find(function(x){return x.id===id;});if(!b)return;
   showShell(b.title);
   fetch(b.file).then(function(r){if(!r.ok)throw new Error('book '+r.status);return r.json();}).then(function(data){
     cur=data;var p=prog()[id]||{};
-    ci=Math.min(p.chapter||0,(cur.chapters||[]).length-1);
+    ci=0;
     chap.innerHTML=(cur.chapters||[]).map(function(c,i){
       return '<option value="'+i+'">'+esc(chapTitle(c,i))+'</option>';}).join('');
     tocEl.innerHTML=(cur.chapters||[]).map(function(c,i){
       return '<button type="button" data-ch="'+i+'">'+esc(chapTitle(c,i))+'</button>';}).join('');
     if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-    show(ci,p);
+    if(hasSavedPlace(p)){resumePending={id:id,saved:p};show(0,null);showResumePrompt(id,p);}
+    else{clearResumeChoice();show(0,null);}
   }).catch(function(){
     textEl.innerHTML='<div class="skel"><p>'+esc(P('This book could not open. Check your connection and try again.',
       'یہ کتاب نہیں کھل سکی۔ اپنا انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
@@ -613,6 +672,7 @@ function currentPlace(){
 }
 function update(now){
   if(!cur||reader.hidden)return;
+  if(resumePending&&resumePending.id===cur.id){var sp=resumePending.saved;$('prog').style.width=Math.round(sp.percent||0)+'%';$('pct').textContent=Math.round(sp.percent||0)+'% · '+P('Chapter ','باب ','अध्याय ')+((sp.chapter||0)+1)+' '+P('of','از','/')+' '+cur.chapters.length;return;}
   var place=currentPlace();
   $('prog').style.width=place.percent+'%';
   $('pct').textContent=Math.round(place.percent)+'% · '
@@ -625,12 +685,12 @@ function update(now){
 addEventListener('scroll',function(){update(false);},{passive:true});
 addEventListener('pagehide',function(){update(true);});
 document.addEventListener('visibilitychange',function(){if(document.hidden)update(true);});
-chap.addEventListener('change',function(){show(+chap.value,null);});
+chap.addEventListener('change',function(){clearResumeChoice();show(+chap.value,null);});
 tocEl.addEventListener('click',function(e){
   var b=e.target.closest('button[data-ch]');if(b)show(+b.dataset.ch,null);
 });
 $('tocBtn').onclick=function(){tocEl.hidden=!tocEl.hidden;};
-function next(){show(ci+1,null);}function prev(){show(ci-1,null);}
+function next(){clearResumeChoice();show(ci+1,null);}function prev(){clearResumeChoice();show(ci-1,null);}
 $('nextBtn').onclick=next;$('nextBtn2').onclick=next;$('prevBtn').onclick=prev;$('prevBtn2').onclick=prev;
 function font(d){
   var s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;
@@ -643,15 +703,16 @@ $('themeBtn').onclick=function(){
   var now=document.body.dataset.readTheme||'light';
   var nxt=now==='dark'?'light':'dark';
   document.body.dataset.readTheme=nxt;paintThemeBtn();
-  try{localStorage.setItem('ftc-library-theme',nxt);}catch(e){}
+  try{localStorage.setItem('ftc-library-theme',nxt);localStorage.setItem('ftc-theme',nxt);}catch(e){}
+  document.documentElement.setAttribute('data-theme',nxt);
 };
 $('closeBtn').onclick=function(){
-  update(true);cur=null;reader.hidden=true;
-  grid.hidden=chips.hidden=plannedEl.hidden=continueSec.hidden=false;searchEl.hidden=false;
+  update(true);clearResumeChoice();cur=null;reader.hidden=true;
+  grid.hidden=chips.hidden=plannedEl.hidden=false;searchEl.hidden=false;
   if(cruxSec)cruxSec.hidden=false;if(accessChips)accessChips.hidden=false;if(langChips)langChips.hidden=false;if(readSec)readSec.hidden=false;
   document.body.classList.remove('reading');
   history.replaceState(null,'',location.pathname+location.search);
-  render();cont();scrollTo(0,0);
+  render();scrollTo(0,0);
 };
 
 </script><script>
@@ -810,4 +871,4 @@ if(cd&&window.MutationObserver){
 }
 })();
 </script>
-<script src="/assets/mascot.js?v=e002a3fcc9" defer></script></body></html>
+<script src="/assets/mascot.js?v=ef8fa575d3" defer></script></body></html>

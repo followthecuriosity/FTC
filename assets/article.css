@@ -170,3 +170,7 @@ html body .ftc-mascot-bubble{max-height:calc(100dvh - 130px);overflow-y:auto}
 
 /* roadmap 2026-12-17: dummy ad placeholders hidden until AdSense approval */
 .adslot,.ftc-ad{display:none!important}
+
+/*ftc-light-persist-20261217*/
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}

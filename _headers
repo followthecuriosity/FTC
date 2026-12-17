@@ -45,7 +45,7 @@
 
 # ftc-mobile-speed-2026-12-16: Early Hints preload
 /
-  Link: </assets/site.css?v=8008724c63>; rel=preload; as=style
+  Link: </assets/site.css?v=9bdc68911e>; rel=preload; as=style
   Link: </assets/data-core.js?v=c323726b58>; rel=preload; as=script
-  Link: </assets/app.js?v=92c5821c2c>; rel=preload; as=script
+  Link: </assets/app.js?v=063bd71e66>; rel=preload; as=script
 # /ftc-mobile-speed-2026-12-16

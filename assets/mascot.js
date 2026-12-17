@@ -39,7 +39,9 @@ function applyTheme(t,remember,syncLibrary){
 /* remembered theme wins on every page, homepage included */
 var savedTheme=store('ftc-theme');
 if(savedTheme==='dark'||savedTheme==='light')applyTheme(savedTheme,false,true);
-else document.documentElement.setAttribute('data-theme','dark');
+/* ftc-light-persist-20261217: pre-paint script already set the theme; never force dark over a remembered light */
+else if(!document.documentElement.getAttribute('data-theme'))document.documentElement.setAttribute('data-theme','dark');
+/* no saved choice: library reader keeps its own light/sepia default, untouched */
 
 function pageLang(){
   var m=location.pathname.match(/^\/(en|ur|hi)(\/|$)/);if(m)return m[1];

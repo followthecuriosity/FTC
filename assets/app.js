@@ -7,7 +7,8 @@ var activeCat='all',query='',bookFilter='all',openStoryId=null,openBookId=null,a
 function currentTheme(){
   var a=document.documentElement.getAttribute('data-theme');
   if(a)return a;
-  return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  try{var s=localStorage.getItem('ftc-theme');if(s==='dark'||s==='light')return s;}catch(e){}
+  return 'dark'; /*ftc-light-persist-20261217 remembered choice, not phone-system guess*/
 }
 function paintThemeLabels(){
   var label=currentTheme()==='dark'?t('light'):t('dark');
@@ -16,6 +17,7 @@ function paintThemeLabels(){
 document.querySelectorAll('[data-theme-btn]').forEach(function(b){
   b.addEventListener('click',function(){
     document.documentElement.setAttribute('data-theme',currentTheme()==='dark'?'light':'dark');
+    try{localStorage.setItem('ftc-theme',currentTheme());}catch(e){} /*ftc-light-persist-20261217*/
     paintThemeLabels();
   });
 });
@@ -62,19 +64,42 @@ function heroSeed(n){
   for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
   return n?h%n:0;
 }
+/* ftc-trending-visibility-2026-12-17: ranked trending strip above
+   the hero; whole daily pool visible at a glance, strongest first. */
+function renderTrendingStrip(pool){
+  var box=document.getElementById('trendingStrip');if(!box||!pool.length)return;
+  var key=LANG+'|'+pool.map(function(s){return s.id;}).join(',');
+  if(box.dataset.key!==key){
+    box.dataset.key=key;
+    box.setAttribute('aria-label',P('Trending today','آج کا رجحان','आज का ट्रेंड'));
+    var cards=pool.map(function(s,i){
+      return '<button type="button" class="ts-card" data-open="'+s.id+'" data-ts-idx="'+i+'" aria-label="'+esc(L(s.title))+'">'
+        +'<span class="ts-thumb"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'" loading="lazy"><span class="ts-rank">'+(i+1)+'</span></span>'
+        +'<span class="ts-body"><span class="ts-cat">'+esc(catLabel(s.cat))+' · '+s.mins+' '+esc(t('minRead'))+'</span>'
+        +'<span class="ts-title">'+esc(L(s.title))+'</span></span></button>';}).join('');
+    box.innerHTML='<div class="ts-head"><span class="ts-dot" aria-hidden="true"></span>'
+      +'<h2>'+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+'</h2>'
+      +'<p>'+esc(P('These are the stories people are searching for and talking about today, so we have placed them first for you.','آج لوگ جن موضوعات کو سب سے زیادہ تلاش کر رہے ہیں اور جن پر سب سے زیادہ بات ہو رہی ہے، وہ مضامین ہم نے آپ کے لیے سب سے اوپر رکھ دیے ہیں۔','आज लोग जिन विषयों को सबसे ज़्यादा खोज रहे हैं और जिन पर सबसे ज़्यादा बात हो रही है, वे लेख हमने आपके लिए सबसे ऊपर रख दिए हैं।'))+'</p></div>'
+      +'<div class="ts-row">'+cards+'</div>';
+  }
+  box.querySelectorAll('.ts-card').forEach(function(c){
+    c.classList.toggle('on',parseInt(c.dataset.tsIdx,10)===heroIdx);});
+}
 function renderHero(){
   var pool=trendingPool();if(!pool.length)return;
-  if(heroIdx===null||heroIdx>=pool.length)heroIdx=heroSeed(pool.length);
+  if(heroIdx===null||heroIdx>=pool.length)heroIdx=0;
+  renderTrendingStrip(pool);
   var lead=pool[heroIdx];
   var side=[1,2,3].map(function(k){return pool[(heroIdx+k)%pool.length];})
-    .map(function(s){
-      return '<button class="side-card" data-open="'+s.id+'"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
+    .map(function(s,j){
+      var rank=((heroIdx+1+j)%pool.length)+1;
+      return '<button class="side-card" data-open="'+s.id+'"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><span class="trend-chip">'+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+' #'+rank+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
   var dots=pool.map(function(s,i){
     return '<button type="button" class="hero-dot'+(i===heroIdx?' on':'')+'" data-hero-dot="'+i+'" aria-label="'+esc(L(s.title))+'"></button>';}).join('');
   document.getElementById('heroGrid').innerHTML=
     '<button class="lead-card" data-open="'+lead.id+'" aria-label="'+esc(L(lead.title))+'">'
     +'<img src="'+lead.img+'" alt="'+esc(L(lead.alt))+'">'
-    +'<span class="lead-body"><span class="chip">'+esc(catLabel(lead.cat))+' · '+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+'</span>'
+    +'<span class="lead-body"><span class="chip trend-chip-lead">'+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+' #'+(heroIdx+1)+' · '+esc(catLabel(lead.cat))+'</span>'
     +'<h1>'+esc(L(lead.title))+'</h1><p>'+esc(L(lead.excerpt))+'</p>'
     +'<span class="meta"><span class="play">'+esc(L(lead.kind))+'</span><span>'+lead.mins+' '+esc(t('minRead'))+'</span><span>'+esc(P('English','اردو','हिन्दी'))+'</span></span></span></button>'
     +'<div class="side-stack">'+side+'</div>'
@@ -1343,6 +1368,7 @@ function showMascotBubble(){
   document.getElementById('mascotLater').addEventListener('click',hideMascotBubble);
   document.getElementById('mascotTheme').addEventListener('click',function(){
     document.documentElement.setAttribute('data-theme',currentTheme()==='dark'?'light':'dark');
+    try{localStorage.setItem('ftc-theme',currentTheme());}catch(e){} /*ftc-light-persist-20261217*/
     paintThemeLabels();
     hideMascotBubble();
   });
