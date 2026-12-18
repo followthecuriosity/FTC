@@ -157,7 +157,7 @@ pillars:[['حقائق','ہر کہانی تحقیق اور ماخذ پر مبنی
 
 Object.assign(T.en,{
  todayTitle:'Today’s Coverage Desk',navToday:'Today',navCats:'Categories',navToday2:'Today’s Desk',navCats2:'All Categories',navViral2:'Viral Desk',
- todayIntro:'Six desks, updated every day: AI, finance, viral topics, history and mysteries, science and space, and the tech giants. Each desk leads with its newest story, and one older curiosity pick rotates back in daily.',
+ todayIntro:'Four desks, updated every day: AI, finance, viral topics, and history and mysteries. Each desk leads with its newest story, and one older curiosity pick rotates back in daily.',
  hubTitle:'All Categories',hubIntro:'Pick your desk. Daily news desks first — AI, tech, finance, tech giants, viral and public topics — then the documentaries, space, history, science and wonder that built this channel.',
  viralTitle:'Viral Desk — Fast, But Verified',viralIntro:'When a moment goes viral, speed matters — but truth matters more. Our viral coverage answers five questions before anything is shared: what happened, where and when, who is the source, what is confirmed, and what happens next.',
  checkTitle:'Before We Publish a Viral Story',openDesk:'Open desk',storiesWord:'stories',editorial:'Editorial Policy',
@@ -169,7 +169,7 @@ Object.assign(T.en,{
 });
 Object.assign(T.ur,{
  todayTitle:'آج کا کوریج ڈیسک',navToday:'آج',navCats:'زمرے',navToday2:'آج کا ڈیسک',navCats2:'تمام زمرے',navViral2:'وائرل ڈیسک',
- todayIntro:'چھ ڈیسک، ہر روز تازہ: اے آئی، فنانس، وائرل موضوعات، حیران کن تاریخ، سائنس اور خلا، اور ٹیک جائنٹس۔ ہر ڈیسک پر سب سے نیا مضمون آگے ہوتا ہے اور ایک پرانا حیران کن انتخاب روز بدل کر واپس آتا ہے۔',
+ todayIntro:'چار ڈیسک، ہر روز تازہ: اے آئی، فنانس، وائرل موضوعات اور حیران کن تاریخ۔ ہر ڈیسک پر سب سے نیا مضمون آگے ہوتا ہے اور ایک پرانا حیران کن انتخاب روز بدل کر واپس آتا ہے۔',
  hubTitle:'تمام زمرے',hubIntro:'اپنا ڈیسک چنیں۔ پہلے روزانہ کے نیوز ڈیسک — اے آئی، ٹیکنالوجی، فنانس، ٹیک جائنٹس، وائرل اور عوامی موضوعات — پھر وہ دستاویزی فلمیں، کائنات، تاریخ، سائنس اور حیرت جن سے یہ چینل بنا۔',
  viralTitle:'وائرل ڈیسک — تیز، مگر تصدیق کے ساتھ',viralIntro:'جب کوئی لمحہ وائرل ہو تو رفتار اہم ہے — مگر سچ اس سے زیادہ۔ ہماری وائرل کوریج کچھ بھی شیئر کرنے سے پہلے پانچ سوالوں کا جواب دیتی ہے: کیا ہوا، کہاں اور کب، ماخذ کون ہے، کیا تصدیق شدہ ہے، اور آگے کیا ہوگا۔',
  checkTitle:'وائرل کہانی شائع کرنے سے پہلے',openDesk:'ڈیسک کھولیں',storiesWord:'کہانیاں',editorial:'ادارتی پالیسی',

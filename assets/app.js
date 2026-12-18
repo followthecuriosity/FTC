@@ -188,7 +188,7 @@ function renderCards(){
 }
 
 function renderToday(){
-  /* ftc-coverage-desk-6slots-20261218: six fixed desks. Every card shows
+  /* ftc-coverage-desk-4slots-20261218: four fixed desks (AI, Finance, Viral, History & Mysteries). Every card shows
      the newest article of its desk (daily uploads update it on their own)
      plus one older high-curiosity pick that rotates day by day, so new
      and important old stories stay in the mix together. */
@@ -224,23 +224,7 @@ function renderToday(){
     p:{en:'Lost cities, erased names and tunnels under famous walls — the past, told as a story.',
        ur:'گمشدہ شہر، مٹے ہوئے نام اور مشہور دیواروں کے نیچے چھپی سرنگیں — ماضی، کہانی کے انداز میں۔',
        hi:'खोए शहर, मिटाए गए नाम और पुरानी इमारतों के नीचे छिपे रास्ते — बीता कल, कहानी की तरह।'},
-    picks:['pompeii','baghdad','indus','history-ai-scripts','x-egyptian-tomb']},
-   {cats:['science','space'],img:'assets/img/img-010.webp',
-    slot:{en:'Night Explainer',ur:'رات کی وضاحت',hi:'रात की खोज रिपोर्ट'},
-    h:{en:'Science & Space',ur:'سائنس اور خلا',hi:'विज्ञान और अंतरिक्ष की खोजें'},
-    icon:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-18 12 12)"/>',
-    p:{en:'New discoveries from labs and telescopes — what changed in our picture of the world today.',
-       ur:'لیب اور دوربین سے آئی نئی دریافت — آج دنیا کی تصویر میں کیا بدلا۔',
-       hi:'प्रयोगशाला और दूरबीन से आई नई खोज — आज दुनिया को देखने का नज़रिया कितना बदला।'},
-    picks:['voyager','space-ocean-glint','mars','science-quantum','halassy']},
-   {cats:['giants'],img:'assets/img/img-007.webp',
-    slot:{en:'Late Night Desk',ur:'رات گئے کا ڈیسک',hi:'बड़ी कंपनियों की चाल'},
-    h:{en:'Tech Giants',ur:'ٹیک جائنٹس',hi:'बड़ी टेक कंपनियों की दौड़'},
-    icon:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>',
-    p:{en:'Google, Meta, Nvidia, OpenAI and the rest — what the giants did, and why it matters to you.',
-       ur:'گوگل، میٹا، این ویڈیا اور اوپن اے آئی نے آج کیا کیا، اور اس کا آپ سے کیا تعلق ہے۔',
-       hi:'Google, Meta, Nvidia और OpenAI की हर बड़ी चाल — और उसका सीधा मतलब आपके लिए।'},
-    picks:['giants-us-china','giants-nvidia-kingmaker','giants-race','giants-chips']}
+    picks:['pompeii','baghdad','indus','history-ai-scripts','x-egyptian-tomb']}
   ];
   var dateTxt=document.getElementById('todayDate').textContent;
   var now=new Date(),dayPct=Math.min(100,Math.max(2,Math.round((now.getHours()*60+now.getMinutes())/14.4)));
