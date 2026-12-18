@@ -23,16 +23,19 @@ jobs:
           gh release download "$TAG" --pattern "$ZIP" --dir /tmp/pkg
           rm -rf /tmp/site && mkdir /tmp/site
           unzip -q "/tmp/pkg/$ZIP" -d /tmp/site
-          test -f /tmp/site/index.html
-          test -f /tmp/site/ur/index.html
-          test -f /tmp/site/en/index.html
-          test -f /tmp/site/hi/index.html
-          test -f /tmp/site/sitemap.xml
+          ls /tmp/site
+          ls /tmp/site/ur | head -n 20
+          ls /tmp/site/en | head -n 20
+          ls /tmp/site/hi | head -n 20
+          MISSING=0
+          for f in index.html ur/index.html en/index.html hi/index.html sitemap.xml; do test -f "/tmp/site/$f" && echo "OK $f" || { echo "MISSING $f"; MISSING=1; }; done
           for lang in ur en hi; do
             for slug in psl-advance-payment-ipl-lifetime-ban-marsh avengers-doomsday-seven-year-return anthropic-claude-conjectures-math-open-problems chatgpt-gpt-6-3-astra-everything-known nvidia-sana-video-model-research-advance hagia-sophia-dome-history-1500-years erra-dome-hagia-sophia-mosaic-restoration colosseum-velarium-roman-sailors-shade; do
-              test -f "/tmp/site/$lang/$slug/index.html"
+              test -f "/tmp/site/$lang/$slug/index.html" && echo "OK $lang/$slug" || { echo "MISSING $lang/$slug"; MISSING=1; }
             done
           done
+          echo "MISSING_FLAG=$MISSING"
+          test "$MISSING" -eq 0
           python3 - <<'PY'
           from pathlib import Path
           import re
