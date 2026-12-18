@@ -18,7 +18,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ZIP_NAME="ftc-website-history-three-20261218.zip"
+          ZIP_NAME="ftc-website-coverage-desk-six-slots-20261218.zip"
           TAG="deploy-temp-history-three-20261218"
           mkdir -p /tmp/site-package
           gh release download "$TAG" --pattern "$ZIP_NAME" --dir /tmp/site-package
@@ -58,7 +58,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No site changes to publish."
           else
-            git commit -m "Deploy Hagia Erra Colosseum history articles"
+            git commit -m "Deploy history articles and coverage desk"
             git push origin HEAD:main
           fi
           gh release delete "$TAG" --yes --cleanup-tag
