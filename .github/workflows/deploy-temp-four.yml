@@ -10,65 +10,50 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy package to main and clean temporary release
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Deploy ZIP and clean temporary release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           TAG="deploy-temp-coverage-desk-four-20261218"
-          ZIP_NAME="ftc-website-coverage-desk-four-slots-20261218.zip"
-          REPO="${{ github.repository }}"
-          mkdir -p /tmp/pkg
-          gh release download "$TAG" --repo "$REPO" --pattern "$ZIP_NAME" --dir /tmp/pkg --clobber
-          ls -lh "/tmp/pkg/$ZIP_NAME"
-          rm -rf /tmp/site
-          mkdir -p /tmp/site
-          unzip -q "/tmp/pkg/$ZIP_NAME" -d /tmp/site
-          if [ -f /tmp/site/index.html ]; then
-            ROOT=/tmp/site
-          else
-            ROOT=$(find /tmp/site -maxdepth 2 -name index.html -printf '%h\n' | head -n 1)
-          fi
-          echo "ROOT=$ROOT"
-          export ROOT
-          ls -la "$ROOT"
-          ls "$ROOT/articles" | head -n 80 || true
-          ls "$ROOT/en" | head -n 80 || true
-          ls "$ROOT/hi" | head -n 80 || true
+          ZIP="ftc-website-coverage-desk-four-slots-20261218.zip"
+          gh release download "$TAG" --pattern "$ZIP" --dir /tmp/pkg
+          rm -rf /tmp/site && mkdir /tmp/site
+          unzip -q "/tmp/pkg/$ZIP" -d /tmp/site
+          test -f /tmp/site/index.html
+          test -f /tmp/site/ur/index.html
+          test -f /tmp/site/en/index.html
+          test -f /tmp/site/hi/index.html
+          test -f /tmp/site/sitemap.xml
+          for lang in ur en hi; do
+            for slug in psl-advance-payment-ipl-lifetime-ban-marsh avengers-doomsday-seven-year-return anthropic-claude-conjectures-math-open-problems chatgpt-gpt-6-3-astra-everything-known nvidia-sana-video-model-research-advance hagia-sophia-dome-history-1500-years erra-dome-hagia-sophia-mosaic-restoration colosseum-velarium-roman-sailors-shade; do
+              test -f "/tmp/site/$lang/$slug/index.html"
+            done
+          done
           python3 - <<'PY'
-          import os, sys
-          root=os.environ['ROOT']
-          slugs='psl-2026-draft-player-retention-auction-explained avengers-doomsday-trailer-marvel-next-film-explained indus-valley-civilization-ancient-cities-mystery harappa-mohenjo-daro-indus-cities-compared partition-1947-british-india-division-explained mughal-empire-rise-decline-history ancient-egypt-pyramids-nile-civilization roman-empire-rise-fall-history'.split()
-          missing=[]
-          for f in ['index.html','en/index.html','hi/index.html','sitemap.xml']:
-              print(f, os.path.exists(os.path.join(root,f)))
-              if not os.path.exists(os.path.join(root,f)): missing.append(f)
-          for slug in slugs:
-              for prefix in ['articles','en/articles','hi/articles']:
-                  p=f'{prefix}/{slug}/index.html'
-                  if not os.path.exists(os.path.join(root,p)): missing.append(p)
-          print('MISSING', missing)
-          s=open(os.path.join(root,'sitemap.xml'),encoding='utf-8').read()
-          print('sitemap urls', s.count('<url>'))
-          for path in ['index.html','en/index.html','hi/index.html']:
-              h=open(os.path.join(root,path),encoding='utf-8').read()
-              print(path, 'coverage-desk' in h.lower(), 'coverage' in h.lower())
-          if missing: sys.exit('missing files in package')
-          if s.count('<url>') != 323: sys.exit('sitemap count mismatch')
+          from pathlib import Path
+          import re
+          root=Path('/tmp/site')
+          urls=len(re.findall(r'<url>',(root/'sitemap.xml').read_text()))
+          print('sitemap urls',urls)
+          assert urls==323
+          for lang in ['ur','en','hi']:
+              h=(root/lang/'index.html').read_text().lower()
+              print(lang,'coverage-desk' in h,'coverage desk' in h)
           PY
-          git clone "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" /tmp/repo
-          cd /tmp/repo
-          git checkout main
-          cp CNAME /tmp/CNAME.preserve 2>/dev/null || true
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "$ROOT"/. .
-          rm -rf .github
-          if [ -f /tmp/CNAME.preserve ]; then cp /tmp/CNAME.preserve CNAME; fi
-          test -f CNAME
+          cp CNAME /tmp/CNAME
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          rm -f .github/workflows/deploy-temp-four.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          cp /tmp/CNAME CNAME
           cat CNAME
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short | head -n 100
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Deploy coverage desk four cards"; git push origin main; fi
-          gh release delete "$TAG" --repo "$REPO" --cleanup-tag --yes || true
+          git commit -m "Deploy coverage desk four cards"
+          git push origin main
+          gh release delete "$TAG" --yes --cleanup-tag
