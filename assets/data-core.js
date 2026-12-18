@@ -17,8 +17,8 @@ var CATS=[
   desc:{en:'The questions everyone is asking — answered daily',ur:'وہ سوال جو سب پوچھ رہے ہیں — روزانہ جواب'}},
  {key:'space',en:'NASA & Space Discoveries',ur:'ناسا اور خلائی دریافتیں',img:'assets/img/img-010.webp',
   desc:{en:'NASA, rockets, planets and stars — and what was just discovered out there',ur:'ناسا، راکٹ، سیارے اور ستارے — اور وہاں ابھی کیا دریافت ہوا'}},
- {key:'history',en:'History',ur:'تاریخ',img:'assets/img/img-011.webp',
-  desc:{en:'Lost cities, empires and a changing world',ur:'گمشدہ شہر، سلطنتیں اور بدلتی دنیا'}},
+ {key:'history',en:'History & Mysteries',ur:'حیران کن تاریخ',hi:'इतिहास के अनसुलझे रहस्य',img:'assets/img/img-011.webp',
+  desc:{en:'Lost cities, erased names and the mysteries the past left behind',ur:'گمشدہ شہر، مٹے نام اور ماضی کے چھوڑے ہوئے راز',hi:'खोए शहर, मिटाए नाम और बीते कल के अनसुलझे रहस्य'}},
  {key:'science',en:'Science Discoveries',ur:'سائنس کی دریافتیں',img:'assets/img/img-012.webp',
   desc:{en:'New research, health, climate, inventions and answers science just found',ur:'نئی تحقیق، صحت، موسم، ایجادات اور وہ جواب جو سائنس نے حال ہی میں تلاش کیے'}},
  {key:'wonder',en:'Wonder',ur:'حیرت انگیز',img:'assets/img/img-013.webp',
@@ -69,8 +69,8 @@ var DESK_GROUPS=[
     desc:{en:'The questions everyone is asking — answered every day',ur:'وہ سوال جو سب پوچھ رہے ہیں — ہر روز جواب'}},
    {label:{en:'Conspiracy Claims — Checked',ur:'سازشی دعووں کی تحقیق'},cat:'all',q:'conspiracy',img:'assets/img/img-018.webp',
     desc:{en:'Big claims checked against evidence — curiosity first, verdict last',ur:'بڑے دعوے ثبوت کے ساتھ پرکھے ہوئے — پہلے تجسس، آخر میں فیصلہ'}},
-   {count:true,label:{en:'History & Lost Worlds',ur:'تاریخ اور گمشدہ دنیائیں'},cat:'history',img:'assets/img/img-011.webp',
-    desc:{en:'Lost cities, fallen empires and the pages history left behind',ur:'گمشدہ شہر، گرتی سلطنتیں اور تاریخ کے چھوڑے ہوئے صفحے'}},
+   {count:true,label:{en:'History & Mysteries',ur:'حیران کن تاریخ',hi:'इतिहास के अनसुलझे रहस्य'},cat:'history',img:'assets/img/img-011.webp',
+    desc:{en:'Lost cities, erased names and tunnels under famous walls',ur:'گمشدہ شہر، مٹے ہوئے نام اور مشہور دیواروں کے نیچے کی سرنگیں',hi:'खोए शहर, मिटाए गए नाम और पुरानी इमारतों के नीचे के रास्ते'}},
    {count:true,label:{en:'Wonder & Unsolved Mysteries',ur:'حیرت انگیز راز'},cat:'wonder',img:'assets/img/img-013.webp',
     desc:{en:'Mysteries and questions that refuse to die',ur:'وہ راز اور سوال جو ختم ہونے کا نام نہیں لیتے'}}
   ]}
@@ -157,7 +157,7 @@ pillars:[['حقائق','ہر کہانی تحقیق اور ماخذ پر مبنی
 
 Object.assign(T.en,{
  todayTitle:'Today’s Coverage Desk',navToday:'Today',navCats:'Categories',navToday2:'Today’s Desk',navCats2:'All Categories',navViral2:'Viral Desk',
- todayIntro:'Every day, desk by desk: what is happening in AI and new models, technology, finance, the world’s tech giants, viral moments and the topics the public is talking about — explained simply, with facts first.',
+ todayIntro:'Six desks, updated every day: AI, finance, viral topics, history and mysteries, science and space, and the tech giants. Each desk leads with its newest story, and one older curiosity pick rotates back in daily.',
  hubTitle:'All Categories',hubIntro:'Pick your desk. Daily news desks first — AI, tech, finance, tech giants, viral and public topics — then the documentaries, space, history, science and wonder that built this channel.',
  viralTitle:'Viral Desk — Fast, But Verified',viralIntro:'When a moment goes viral, speed matters — but truth matters more. Our viral coverage answers five questions before anything is shared: what happened, where and when, who is the source, what is confirmed, and what happens next.',
  checkTitle:'Before We Publish a Viral Story',openDesk:'Open desk',storiesWord:'stories',editorial:'Editorial Policy',
@@ -169,7 +169,7 @@ Object.assign(T.en,{
 });
 Object.assign(T.ur,{
  todayTitle:'آج کا کوریج ڈیسک',navToday:'آج',navCats:'زمرے',navToday2:'آج کا ڈیسک',navCats2:'تمام زمرے',navViral2:'وائرل ڈیسک',
- todayIntro:'ہر روز، ڈیسک بہ ڈیسک: اے آئی اور نئے ماڈلز میں کیا ہو رہا ہے، ٹیکنالوجی، فنانس، دنیا کے ٹیک جائنٹس، وائرل لمحات اور وہ موضوعات جن پر عوام بات کر رہے ہیں — آسان زبان میں، حقائق سب سے پہلے۔',
+ todayIntro:'چھ ڈیسک، ہر روز تازہ: اے آئی، فنانس، وائرل موضوعات، حیران کن تاریخ، سائنس اور خلا، اور ٹیک جائنٹس۔ ہر ڈیسک پر سب سے نیا مضمون آگے ہوتا ہے اور ایک پرانا حیران کن انتخاب روز بدل کر واپس آتا ہے۔',
  hubTitle:'تمام زمرے',hubIntro:'اپنا ڈیسک چنیں۔ پہلے روزانہ کے نیوز ڈیسک — اے آئی، ٹیکنالوجی، فنانس، ٹیک جائنٹس، وائرل اور عوامی موضوعات — پھر وہ دستاویزی فلمیں، کائنات، تاریخ، سائنس اور حیرت جن سے یہ چینل بنا۔',
  viralTitle:'وائرل ڈیسک — تیز، مگر تصدیق کے ساتھ',viralIntro:'جب کوئی لمحہ وائرل ہو تو رفتار اہم ہے — مگر سچ اس سے زیادہ۔ ہماری وائرل کوریج کچھ بھی شیئر کرنے سے پہلے پانچ سوالوں کا جواب دیتی ہے: کیا ہوا، کہاں اور کب، ماخذ کون ہے، کیا تصدیق شدہ ہے، اور آگے کیا ہوگا۔',
  checkTitle:'وائرل کہانی شائع کرنے سے پہلے',openDesk:'ڈیسک کھولیں',storiesWord:'کہانیاں',editorial:'ادارتی پالیسی',

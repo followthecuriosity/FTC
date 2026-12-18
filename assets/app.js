@@ -155,7 +155,7 @@ function renderNav(){
 }
 function renderCards(){
   var list=STORIES.filter(function(s){
-    var okCat=activeCat==='all'||s.cat===activeCat;
+    var okCat=activeCat==='all'||activeCat.split(',').indexOf(s.cat)>-1;
     var q=query.trim().toLowerCase();
     var hay=(s.title.en+' '+s.title.ur+' '+(s.title.hi||'')+' '+s.excerpt.en+' '+s.excerpt.ur+' '+(s.excerpt.hi||'')+' '+catLabel(s.cat)+' '+(s.tags?s.tags.en.join(' ')+' '+s.tags.ur.join(' ')+' '+((s.tags.hi||[]).join(' ')):'')+' '+(s.kind?s.kind.en+' '+s.kind.ur+' '+(s.kind.hi||''):'')).toLowerCase();
     return okCat&&(!q||hay.indexOf(q)>-1);
@@ -188,22 +188,63 @@ function renderCards(){
 }
 
 function renderToday(){
+  /* ftc-coverage-desk-6slots-20261218: six fixed desks. Every card shows
+     the newest article of its desk (daily uploads update it on their own)
+     plus one older high-curiosity pick that rotates day by day, so new
+     and important old stories stay in the mix together. */
   var slots=[
-   {cat:'ai',img:'assets/img/img-019.webp',slot:{en:'Morning Brief',ur:'صبح کی بریفنگ'},h:{en:'AI & New Models',ur:'اے آئی اور نئے ماڈلز'},
+   {cats:['ai'],img:'assets/img/img-019.webp',
+    slot:{en:'Morning Brief',ur:'صبح کی بریفنگ',hi:'सुबह की पहली खबर'},
+    h:{en:'AI & New Models',ur:'اے آئی اور نئے ماڈلز',hi:'नए AI मॉडल और उनके काम'},
     icon:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>',
-    p:{en:'What launched, what really changed, price and Urdu support — before the hype settles.',ur:'کیا لانچ ہوا، اصل میں کیا بدلا، قیمت اور اردو کی سہولت — شور تھمنے سے پہلے۔'}},
-   {cat:'finance',img:'assets/img/img-006.webp',slot:{en:'Midday Update',ur:'دوپہر کی اپڈیٹ'},h:{en:'Tech & Finance',ur:'ٹیکنالوجی اور فنانس'},
+    p:{en:'What launched, what it can really do, and what it costs — before the hype settles.',
+       ur:'کون سا ماڈل آیا، اصل میں کیا کر سکتا ہے اور قیمت کیا ہے — شور سے پہلے سیدھی بات۔',
+       hi:'कौन सा मॉडल आया, आपके काम का है या नहीं और जेब पर कितना पड़ेगा, आसान शब्दों में।'},
+    picks:['meta-muse-video-2-image-2-launch','ai-gemini-titanium','ai-models','ai-open-vs-closed']},
+   {cats:['finance'],img:'assets/img/img-006.webp',
+    slot:{en:'Midday Update',ur:'دوپہر کی اپڈیٹ',hi:'दोपहर का बाज़ार हाल'},
+    h:{en:'Finance & Your Pocket',ur:'فنانس اور آپ کی جیب',hi:'शेयर, सोना और आपकी जेब'},
     icon:'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',
-    p:{en:'Markets, dollar, gold and the tech moves behind them, in household language.',ur:'مارکیٹ، ڈالر، سونا اور ان کے پیچھے ٹیکنالوجی کی حرکتیں، گھریلو زبان میں۔'}},
-   {cat:'viral',img:'assets/img/img-008.webp',slot:{en:'Evening Coverage',ur:'شام کی کوریج'},h:{en:'Viral & Public Topics',ur:'وائرل اور عوامی موضوعات'},
+    p:{en:'Shares, gold, the dollar and crypto — and how a market move reaches your phone, job and shop.',
+       ur:'شیئر، سونا اور ڈالر کی حرکت آپ کے موبائل، نوکری اور دکان تک کیسے پہنچتی ہے۔',
+       hi:'बाज़ार ऊपर-नीचे हो तो मोबाइल, नौकरी और घर के खर्च पर उसका असर कैसे आता है।'},
+    picks:['finance-bitcoin-rout','finance-ai-bubble','finance-markets','finance-ai-bills']},
+   {cats:['viral'],img:'assets/img/img-008.webp',
+    slot:{en:'Afternoon Coverage',ur:'سہ پہر کی کوریج',hi:'दिन भर की वायरल चर्चा'},
+    h:{en:'Viral & Public Topics',ur:'وائرل اور عوامی موضوعات',hi:'वायरल खबरें और लोगों के सवाल'},
     icon:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4L15.2 12z"/>',
-    p:{en:'The moment everyone is sharing — verified first, plus the public question of the day.',ur:'وہ لمحہ جو سب شیئر کر رہے ہیں — پہلے تصدیق، پھر خبر، اور دن کا عوامی سوال۔'}},
-   {cat:'giants',img:'assets/img/img-007.webp',slot:{en:'Night Explainer',ur:'رات کی وضاحت'},h:{en:'Tech Giants & Deep Stories',ur:'ٹیک جائنٹس اور گہری کہانیاں'},
+    p:{en:'The moment everyone is sharing, checked first — plus the public question people keep asking.',
+       ur:'جو سب شیئر کر رہے ہیں، پہلے اس کی تصدیق، پھر وہ سوال جو ہر زبان پر ہے۔',
+       hi:'जो वीडियो और खबर सब जगह घूम रही है, पहले उसकी सच्चाई, फिर लोगों का असली सवाल।'},
+    picks:['conspiracy-bermuda','conspiracy-pyramids','viral-verify','conspiracy-moon-landing']},
+   {cats:['history'],img:'assets/img/img-011.webp',
+    slot:{en:'Evening Story',ur:'شام کی کہانی',hi:'शाम की रहस्य कथा'},
+    h:{en:'History & Mysteries',ur:'حیران کن تاریخ',hi:'इतिहास के अनसुलझे रहस्य'},
+    icon:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+    p:{en:'Lost cities, erased names and tunnels under famous walls — the past, told as a story.',
+       ur:'گمشدہ شہر، مٹے ہوئے نام اور مشہور دیواروں کے نیچے چھپی سرنگیں — ماضی، کہانی کے انداز میں۔',
+       hi:'खोए शहर, मिटाए गए नाम और पुरानी इमारतों के नीचे छिपे रास्ते — बीता कल, कहानी की तरह।'},
+    picks:['pompeii','baghdad','indus','history-ai-scripts','x-egyptian-tomb']},
+   {cats:['science','space'],img:'assets/img/img-010.webp',
+    slot:{en:'Night Explainer',ur:'رات کی وضاحت',hi:'रात की खोज रिपोर्ट'},
+    h:{en:'Science & Space',ur:'سائنس اور خلا',hi:'विज्ञान और अंतरिक्ष की खोजें'},
+    icon:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-18 12 12)"/>',
+    p:{en:'New discoveries from labs and telescopes — what changed in our picture of the world today.',
+       ur:'لیب اور دوربین سے آئی نئی دریافت — آج دنیا کی تصویر میں کیا بدلا۔',
+       hi:'प्रयोगशाला और दूरबीन से आई नई खोज — आज दुनिया को देखने का नज़रिया कितना बदला।'},
+    picks:['voyager','space-ocean-glint','mars','science-quantum','halassy']},
+   {cats:['giants'],img:'assets/img/img-007.webp',
+    slot:{en:'Late Night Desk',ur:'رات گئے کا ڈیسک',hi:'बड़ी कंपनियों की चाल'},
+    h:{en:'Tech Giants',ur:'ٹیک جائنٹس',hi:'बड़ी टेक कंपनियों की दौड़'},
     icon:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>',
-    p:{en:'What the giants did today and why — then space, history, science and the Library.',ur:'جائنٹس نے آج کیا کیا اور کیوں — پھر خلا، تاریخ، سائنس اور لائبریری۔'}}
+    p:{en:'Google, Meta, Nvidia, OpenAI and the rest — what the giants did, and why it matters to you.',
+       ur:'گوگل، میٹا، این ویڈیا اور اوپن اے آئی نے آج کیا کیا، اور اس کا آپ سے کیا تعلق ہے۔',
+       hi:'Google, Meta, Nvidia और OpenAI की हर बड़ी चाल — और उसका सीधा मतलब आपके लिए।'},
+    picks:['giants-us-china','giants-nvidia-kingmaker','giants-race','giants-chips']}
   ];
   var dateTxt=document.getElementById('todayDate').textContent;
   var now=new Date(),dayPct=Math.min(100,Math.max(2,Math.round((now.getHours()*60+now.getMinutes())/14.4)));
+  var dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
   var sky='<div class="desk-sky" aria-hidden="true">'
     +'<span style="bottom:16%;inset-inline-start:1.5%;font-size:2.2rem">?</span>'
     +'<span style="top:12%;inset-inline-end:7%;font-size:1.7rem;animation-delay:1.2s">✦</span>'
@@ -211,13 +252,21 @@ function renderToday(){
     +'<span style="top:44%;inset-inline-end:2.5%;font-size:2rem;animation-delay:.6s">?</span></div>';
   document.getElementById('todayDesk').innerHTML=sky
     +'<div class="today-date"><i></i><span>'+esc(dateTxt)+'</span></div>'
-   +'<div class="coverage-grid">'+slots.map(function(x){
-      var latest=null;for(var i=0;i<STORIES.length;i++){if(STORIES[i].cat===x.cat){latest=STORIES[i];break;}}
-      return '<button class="coverage-card" data-cat-tile="'+x.cat+'" aria-label="'+esc(L(x.h))+'">'
-       +'<span class="cc-img"><img src="'+x.img+'" alt="'+esc(L(x.h))+'" loading="lazy"><span class="slot">'+esc(L(x.slot))+'</span>'
+   +'<div class="coverage-grid">'+slots.map(function(x,si){
+      var inDesk=STORIES.filter(function(s){return x.cats.indexOf(s.cat)>-1;});
+      var latest=inDesk[0]||null;
+      var pool=x.picks.map(byId).filter(function(s){return s&&(!latest||s.id!==latest.id);});
+      if(!pool.length)pool=inDesk.slice(1,5);
+      var pick=pool.length?pool[(dayNum+si*2)%pool.length]:null;
+      var img=latest?latest.img:x.img;
+      return '<button class="coverage-card" data-cat-tile="'+x.cats.join(',')+'"'
+       +' data-desk-en="'+esc(x.h.en)+'" data-desk-ur="'+esc(x.h.ur)+'" data-desk-hi="'+esc(x.h.hi)+'"'
+       +' aria-label="'+esc(L(x.h))+'">'
+       +'<span class="cc-img"><img src="'+img+'" alt="'+esc(L(x.h))+'" loading="lazy"><span class="slot">'+esc(L(x.slot))+'</span>'
        +'<span class="cc-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+x.icon+'</svg></span></span>'
        +'<span class="cc-body"><h3>'+esc(L(x.h))+'</h3><p>'+esc(L(x.p))+'</p>'
        +(latest?'<span class="cc-latest"><b>'+P('Latest: ','تازہ مضمون: ','ताज़ा लेख: ')+'</b>'+esc(L(latest.title))+'</span>':'')
+       +(pick?'<span class="cc-pick"><b>'+P('Curiosity pick: ','حیران کن انتخاب: ','आज फिर पढ़ें: ')+'</b>'+esc(L(pick.title))+'</span>':'')
        +'</span></button>';
     }).join('')+'</div>'
    +'<div class="desk-day" aria-hidden="true"><div class="dd-labels">'
