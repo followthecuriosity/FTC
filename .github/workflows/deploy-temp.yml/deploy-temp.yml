@@ -1,0 +1,77 @@
+name: Deploy temporary release package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy package to main and clean temporary release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="deploy-temp-coverage-desk-four-20261218"
+          ZIP_NAME="ftc-website-coverage-desk-four-slots-20261218.zip"
+          REPO="${{ github.repository }}"
+          cat > /tmp/cleanup.sh <<'EOS'
+          #!/usr/bin/env bash
+          set -u
+          gh release delete "$TAG" --repo "$REPO" --cleanup-tag --yes || true
+          EOS
+          chmod +x /tmp/cleanup.sh
+          trap 'TAG="$TAG" REPO="$REPO" GH_TOKEN="$GH_TOKEN" /tmp/cleanup.sh' EXIT
+          mkdir -p /tmp/pkg
+          gh release download "$TAG" --repo "$REPO" --pattern "$ZIP_NAME" --dir /tmp/pkg --clobber
+          ls -lh "/tmp/pkg/$ZIP_NAME"
+          rm -rf /tmp/site
+          mkdir -p /tmp/site
+          unzip -q "/tmp/pkg/$ZIP_NAME" -d /tmp/site
+          if [ -f /tmp/site/index.html ]; then
+            ROOT=/tmp/site
+          else
+            ROOT=$(find /tmp/site -maxdepth 2 -name index.html -printf '%h\n' | head -n 1)
+          fi
+          echo "ROOT=$ROOT"
+          export ROOT
+          test -n "$ROOT"
+          test -f "$ROOT/index.html"
+          test -f "$ROOT/en/index.html"
+          test -f "$ROOT/hi/index.html"
+          test -f "$ROOT/sitemap.xml"
+          for slug in psl-2026-draft-player-retention-auction-explained avengers-doomsday-trailer-marvel-next-film-explained indus-valley-civilization-ancient-cities-mystery harappa-mohenjo-daro-indus-cities-compared partition-1947-british-india-division-explained mughal-empire-rise-decline-history ancient-egypt-pyramids-nile-civilization roman-empire-rise-fall-history; do
+            test -f "$ROOT/articles/$slug/index.html"
+            test -f "$ROOT/en/articles/$slug/index.html"
+            test -f "$ROOT/hi/articles/$slug/index.html"
+          done
+          python3 - <<'PY'
+          import os, re, sys
+          root=os.environ.get('ROOT','/tmp/site')
+          s=open(os.path.join(root,'sitemap.xml'),encoding='utf-8').read()
+          count=s.count('<url>')
+          print('sitemap urls',count)
+          if count != 323:
+              sys.exit('sitemap count mismatch')
+          for path in ['index.html','en/index.html','hi/index.html']:
+              h=open(os.path.join(root,path),encoding='utf-8').read()
+              print(path, 'coverage-desk' in h.lower(), 'coverage' in h.lower())
+          PY
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" /tmp/repo
+          cd /tmp/repo
+          git checkout main
+          cp CNAME /tmp/CNAME.preserve 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$ROOT"/. .
+          rm -rf .github
+          if [ -f /tmp/CNAME.preserve ]; then cp /tmp/CNAME.preserve CNAME; fi
+          test -f CNAME
+          cat CNAME
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 100
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Deploy coverage desk four cards"; git push origin main; fi
