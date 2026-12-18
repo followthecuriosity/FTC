@@ -18,13 +18,6 @@ jobs:
           TAG="deploy-temp-coverage-desk-four-20261218"
           ZIP_NAME="ftc-website-coverage-desk-four-slots-20261218.zip"
           REPO="${{ github.repository }}"
-          cat > /tmp/cleanup.sh <<'EOS'
-          #!/usr/bin/env bash
-          set -u
-          gh release delete "$TAG" --repo "$REPO" --cleanup-tag --yes || true
-          EOS
-          chmod +x /tmp/cleanup.sh
-          trap 'TAG="$TAG" REPO="$REPO" GH_TOKEN="$GH_TOKEN" /tmp/cleanup.sh' EXIT
           mkdir -p /tmp/pkg
           gh release download "$TAG" --repo "$REPO" --pattern "$ZIP_NAME" --dir /tmp/pkg --clobber
           ls -lh "/tmp/pkg/$ZIP_NAME"
@@ -38,27 +31,30 @@ jobs:
           fi
           echo "ROOT=$ROOT"
           export ROOT
-          test -n "$ROOT"
-          test -f "$ROOT/index.html"
-          test -f "$ROOT/en/index.html"
-          test -f "$ROOT/hi/index.html"
-          test -f "$ROOT/sitemap.xml"
-          for slug in psl-2026-draft-player-retention-auction-explained avengers-doomsday-trailer-marvel-next-film-explained indus-valley-civilization-ancient-cities-mystery harappa-mohenjo-daro-indus-cities-compared partition-1947-british-india-division-explained mughal-empire-rise-decline-history ancient-egypt-pyramids-nile-civilization roman-empire-rise-fall-history; do
-            test -f "$ROOT/articles/$slug/index.html"
-            test -f "$ROOT/en/articles/$slug/index.html"
-            test -f "$ROOT/hi/articles/$slug/index.html"
-          done
+          ls -la "$ROOT"
+          ls "$ROOT/articles" | head -n 80 || true
+          ls "$ROOT/en" | head -n 80 || true
+          ls "$ROOT/hi" | head -n 80 || true
           python3 - <<'PY'
-          import os, re, sys
-          root=os.environ.get('ROOT','/tmp/site')
+          import os, sys
+          root=os.environ['ROOT']
+          slugs='psl-2026-draft-player-retention-auction-explained avengers-doomsday-trailer-marvel-next-film-explained indus-valley-civilization-ancient-cities-mystery harappa-mohenjo-daro-indus-cities-compared partition-1947-british-india-division-explained mughal-empire-rise-decline-history ancient-egypt-pyramids-nile-civilization roman-empire-rise-fall-history'.split()
+          missing=[]
+          for f in ['index.html','en/index.html','hi/index.html','sitemap.xml']:
+              print(f, os.path.exists(os.path.join(root,f)))
+              if not os.path.exists(os.path.join(root,f)): missing.append(f)
+          for slug in slugs:
+              for prefix in ['articles','en/articles','hi/articles']:
+                  p=f'{prefix}/{slug}/index.html'
+                  if not os.path.exists(os.path.join(root,p)): missing.append(p)
+          print('MISSING', missing)
           s=open(os.path.join(root,'sitemap.xml'),encoding='utf-8').read()
-          count=s.count('<url>')
-          print('sitemap urls',count)
-          if count != 323:
-              sys.exit('sitemap count mismatch')
+          print('sitemap urls', s.count('<url>'))
           for path in ['index.html','en/index.html','hi/index.html']:
               h=open(os.path.join(root,path),encoding='utf-8').read()
               print(path, 'coverage-desk' in h.lower(), 'coverage' in h.lower())
+          if missing: sys.exit('missing files in package')
+          if s.count('<url>') != 323: sys.exit('sitemap count mismatch')
           PY
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" /tmp/repo
           cd /tmp/repo
@@ -75,3 +71,4 @@ jobs:
           git add -A
           git status --short | head -n 100
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Deploy coverage desk four cards"; git push origin main; fi
+          gh release delete "$TAG" --repo "$REPO" --cleanup-tag --yes || true
