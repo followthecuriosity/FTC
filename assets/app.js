@@ -217,7 +217,7 @@ function renderToday(){
     p:{en:'Big claims checked against the evidence — what is proven, what is not.',
        ur:'بڑے دعوے ثبوت کے سامنے رکھ کر جانچے جاتے ہیں — کیا ثابت ہے اور کیا نہیں۔',
        hi:'बाज़ार ऊपर-नीचे हो तो मोबाइल, नौकरी और घर के खर्च पर उसका असर कैसे आता है।'},
-    picks:['conspiracy-bermuda','chatgpt-gpt-6-3-astra-privacy-pin-video-fact-check','conspiracy-moon-landing','viral-verify']},
+    picks:['whatsapp-fake-video-30-second-check','conspiracy-bermuda','chatgpt-gpt-6-3-astra-privacy-pin-video-fact-check','conspiracy-moon-landing','viral-verify']},
    {cats:['science','space','history'],img:'assets/img/img-008.webp',
     slot:{en:'Latest Stories',ur:'تازہ کہانیاں',hi:'दिन भर की वायरल चर्चा'},
     h:{en:'History & Science',ur:'تاریخ اور سائنس',hi:'वायरल खबरें और लोगों के सवाल'},
