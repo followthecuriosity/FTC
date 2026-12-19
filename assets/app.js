@@ -153,14 +153,23 @@ function renderNav(){
       +'<button class="nav-main'+(item.home?' nav-home':'')+'"'+attrs(item)+'>'+esc(item.label)+'</button>'+subs+'</span>';
   }).join('');
 }
+function ftcNorm(x){return (x||'').toString().toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/\u064A/g,'\u06CC').replace(/\u0643/g,'\u06A9').replace(/\u0629/g,'\u06C1')
+  .replace(/\u06BE/g,'\u06C1').replace(/\u0647/g,'\u06C1').replace(/[\u0622\u0623\u0625]/g,'\u0627').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u06CC').replace(/[\u200C\u200D]/g,' ')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
 function renderCards(){
+  var tokens=ftcNorm(query).split(/\s+/).filter(Boolean);
   var list=STORIES.filter(function(s){
-    var okCat=activeCat==='all'||activeCat.split(',').indexOf(s.cat)>-1;
-    var q=query.trim().toLowerCase();
-    var hay=(s.title.en+' '+s.title.ur+' '+(s.title.hi||'')+' '+s.excerpt.en+' '+s.excerpt.ur+' '+(s.excerpt.hi||'')+' '+catLabel(s.cat)+' '+(s.tags?s.tags.en.join(' ')+' '+s.tags.ur.join(' ')+' '+((s.tags.hi||[]).join(' ')):'')+' '+(s.kind?s.kind.en+' '+s.kind.ur+' '+(s.kind.hi||''):'')).toLowerCase();
-    return okCat&&(!q||hay.indexOf(q)>-1);
+    var okCat=tokens.length||activeCat==='all'||activeCat.split(',').indexOf(s.cat)>-1;
+    if(!tokens.length)return okCat;
+    var hay=ftcNorm(s.id.replace(/-/g,' ')+' '+s.title.en+' '+s.title.ur+' '+s.excerpt.en+' '+s.excerpt.ur+' '+catLabel(s.cat)+' '+(s.tags?s.tags.en.join(' ')+' '+s.tags.ur.join(' '):'')+' '+(s.kind?s.kind.en+' '+s.kind.ur:''));
+    return tokens.every(function(t){return hay.indexOf(t)>-1;});
   });
-  document.getElementById('storiesTitle').textContent=activeDesk?t('storiesOf')(L(activeDesk)):(activeCat==='all'?t('stories'):t('storiesOf')(catLabel(activeCat)));
+  if(tokens.length)list=list.slice().sort(function(a,b){
+    function sc(s){var ti=ftcNorm(s.title.en+' '+s.title.ur);return tokens.reduce(function(n,t){return n+(ti.indexOf(t)>-1?2:0);},0);}
+    return sc(b)-sc(a);});
+  document.getElementById('storiesTitle').textContent=tokens.length?P('Search results','تلاش کے نتائج','खोज परिणाम')+' ('+list.length+')':(activeDesk?t('storiesOf')(L(activeDesk)):(activeCat==='all'?t('stories'):t('storiesOf')(catLabel(activeCat))));
   /* Compact homepage: a few articles only. Category/search views show
      more, and the rest stays one tap away (show more / all articles),
      so the homepage itself closes at the footer in 3-4 pages. */
@@ -1512,12 +1521,12 @@ var input=document.getElementById('searchInput');if(!input)return;
 var box=document.createElement('div');box.className='search-suggest';box.hidden=true;
 box.setAttribute('role','listbox');input.closest('.top-search').appendChild(box);
 var items=[],active=-1,timer=null;
-function norm(s){return (s||'').toString().toLowerCase().trim();}
+function norm(s){return window.ftcNorm?ftcNorm(s):(s||'').toString().toLowerCase().trim();}
 function esc2(s){return (window.esc?esc(s):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'));}
 function titleOf(o){return window.L?L(o):(o&&(o.en||o.ur)||'');}
 function buildIndex(){
   var idx=[];
-  (window.STORIES||[]).forEach(function(s){
+  (window.STORIES||[]).filter(function(s){return ['finance','viral'].indexOf(s.cat)<0;}).forEach(function(s){
     idx.push({kind:'article',id:s.id,title:titleOf(s.title),
       hay:norm([s.title&&s.title.en,s.title&&s.title.ur,s.title&&s.title.hi,
         s.excerpt&&s.excerpt.en,s.excerpt&&s.excerpt.ur,s.cat,
@@ -1553,7 +1562,7 @@ function search(q){
   var tokens=norm(q).split(/\s+/).filter(Boolean);if(!tokens.length)return [];
   var bookWords=['book','books','kitab','kitaab','library','کتاب','کتابیں','لائبریری','किताब','किताबें','पुस्तकालय'];
   var wantBooks=tokens.some(function(t){return bookWords.indexOf(t)>-1;});
-  return INDEX.map(function(it){
+  return INDEX.filter(function(it){return it.kind==='article';}).map(function(it){
     var score=0;
     tokens.forEach(function(t){
       if(it.hay.indexOf(t)>-1)score+=2;
@@ -1563,7 +1572,7 @@ function search(q){
     if(wantBooks&&it.kind==='book')score+=5;
     if(wantBooks&&it.kind==='category'&&it.goto==='books')score+=4;
     return {it:it,score:score};
-  }).filter(function(x){return x.score>0;})
+  }).filter(function(x){return tokens.every(function(t){return x.it.hay.indexOf(t)>-1;});})
     .sort(function(a,b){return b.score-a.score;}).slice(0,8)
     .map(function(x){return x.it;});
 }
@@ -1606,13 +1615,15 @@ function choose(it){
 input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,120);});
 input.addEventListener('focus',function(){if(input.value.trim().length>=2)render();});
 input.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&box.hidden){var st=document.getElementById('stories');if(st)st.scrollIntoView({behavior:'smooth'});return;}
   if(box.hidden)return;
   var btns=box.querySelectorAll('[data-ss]');
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     e.preventDefault();if(!btns.length)return;
     active=e.key==='ArrowDown'?Math.min(active+1,btns.length-1):Math.max(active-1,0);
     btns.forEach(function(b,i){b.classList.toggle('active',i===active);});
-  }else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(items[active]);}
+  }else if(e.key==='Enter'){e.preventDefault();if(active>=0&&items[active])choose(items[active]);
+    else{box.hidden=true;var st=document.getElementById('stories');if(st)st.scrollIntoView({behavior:'smooth'});}}
   else if(e.key==='Escape'){box.hidden=true;}
 });
 box.addEventListener('mousedown',function(e){
