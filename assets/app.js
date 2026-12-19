@@ -1,4 +1,5 @@
 
+function imgFor(s){return (typeof LANG!=='undefined'&&LANG==='ur'&&s.imgUr)?s.imgUr:(s.imgEn||s.img);}
 function byId(id){for(var i=0;i<STORIES.length;i++)if(STORIES[i].id===id)return STORIES[i];return null;}
 function bookById(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i];return null;}
 var activeCat='all',query='',bookFilter='all',openStoryId=null,openBookId=null,activeDesk=null,storiesExpanded=false;
@@ -11,7 +12,10 @@ function currentTheme(){
   return 'dark'; /*ftc-light-persist-20261217 remembered choice, not phone-system guess*/
 }
 function paintThemeLabels(){
-  var label=currentTheme()==='dark'?t('light'):t('dark');
+  /* ftc-lang-theme-20261220: label language = open page language, always */
+  var label=currentTheme()==='dark'
+    ?(LANG==='ur'?'ہلکا':LANG==='hi'?'हल्का':'Light')
+    :(LANG==='ur'?'گہرا':LANG==='hi'?'गहरा':'Dark');
   document.querySelectorAll('[data-theme-label]').forEach(function(el){el.textContent=label;});
 }
 document.querySelectorAll('[data-theme-btn]').forEach(function(b){
@@ -44,7 +48,7 @@ function paintDate(){
 /* ---------- renderers ---------- */
 function cardHTML(s){
   return '<button class="card" data-open="'+s.id+'">'
-   +'<span class="thumb"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'" loading="lazy"><span class="chip">'+esc(catLabel(s.cat))+(s.bookId?' · '+esc(t('fromBook')):'')+'</span></span>'
+   +'<span class="thumb"><img src="'+imgFor(s)+'" alt="'+esc(L(s.alt))+'" loading="lazy"><span class="chip">'+esc(catLabel(s.cat))+(s.bookId?' · '+esc(t('fromBook')):'')+'</span></span>'
    +'<span class="card-body"><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p>'
    +'<span class="card-meta"><span>'+(s.kind?esc(L(s.kind))+' · ':'')+s.mins+' '+esc(t('minRead'))+'</span><span class="read">'+esc(t('readFull'))+' '+(LANG==='ur'?'←':'→')+'</span></span></span></button>';
 }
@@ -70,7 +74,7 @@ function renderHero(){
   var lead=pool[heroIdx];
   var side=[1,2,3].map(function(k){return pool[(heroIdx+k)%pool.length];})
     .map(function(s){
-      return '<button class="side-card" data-open="'+s.id+'"><img src="'+s.img+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
+      return '<button class="side-card" data-open="'+s.id+'"><img src="'+imgFor(s)+'" alt="'+esc(L(s.alt))+'"><span><span class="cat">'+esc(catLabel(s.cat))+'</span><h3>'+esc(L(s.title))+'</h3><p>'+esc(L(s.excerpt))+'</p></span></button>';}).join('');
   var dots=pool.map(function(s,i){
     return '<button type="button" class="hero-dot'+(i===heroIdx?' on':'')+'" data-hero-dot="'+i+'" aria-label="'+esc(L(s.title))+'"></button>';}).join('');
   document.getElementById('heroGrid').innerHTML=
@@ -429,7 +433,7 @@ function mrPool(excludeId){
 }
 function mrItem(s,i){
   return '<li style="animation-delay:'+(i*70)+'ms"><button data-open="'+s.id+'">'
-    +'<span class="thumb"><img src="'+s.img+'" alt="" loading="lazy"><span class="num">'+(i+1)+'</span></span>'
+    +'<span class="thumb"><img src="'+imgFor(s)+'" alt="" loading="lazy"><span class="num">'+(i+1)+'</span></span>'
     +'<span class="mr-meta"><span class="c">'+esc(catLabel(s.cat))+'</span><span class="t">'+esc(L(s.title))+'</span></span>'
     +'</button></li>';
 }
@@ -1259,7 +1263,7 @@ function openArticle(id,keepScroll){var s=byId(id);if(!s)return;location.href='/
     +[1,2,3].map(function(v){return '<button type="button" data-listen-speed="'+v+'" class="'+(listenState.speed===v?'active':'')+'" aria-pressed="'+(listenState.speed===v)+'">'+v+'x</button>';}).join('')
     +'</span>'
     +'<span class="listen-note">'+esc(P('Listen to this article read aloud in English — press again to pause or resume.','یہ مضمون اردو آواز میں سنیں — روکنے اور جاری رکھنے کے لیے یہی بٹن دبائیں۔',"यह लेख हिन्दी आवाज़ में सुनें — रोकने और फिर शुरू करने के लिए यही बटन दबाएँ।"))+'</span></div>'
-    +'<figure><img src="'+s.img+'" alt="'+esc(L(s.alt))+'"><figcaption>'+esc(L(s.caption)===L(s.excerpt)?L(s.alt):L(s.caption))+'</figcaption></figure>'
+    +'<figure><img src="'+imgFor(s)+'" alt="'+esc(L(s.alt))+'"><figcaption>'+esc(L(s.caption)===L(s.excerpt)?L(s.alt):L(s.caption))+'</figcaption></figure>'
     +'<div class="curiosity-box"><div class="cb-label">'+esc(P('The question this story opens','وہ سوال جو یہ کہانی کھولتی ہے',"वह सवाल जो यह कहानी खोलती है"))+'</div><p>'+esc(L(s.excerpt))+'</p></div>'
     +verdictBox
     +'<div class="body">'+paras+'</div>'
@@ -1874,7 +1878,7 @@ function spHTML(it){
   var kind='<span class="sp-kind">'+esc(spKindLabel(it.kind))+'</span>';
   if(it.kind==='article'){var s=it.story;
     return '<button type="button" class="sp-card" data-open="'+s.id+'">'
-      +'<span class="sp-img"><img src="'+s.img+'" alt="" loading="lazy">'+kind+'</span>'
+      +'<span class="sp-img"><img src="'+imgFor(s)+'" alt="" loading="lazy">'+kind+'</span>'
       +'<h4>'+esc(L(s.title))+'</h4><p>'+esc(catLabel(s.cat))+' · '+s.mins+' '+esc(t('minRead'))+'</p></button>';}
   if(it.kind==='book'){var b=it.book;
     return '<button type="button" class="sp-card" data-book="'+b.id+'">'

@@ -29,12 +29,7 @@ function applyTheme(t,remember,syncLibrary){
       :(lang==='ur'?'تاریک صفحہ':lang==='hi'?'गहरा पृष्ठ':'Dark page');
     tb.setAttribute('aria-pressed',t==='dark'?'true':'false');
   }
-  document.querySelectorAll('[data-theme-label]').forEach(function(el){
-    var lang=pageLang();
-    el.textContent=t==='dark'
-      ?(lang==='ur'?'روشن':lang==='hi'?'हल्का':'Light')
-      :(lang==='ur'?'گہرا':lang==='hi'?'गहरा':'Dark');
-  });
+  paintThemeLabels();
 }
 /* remembered theme wins on every page, homepage included */
 var savedTheme=store('ftc-theme');
@@ -44,12 +39,27 @@ else if(!document.documentElement.getAttribute('data-theme'))document.documentEl
 /* no saved choice: library reader keeps its own light/sepia default, untouched */
 
 function pageLang(){
+  /* ftc-lang-theme-20261220: the open page decides. Path first, then the
+     live html lang (homepage switch) — never a stale ?lang= or saved choice,
+     so an English page never shows Urdu words and vice versa. */
   var m=location.pathname.match(/^\/(en|ur|hi)(\/|$)/);if(m)return m[1];
-  var q=location.search.match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
   var h=(document.documentElement.lang||'').slice(0,2);
   if(h==='ur'||h==='hi'||h==='en')return h;
+  var q=location.search.match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
   var s=store('ftc-lang');return s==='ur'||s==='hi'?s:'en';
 }
+function paintThemeLabels(){
+  var lang=pageLang(),t=currentTheme();
+  document.querySelectorAll('[data-theme-label]').forEach(function(el){
+    el.textContent=t==='dark'
+      ?(lang==='ur'?'ہلکا':lang==='hi'?'हल्का':'Light')
+      :(lang==='ur'?'گہرا':lang==='hi'?'गहरा':'Dark');
+  });
+  document.querySelectorAll('[data-theme-btn]').forEach(function(b){
+    b.setAttribute('aria-label',lang==='ur'?'گہرا / ہلکا انداز':lang==='hi'?'गहरा / हल्का रूप':'Dark / light mode');
+  });
+}
+new MutationObserver(paintThemeLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function P(lang,en,ur,hi){return lang==='ur'?ur:lang==='hi'?hi:en;}
 
 /* homepage: mascot already there — just persist its theme toggles */
