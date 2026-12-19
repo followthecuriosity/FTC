@@ -1,0 +1,55 @@
+name: Temporary fix deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and overlay fix package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pkg /tmp/extract
+          gh release download temp-fix-preview-20261219 --pattern '*.zip' --dir /tmp/pkg
+          ls -lh /tmp/pkg
+          unzip -q /tmp/pkg/*.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          find /tmp/extract -name '.DS_Store' -delete
+          echo '--- extracted files ---'
+          find /tmp/extract -type f | sort
+          ROOT=/tmp/extract
+          DIRS=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l)
+          FILES=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type f | wc -l)
+          if [ "$DIRS" = '1' ] && [ "$FILES" = '0' ]; then
+            ROOT=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d)
+          fi
+          echo "Package root: $ROOT"
+          TOTAL=$(find "$ROOT" -type f | wc -l)
+          echo "Files in package: $TOTAL"
+          test "$TOTAL" -ge 1
+          test "$TOTAL" -le 100
+          cp CNAME /tmp/CNAME.preserved
+          cp -a "$ROOT"/. .
+          rm -rf __MACOSX
+          cp /tmp/CNAME.preserved CNAME
+          echo -n 'CNAME: '
+          cat CNAME
+          echo '--- Preview check in trust pages ---'
+          grep -n -i 'preview' about.html author.html contact.html corrections.html editorial-policy.html privacy.html terms.html || echo 'No Preview text in trust pages'
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m 'Fix trust pages preview banner'
+          git push origin HEAD:main
