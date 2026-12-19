@@ -45,7 +45,6 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
           cp -a "$ROOT"/. .
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name '.DS_Store' -print -delete
           cp /tmp/CNAME.preserved CNAME
           mkdir -p .github/workflows
           cp /tmp/keep/.github/workflows/ftc-phase0-deploy.yml .github/workflows/
