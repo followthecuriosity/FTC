@@ -1,0 +1,30 @@
+name: FTC fix deploy
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply package overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download temp-whatsapp-muse-20261220 --pattern 'ftc-publish-whatsapp-muse-20261220.zip' --dir /tmp
+          mkdir -p /tmp/pkg
+          unzip -o /tmp/ftc-publish-whatsapp-muse-20261220.zip -d /tmp/pkg
+          ls -la /tmp/pkg
+          test -f /tmp/pkg/sitemap.xml
+          test -f /tmp/pkg/index.html
+          grep -c '<loc>' /tmp/pkg/sitemap.xml
+          cp -a /tmp/pkg/. ./
+          rm -f README.md
+          git checkout -- CNAME _headers wrangler.jsonc 2>/dev/null || true
+          git config user.name 'followthecuriosity'
+          git config user.email 'admin@followthecuriosity.com'
+          git add -A
+          git status --short
+          git diff --cached --quiet && echo 'No changes' && exit 0
+          git commit -m 'Publish WhatsApp and Muse articles'
+          git push
