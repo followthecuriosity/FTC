@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /library/
 
 Sitemap: https://followthecuriosity.com/sitemap.xml
