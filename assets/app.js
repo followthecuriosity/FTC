@@ -1849,22 +1849,11 @@ function paintCompactLabels(){
    hidden tab and reduced-motion. Prev/next + dots for manual control. */
 var SP_MS=10000,spIndex=0,spTimer=null,spStart=0,spRemain=SP_MS,spPauseReasons={};
 function spItems(){
-  var items=[];
-  ['space','history','science','wonder','public','tech'].forEach(function(c){
-    for(var i=0;i<STORIES.length;i++)if(STORIES[i].cat===c&&STORIES[i].img){
-      items.push({kind:'article',story:STORIES[i]});break;}
+  var items=[],seen={};
+  ['meta-muse-video-2-image-2-launch','hagia-sophia-underground-tunnels-network','conspiracy-bermuda','ai-open-vs-closed','space-ocean-glint','science-quantum','erra-epic-ai-recovered-120-lost-lines','colosseum-ghost-inscription-domitian'].forEach(function(id){
+    for(var i=0;i<STORIES.length;i++)if(STORIES[i].id===id&&STORIES[i].img&&!seen[id]){seen[id]=1;items.push({kind:'article',story:STORIES[i]});break;}
   });
-  (BOOKS||[]).slice(0,4).forEach(function(b){items.push({kind:'book',book:b});});
-  (vdPool||[]).slice(0,4).forEach(function(v){items.push({kind:'video',video:v});});
-  (DESK_GROUPS||[]).forEach(function(g){(g.desks||[]).forEach(function(d){
-    if(d.cat)items.push({kind:'category',desk:d});});});
-  items.push({kind:'question'});
-  /* interleave kinds so consecutive previews differ */
-  var byKind={},order=['article','book','video','category','question'],out=[],added=true;
-  items.forEach(function(it){(byKind[it.kind]=byKind[it.kind]||[]).push(it);});
-  while(added){added=false;order.forEach(function(k){
-    if(byKind[k]&&byKind[k].length){out.push(byKind[k].shift());added=true;}});}
-  return out;
+  return items;
 }
 function spKindLabel(k){
   return k==='article'?P('Article','مضمون','लेख')
