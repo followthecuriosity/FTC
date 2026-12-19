@@ -1521,7 +1521,7 @@ var input=document.getElementById('searchInput');if(!input)return;
 var box=document.createElement('div');box.className='search-suggest';box.hidden=true;
 box.setAttribute('role','listbox');input.closest('.top-search').appendChild(box);
 var items=[],active=-1,timer=null;
-function norm(s){return window.ftcNorm?ftcNorm(s):(s||'').toString().toLowerCase().trim();}
+function norm(s){var v=window.ftcNorm?ftcNorm(s):(s||'').toString().toLowerCase().trim(); /* ftc-search-synonym */ return v.replace(/اے آئی/g,'ai').replace(/ویڈیو/g,'video').replace(/کلاڈ/g,'claude');}
 function esc2(s){return (window.esc?esc(s):String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'));}
 function titleOf(o){return window.L?L(o):(o&&(o.en||o.ur)||'');}
 function buildIndex(){
@@ -1614,6 +1614,7 @@ function choose(it){
 }
 input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,120);});
 input.addEventListener('focus',function(){if(input.value.trim().length>=2)render();});
+input.closest('.top-search').addEventListener('click',function(){input.focus();});
 input.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&box.hidden){var st=document.getElementById('stories');if(st)st.scrollIntoView({behavior:'smooth'});return;}
   if(box.hidden)return;

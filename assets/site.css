@@ -2550,3 +2550,5 @@ html[data-theme="dark"] .mascot-btn{background:transparent}
 .search-suggest{width:min(360px,88vw);min-width:0;max-width:88vw;z-index:1000}
 html[dir="rtl"] .search-suggest{inset-inline-start:auto;inset-inline-end:0}
 @media(max-width:640px){.search-suggest{width:min(92vw,360px);max-width:92vw}}
+
+/* ftc-search-click */ .topbar .top-search{cursor:text;position:relative;z-index:80} .topbar .top-search input{min-width:90px;pointer-events:auto}
