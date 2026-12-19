@@ -8,62 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download, extract and replace site
-        env:
-          GH_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+      - name: Restore infrastructure files not in package
         run: |
           set -euo pipefail
-          mkdir -p /tmp/pkg /tmp/extract
-          gh release download temp-phase0-20261219 --pattern '*.zip' --dir /tmp/pkg
-          ls -lh /tmp/pkg
-          unzip -q /tmp/pkg/*.zip -d /tmp/extract
-          rm -rf /tmp/extract/__MACOSX
-          find /tmp/extract -name '.DS_Store' -delete
-          echo '--- extracted top level ---'
-          ls -la /tmp/extract
-          ROOT=/tmp/extract
-          if [ ! -f "$ROOT/index.html" ]; then
-            DIRS=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l)
-            FILES=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type f | wc -l)
-            echo "top dirs=$DIRS top files=$FILES"
-            if [ "$DIRS" = '1' ] && [ "$FILES" = '0' ]; then
-              ROOT=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d)
-            fi
-          fi
-          echo "Package root: $ROOT"
-          ls -la "$ROOT"
-          test -f "$ROOT/index.html"
-          test -f "$ROOT/sitemap.xml"
-          echo -n 'Sitemap loc count in package: '
-          grep -o '<loc>' "$ROOT/sitemap.xml" | wc -l
-          TOTAL=$(find "$ROOT" -type f | wc -l)
-          echo "Files in package: $TOTAL"
-          test "$TOTAL" -gt 50
-          cp CNAME /tmp/CNAME.preserved
-          mkdir -p /tmp/keep/.github/workflows
-          cp .github/workflows/ftc-phase0-deploy.yml /tmp/keep/.github/workflows/
-          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-          cp -a "$ROOT"/. .
-          rm -rf __MACOSX
-          cp /tmp/CNAME.preserved CNAME
-          mkdir -p .github/workflows
-          cp /tmp/keep/.github/workflows/ftc-phase0-deploy.yml .github/workflows/
-          echo '--- new top level ---'
-          ls -la
-          echo -n 'CNAME: '
+          git checkout 0053e74 -- _headers wrangler.jsonc
+          ls -l _headers wrangler.jsonc CNAME
           cat CNAME
-          echo -n 'Sitemap loc count in repo: '
-          grep -o '<loc>' sitemap.xml | wc -l
-      - name: Commit and push
-        run: |
-          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          git status --short | head -n 200
-          if git diff --cached --quiet; then
-            echo 'No changes to commit'
-            exit 0
-          fi
-          git commit -m 'Deploy Phase 0 conversion package'
+          git add _headers wrangler.jsonc
+          git status --short
+          git commit -m 'Restore _headers and wrangler.jsonc after Phase 0 deploy'
           git push origin HEAD:main
