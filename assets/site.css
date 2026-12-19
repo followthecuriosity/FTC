@@ -2533,3 +2533,14 @@ html[data-theme="dark"] .mascot-btn{background:transparent}
  .nav .wrap,html[dir="rtl"] .nav .wrap{padding-left:16px;padding-right:16px}
  .mascot-bubble,html[lang="ur"] .mascot-bubble{bottom:calc(100% + 8px);top:auto}}
 @media(prefers-reduced-motion:reduce){.mascot-btn{animation:none}}
+
+/* ftc-qc-fix-20261219 */
+.ticker{display:none!important}
+.byline .desk-name{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--violet)!important;text-decoration:none!important}
+.byline{text-decoration:none!important}
+.nav .wrap{flex-wrap:nowrap!important}
+.nav-links{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;min-width:0!important;flex:1 1 auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;padding:4px 2px!important}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links .nav-item{flex:0 0 auto!important}
+.nav-links .nav-main{white-space:nowrap!important}
+.mascot-bubble,.ftc-mascot-bubble{max-width:min(330px,calc(100vw - 32px))!important}

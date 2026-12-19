@@ -180,7 +180,7 @@ var wrap=document.createElement('div');
 wrap.className='ftc-mascot-wrap';wrap.id='ftcMascotWrap';
 wrap.innerHTML='<div class="ftc-mascot-bubble" id="ftcMascotBubble" role="dialog"></div>'
 +'<span class="ftc-mascot-hint" lang="'+LANG+'" dir="'+(LANG==='ur'?'rtl':'ltr')+'">'
-+P(LANG,'Read in Urdu or Hindi?','انگریزی یا ہندی میں پڑھیں؟','उर्दू या अंग्रेज़ी में पढ़ें?')+'</span>'
++P(LANG,'Read in Urdu?','انگریزی میں پڑھیں؟','उर्दू या अंग्रेज़ी में पढ़ें?')+'</span>'
 +'<button type="button" class="ftc-mascot-btn" id="ftcMascotBtn" aria-haspopup="dialog" aria-expanded="false" '
 +'aria-label="'+P(LANG,'Rabbit mascot — switch language or dark / light mode','خرگوش — زبان یا گہرا / ہلکا انداز بدلیں','खरगोश — भाषा या गहरा / हल्का रूप बदलें')+'">'
 +rabbit+'</button>';
@@ -209,7 +209,7 @@ function themeLabel(){
 }
 function showBubble(){
   seen=true;
-  var others=[['en','English'],['ur','اردو'],['hi','हिन्दी']]
+  var others=[['en','English'],['ur','اردو']]
     .filter(function(x){return x[0]!==LANG;});
   bubble.setAttribute('lang',LANG);
   bubble.dir=LANG==='ur'?'rtl':'ltr';
@@ -217,8 +217,8 @@ function showBubble(){
   bubble.innerHTML='<div class="mb-title">'
    +P(LANG,'Read in your own language?','اپنی زبان میں پڑھیں؟','अपनी भाषा में पढ़ें?')+'</div>'
    +'<p>'+P(LANG,
-     'This website is complete in English, Urdu and Hindi — every article, analysis and book. One click, and this page is in your language. Your choice is remembered. Dark mode is here too.',
-     'یہ ویب سائٹ انگریزی، اردو اور ہندی میں مکمل ہے — ہر مضمون، تجزیہ اور کتاب۔ ایک کلک، اور یہی صفحہ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔ ڈارک موڈ بھی یہیں ہے۔',
+     'This website is in English and Urdu — every article and story. One click, and this page is in your language. Your choice is remembered. Dark mode is here too.',
+     'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور یہی صفحہ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔ ڈارک موڈ بھی یہیں ہے۔',
      'यह वेबसाइट अंग्रेज़ी, उर्दू और हिन्दी में पूरी है — हर लेख, विश्लेषण और किताब। एक क्लिक, और यही पृष्ठ आपकी भाषा में। आपकी पसंद याद रखी जाएगी। डार्क मोड भी यहीं है।')+'</p>'
    +'<div class="mb-actions">'
    +others.map(function(x){
@@ -259,11 +259,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')hideBubble()
 document.addEventListener('click',function(e){
   if(bubble.classList.contains('show')&&!wrap.contains(e.target))hideBubble();
 });
-/* gentle suggestion only when no language choice is remembered yet */
-if(!store('ftc-lang')){
-  setTimeout(function(){if(!seen)showBubble();},12000);
-  window.addEventListener('scroll',function(){
-    if(window.scrollY>520&&!seen)showBubble();
-  },{passive:true});
-}
 })();

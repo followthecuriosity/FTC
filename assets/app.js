@@ -195,31 +195,31 @@ function renderToday(){
   var slots=[
    {cats:['ai'],img:'assets/img/img-019.webp',
     slot:{en:'Morning Brief',ur:'صبح کی بریفنگ',hi:'सुबह की पहली खबर'},
-    h:{en:'AI & New Models',ur:'اے آئی اور نئے ماڈلز',hi:'नए AI मॉडल और उनके काम'},
+    h:{en:'AI & Tech',ur:'اے آئی اور ٹیک',hi:'नए AI मॉडल और उनके काम'},
     icon:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>',
     p:{en:'What launched, what it can really do, and what it costs — before the hype settles.',
        ur:'کون سا ماڈل آیا، اصل میں کیا کر سکتا ہے اور قیمت کیا ہے — شور سے پہلے سیدھی بات۔',
        hi:'कौन सा मॉडल आया, आपके काम का है या नहीं और जेब पर कितना पड़ेगा, आसान शब्दों में।'},
     picks:['meta-muse-video-2-image-2-launch','ai-gemini-titanium','ai-models','ai-open-vs-closed']},
-   {cats:['finance'],img:'assets/img/img-006.webp',
-    slot:{en:'Midday Update',ur:'دوپہر کی اپڈیٹ',hi:'दोपहर का बाज़ार हाल'},
-    h:{en:'Finance & Your Pocket',ur:'فنانس اور آپ کی جیب',hi:'शेयर, सोना और आपकी जेब'},
+   {cats:['conspiracy','viral'],img:'assets/img/img-006.webp',
+    slot:{en:'Claim Check',ur:'دعوے کی جانچ',hi:'दोपहर का बाज़ार हाल'},
+    h:{en:'Claim vs Evidence',ur:'دعویٰ بمقابلہ ثبوت',hi:'शेयर, सोना और आपकी जेब'},
     icon:'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>',
-    p:{en:'Shares, gold, the dollar and crypto — and how a market move reaches your phone, job and shop.',
-       ur:'شیئر، سونا اور ڈالر کی حرکت آپ کے موبائل، نوکری اور دکان تک کیسے پہنچتی ہے۔',
+    p:{en:'Big claims checked against the evidence — what is proven, what is not.',
+       ur:'بڑے دعوے ثبوت کے سامنے رکھ کر جانچے جاتے ہیں — کیا ثابت ہے اور کیا نہیں۔',
        hi:'बाज़ार ऊपर-नीचे हो तो मोबाइल, नौकरी और घर के खर्च पर उसका असर कैसे आता है।'},
-    picks:['finance-bitcoin-rout','finance-ai-bubble','finance-markets','finance-ai-bills']},
-   {cats:['viral'],img:'assets/img/img-008.webp',
-    slot:{en:'Afternoon Coverage',ur:'سہ پہر کی کوریج',hi:'दिन भर की वायरल चर्चा'},
-    h:{en:'Viral & Public Topics',ur:'وائرل اور عوامی موضوعات',hi:'वायरल खबरें और लोगों के सवाल'},
+    picks:['conspiracy-bermuda','chatgpt-gpt-6-3-astra-privacy-pin-video-fact-check','conspiracy-moon-landing','viral-verify']},
+   {cats:['science','space','history'],img:'assets/img/img-008.webp',
+    slot:{en:'Latest Stories',ur:'تازہ کہانیاں',hi:'दिन भर की वायरल चर्चा'},
+    h:{en:'History & Science',ur:'تاریخ اور سائنس',hi:'वायरल खबरें और लोगों के सवाल'},
     icon:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4L15.2 12z"/>',
-    p:{en:'The moment everyone is sharing, checked first — plus the public question people keep asking.',
-       ur:'جو سب شیئر کر رہے ہیں، پہلے اس کی تصدیق، پھر وہ سوال جو ہر زبان پر ہے۔',
+    p:{en:'Space, science and the past — told as stories, with facts first.',
+       ur:'خلاء، سائنس اور ماضی — کہانی کے انداز میں، مگر حقائق پہلے۔',
        hi:'जो वीडियो और खबर सब जगह घूम रही है, पहले उसकी सच्चाई, फिर लोगों का असली सवाल।'},
-    picks:['conspiracy-bermuda','conspiracy-pyramids','viral-verify','conspiracy-moon-landing']},
+    picks:['hagia-sophia-underground-tunnels-network','erra-epic-ai-recovered-120-lost-lines','colosseum-ghost-inscription-domitian','space-ocean-glint']},
    {cats:['history'],img:'assets/img/img-011.webp',
     slot:{en:'Evening Story',ur:'شام کی کہانی',hi:'शाम की रहस्य कथा'},
-    h:{en:'History & Mysteries',ur:'حیران کن تاریخ',hi:'इतिहास के अनसुलझे रहस्य'},
+    h:{en:'History Stories',ur:'حیران کن تاریخ',hi:'इतिहास के अनसुलझे रहस्य'},
     icon:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
     p:{en:'Lost cities, erased names and tunnels under famous walls — the past, told as a story.',
        ur:'گمشدہ شہر، مٹے ہوئے نام اور مشہور دیواروں کے نیچے چھپی سرنگیں — ماضی، کہانی کے انداز میں۔',
@@ -399,15 +399,11 @@ function renderXDesk(){
     }).join('')+'</div></div>';
 }
 
-function renderTicker(){
-  var items=['ai-models','viral-verify','finance-markets','giants-race','public-money','ai'].map(byId).map(function(s){return '<span><b>'+esc(catLabel(s.cat))+':</b> '+esc(L(s.title))+'</span>';}).join('');
-  document.getElementById('tickerTrack').innerHTML=items+items;
-  document.getElementById('tickerLabel').textContent=t('latest');
-}
+function renderTicker(){var t=document.querySelector('.ticker');if(t)t.remove();}
 /* Most Read rotates every 30s (home sidebar + reader sidebar) so
    curiosity articles keep surfacing while the reader reads, even
    without scrolling. Pauses on hover/focus and when the tab hides. */
-var MR_TOP=['viral-verify','ai-models','finance-markets','giants-race','baghdad'];
+var MR_TOP=['meta-muse-video-2-image-2-launch','ai-models','hagia-sophia-underground-tunnels-network','conspiracy-bermuda','baghdad'];
 var MR_MS=30000,mrOffset=0,mrTimer=null,mrStart=0,mrRemain=MR_MS,mrPauseReasons={};
 function mrPool(excludeId){
   var seen={},pool=[];
@@ -1356,13 +1352,13 @@ var bubble=document.getElementById('mascotBubble');
 function showMascotBubble(){
   if(mascotSeen)return;
   mascotSeen=true;
-  var others=[['en','English'],['ur','اردو'],['hi','हिन्दी']].filter(function(x){return x[0]!==LANG;});
+  var others=[['en','English'],['ur','اردو']].filter(function(x){return x[0]!==LANG;});
   function themeLabel(){return currentTheme()==='dark'
     ?P('Light mode','لائٹ موڈ','लाइट मोड')
     :P('Dark mode','ڈارک موڈ','डार्क मोड');}
   bubble.innerHTML='<div class="mb-ur">'+esc(P('Read in your own language?','اپنی زبان میں پڑھیں؟','अपनी भाषा में पढ़ें?'))+'</div>'
-   +'<p>'+esc(P('This website is complete in English, Urdu and Hindi — every article, analysis and book. One click, and the whole website is in your language. Your choice is remembered.',
-                'یہ ویب سائٹ انگریزی، اردو اور ہندی میں مکمل ہے — ہر مضمون، تجزیہ اور کتاب۔ ایک کلک، اور پوری ویب سائٹ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔',
+   +'<p>'+esc(P('This website is in English and Urdu — every article and story. One click, and the whole website is in your language. Your choice is remembered.',
+                'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور پوری ویب سائٹ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔',
                 'यह वेबसाइट अंग्रेज़ी, उर्दू और हिन्दी में पूरी है — हर लेख, विश्लेषण और किताब। एक क्लिक, और पूरी वेबसाइट आपकी भाषा में। आपकी पसंद याद रखी जाएगी।')
                 +' '+P('Dark mode is here too — at night the fox sleeps and the rabbit watches the stars through its telescope.','ڈارک موڈ بھی یہیں ہے — رات کو لومڑی سو جاتی ہے اور خرگوش دوربین سے ستارے دیکھتا ہے۔','डार्क मोड भी यहीं है — रात को लोमड़ी सो जाती है और खरगोश दूरबीन से तारे देखता है।'))+'</p>'
    +'<div class="mb-actions">'

@@ -292,3 +292,8 @@ html[data-theme] .share-btn.share-tiktok{box-shadow:2px 2px 0 rgba(37,244,238,.6
 main.wrap:has(>article){padding-top:58px}
 main.wrap:has(>article)>.kicker{margin-top:6px}
 @media(max-width:760px){main.wrap:has(>article){padding-top:54px}}
+
+/* ftc-qc-fix-20261219 */
+.byline .desk-name{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--violet,#7c3aed)!important;text-decoration:none!important}
+.byline{text-decoration:none!important}
+.ftc-mascot-bubble{max-width:min(330px,calc(100vw - 32px))!important}
