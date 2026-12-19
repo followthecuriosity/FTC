@@ -11,14 +11,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download temp-whatsapp-muse-20261220 --pattern 'ftc-publish-whatsapp-muse-20261220.zip' --dir /tmp
+          gh release download temp-lang-theme-thumbs-20261220 --pattern 'ftc-fix-lang-theme-thumbs-20261220.zip' --dir /tmp
           mkdir -p /tmp/pkg
-          unzip -o /tmp/ftc-publish-whatsapp-muse-20261220.zip -d /tmp/pkg
+          unzip -o /tmp/ftc-fix-lang-theme-thumbs-20261220.zip -d /tmp/pkg
           ls -la /tmp/pkg
-          test -f /tmp/pkg/sitemap.xml
-          test -f /tmp/pkg/en/whatsapp-fake-video-30-second-check/index.html
-          test -f /tmp/pkg/en/meta-muse-video-2-image-2-launch/index.html
-          grep -c '<loc>' /tmp/pkg/sitemap.xml
+          find /tmp/pkg -type f | sort
+          if [ -f /tmp/pkg/sitemap.xml ]; then grep -c '<loc>' /tmp/pkg/sitemap.xml; else echo 'no sitemap in package'; grep -c '<loc>' sitemap.xml; fi
           cp -a /tmp/pkg/. ./
           rm -f README.md
           git checkout -- CNAME _headers wrangler.jsonc 2>/dev/null || true
@@ -27,5 +25,5 @@ jobs:
           git add -A
           git status --short
           git diff --cached --quiet && echo 'No changes' && exit 0
-          git commit -m 'Publish WhatsApp and Muse articles'
+          git commit -m 'Fix language theme thumbnails'
           git push
