@@ -16,7 +16,8 @@ jobs:
           unzip -o /tmp/ftc-publish-whatsapp-muse-20261220.zip -d /tmp/pkg
           ls -la /tmp/pkg
           test -f /tmp/pkg/sitemap.xml
-          test -f /tmp/pkg/index.html
+          test -f /tmp/pkg/en/whatsapp-fake-video-30-second-check/index.html
+          test -f /tmp/pkg/en/meta-muse-video-2-image-2-launch/index.html
           grep -c '<loc>' /tmp/pkg/sitemap.xml
           cp -a /tmp/pkg/. ./
           rm -f README.md
