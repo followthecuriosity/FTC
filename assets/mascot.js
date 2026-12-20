@@ -1,7 +1,7 @@
 /* ftc-mascot-every-page-2026-12-16
    Language + dark/light suggestion mascot, active on EVERY page.
    Homepage already ships its own mascot markup (#mascotWrap) — there we
-   only add remembered theme. Every other page (article en/ur/hi,
+   only add remembered theme. Every other page (article en/ur,
    listings, library + book reader, trust, 404) gets the same rabbit,
    same bubble, same choices. Language choice = ftc-lang, theme choice
    = ftc-theme, both remembered on the device. */
@@ -25,8 +25,8 @@ function applyTheme(t,remember,syncLibrary){
     var tb=document.getElementById('themeBtn');
     var lang=pageLang();
     tb.textContent=t==='dark'
-      ?(lang==='ur'?'روشن صفحہ':lang==='hi'?'हल्का पृष्ठ':'Light page')
-      :(lang==='ur'?'تاریک صفحہ':lang==='hi'?'गहरा पृष्ठ':'Dark page');
+      ?(lang==='ur'?'روشن صفحہ':'Light page')
+      :(lang==='ur'?'تاریک صفحہ':'Dark page');
     tb.setAttribute('aria-pressed',t==='dark'?'true':'false');
   }
   paintThemeLabels();
@@ -42,25 +42,27 @@ function pageLang(){
   /* ftc-lang-theme-20261220: the open page decides. Path first, then the
      live html lang (homepage switch) — never a stale ?lang= or saved choice,
      so an English page never shows Urdu words and vice versa. */
-  var m=location.pathname.match(/^\/(en|ur|hi)(\/|$)/);if(m)return m[1];
+  /* ftc-en-ur-only-20261220: Hindi paused — mascot speaks English/Urdu only,
+     even on a paused /hi/ page or with an old saved Hindi choice. */
+  var m=location.pathname.match(/^\/(en|ur)(\/|$)/);if(m)return m[1];
   var h=(document.documentElement.lang||'').slice(0,2);
-  if(h==='ur'||h==='hi'||h==='en')return h;
-  var q=location.search.match(/[?&]lang=(ur|hi|en)\b/);if(q)return q[1];
-  var s=store('ftc-lang');return s==='ur'||s==='hi'?s:'en';
+  if(h==='ur'||h==='en')return h;
+  var q=location.search.match(/[?&]lang=(ur|en)\b/);if(q)return q[1];
+  var s=store('ftc-lang');return s==='ur'?'ur':'en';
 }
 function paintThemeLabels(){
   var lang=pageLang(),t=currentTheme();
   document.querySelectorAll('[data-theme-label]').forEach(function(el){
     el.textContent=t==='dark'
-      ?(lang==='ur'?'ہلکا':lang==='hi'?'हल्का':'Light')
-      :(lang==='ur'?'گہرا':lang==='hi'?'गहरा':'Dark');
+      ?(lang==='ur'?'ہلکا':'Light')
+      :(lang==='ur'?'گہرا':'Dark');
   });
   document.querySelectorAll('[data-theme-btn]').forEach(function(b){
-    b.setAttribute('aria-label',lang==='ur'?'گہرا / ہلکا انداز':lang==='hi'?'गहरा / हल्का रूप':'Dark / light mode');
+    b.setAttribute('aria-label',lang==='ur'?'گہرا / ہلکا انداز':'Dark / light mode');
   });
 }
 new MutationObserver(paintThemeLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-function P(lang,en,ur,hi){return lang==='ur'?ur:lang==='hi'?hi:en;}
+function P(lang,en,ur){return lang==='ur'?ur:en;}
 
 /* homepage: mascot already there — just persist its theme toggles */
 if(document.getElementById('mascotWrap')){
@@ -89,26 +91,21 @@ var css=''
 +'background:linear-gradient(92deg,#0284c7,#6366f1 40%,#9333ea 70%,#db2777);'
 +'-webkit-background-clip:text;background-clip:text;color:transparent}'
 +'.ftc-mascot-bubble[lang="ur"] .mb-title{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1;font-size:1.25rem}'
-+'.ftc-mascot-bubble[lang="hi"] .mb-title{font-family:"Noto Sans Devanagari",sans-serif;line-height:1.7}'
 +'.ftc-mascot-bubble p{font-size:.9rem;margin:6px 0 14px;line-height:1.7;opacity:.85}'
 +'.ftc-mascot-bubble[lang="ur"] p{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}'
-+'.ftc-mascot-bubble[lang="hi"] p{font-family:"Noto Sans Devanagari",sans-serif;line-height:1.8}'
 +'.ftc-mascot-bubble .mb-actions{display:flex;gap:10px;flex-wrap:wrap}'
 +'.ftc-mascot-bubble .mb-switch{background:linear-gradient(92deg,#25b8f5,#7d8ff5 35%,#b983f0 65%,#fb7185);'
 +'color:#fff;border:0;font-weight:900;padding:10px 20px;border-radius:999px;min-height:46px;'
 +'font:inherit;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(169,126,240,.4)}'
 +'.ftc-mascot-bubble .mb-switch[lang="ur"]{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}'
-+'.ftc-mascot-bubble .mb-switch[lang="hi"]{font-family:"Noto Sans Devanagari",sans-serif}'
 +'.ftc-mascot-bubble .mb-later{background:rgba(127,140,180,.16);color:inherit;'
 +'border:1.5px solid rgba(127,140,180,.45);font-weight:800;padding:10px 18px;'
 +'border-radius:999px;min-height:46px;font:inherit;cursor:pointer}'
 +'.ftc-mascot-bubble[lang="ur"] .mb-later{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}'
-+'.ftc-mascot-bubble[lang="hi"] .mb-later{font-family:"Noto Sans Devanagari",sans-serif}'
 +'.ftc-mascot-bubble .mb-theme{display:inline-flex;align-items:center;gap:8px;margin-top:12px;'
 +'background:transparent;border:1.5px solid rgba(127,140,180,.45);color:inherit;font-weight:800;'
 +'padding:9px 16px;border-radius:999px;min-height:44px;font:inherit;cursor:pointer}'
 +'.ftc-mascot-bubble[lang="ur"] .mb-theme{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}'
-+'.ftc-mascot-bubble[lang="hi"] .mb-theme{font-family:"Noto Sans Devanagari",sans-serif}'
 +'.ftc-mascot-bubble .mb-theme svg{width:17px;height:17px;fill:none;stroke:#f59e0b;stroke-width:2.2;stroke-linecap:round}'
 +'.ftc-mascot-btn{pointer-events:auto;width:44px;height:44px;border-radius:50%;order:1;border:1.5px solid #a97ef0;background:rgba(255,255,255,.92);'
 +'padding:0;position:relative;cursor:pointer;'
@@ -124,7 +121,6 @@ var css=''
 +'color:#fff;font-size:.78rem;font-weight:800;padding:7px 13px;border-radius:999px;opacity:0;'
 +'transition:opacity .3s;pointer-events:none}'
 +'.ftc-mascot-hint[lang="ur"]{font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}'
-+'.ftc-mascot-hint[lang="hi"]{font-family:"Noto Sans Devanagari",sans-serif}'
 +'.ftc-mascot-wrap:hover .ftc-mascot-hint{opacity:1}'
 +'@media(max-width:640px){.ftc-mascot-btn{width:40px;height:40px}.ftc-mascot-hint{display:none}}'
 +'@media(prefers-reduced-motion:reduce){.ftc-mascot-btn,.ftc-mascot-eye,.ftc-mascot-arm{animation:none}}'
@@ -156,7 +152,7 @@ var style=document.createElement('style');style.textContent=css;document.head.ap
 /* fonts for the bubble scripts, only if the page lacks them */
 if(!document.querySelector('link[href*="Noto+Nastaliq"]')){
   var f=document.createElement('link');f.rel='stylesheet';
-  f.href='https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap';
+  f.href='https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap';
   document.head.appendChild(f);
 }
 if(/^\/(about|privacy|contact)/.test(location.pathname))document.body.classList.add('ftc-plain');
@@ -190,9 +186,9 @@ var wrap=document.createElement('div');
 wrap.className='ftc-mascot-wrap';wrap.id='ftcMascotWrap';
 wrap.innerHTML='<div class="ftc-mascot-bubble" id="ftcMascotBubble" role="dialog"></div>'
 +'<span class="ftc-mascot-hint" lang="'+LANG+'" dir="'+(LANG==='ur'?'rtl':'ltr')+'">'
-+P(LANG,'Read in Urdu?','انگریزی میں پڑھیں؟','उर्दू या अंग्रेज़ी में पढ़ें?')+'</span>'
++P(LANG,'Read in Urdu?','انگریزی میں پڑھیں؟')+'</span>'
 +'<button type="button" class="ftc-mascot-btn" id="ftcMascotBtn" aria-haspopup="dialog" aria-expanded="false" '
-+'aria-label="'+P(LANG,'Rabbit mascot — switch language or dark / light mode','خرگوش — زبان یا گہرا / ہلکا انداز بدلیں','खरगोश — भाषा या गहरा / हल्का रूप बदलें')+'">'
++'aria-label="'+P(LANG,'Rabbit mascot — switch language or dark / light mode','خرگوش — زبان یا گہرا / ہلکا انداز بدلیں')+'">'
 +rabbit+'</button>';
 /* ftc-mascot-home-original-article-topleft-20261217: article reading page -> mascot inside main.wrap
    top-left lane; every other page -> body, bottom-left */
@@ -214,8 +210,8 @@ function langURL(target){
 }
 function themeLabel(){
   return currentTheme()==='dark'
-    ?P(LANG,'Light mode','لائٹ موڈ','लाइट मोड')
-    :P(LANG,'Dark mode','ڈارک موڈ','डार्क मोड');
+    ?P(LANG,'Light mode','لائٹ موڈ')
+    :P(LANG,'Dark mode','ڈارک موڈ');
 }
 function showBubble(){
   seen=true;
@@ -223,21 +219,20 @@ function showBubble(){
     .filter(function(x){return x[0]!==LANG;});
   bubble.setAttribute('lang',LANG);
   bubble.dir=LANG==='ur'?'rtl':'ltr';
-  bubble.setAttribute('aria-label',P(LANG,'Language suggestion','زبان کی تجویز','भाषा सुझाव'));
+  bubble.setAttribute('aria-label',P(LANG,'Language suggestion','زبان کی تجویز'));
   bubble.innerHTML='<div class="mb-title">'
-   +P(LANG,'Read in your own language?','اپنی زبان میں پڑھیں؟','अपनी भाषा में पढ़ें?')+'</div>'
+   +P(LANG,'Read in your own language?','اپنی زبان میں پڑھیں؟')+'</div>'
    +'<p>'+P(LANG,
      'This website is in English and Urdu — every article and story. One click, and this page is in your language. Your choice is remembered. Dark mode is here too.',
-     'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور یہی صفحہ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔ ڈارک موڈ بھی یہیں ہے۔',
-     'यह वेबसाइट अंग्रेज़ी, उर्दू और हिन्दी में पूरी है — हर लेख, विश्लेषण और किताब। एक क्लिक, और यही पृष्ठ आपकी भाषा में। आपकी पसंद याद रखी जाएगी। डार्क मोड भी यहीं है।')+'</p>'
+     'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور یہی صفحہ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔ ڈارک موڈ بھی یہیں ہے۔')+'</p>'
    +'<div class="mb-actions">'
    +others.map(function(x){
       return '<button type="button" class="mb-switch" lang="'+x[0]+'" dir="'+(x[0]==='ur'?'rtl':'ltr')
         +'" data-ftc-mascot-lang="'+x[0]+'">'+x[1]+'</button>';}).join('')
    +'<button type="button" class="mb-later" id="ftcMascotLater">'
-   +P(LANG,'Stay in English','اردو ہی ٹھیک ہے','हिन्दी ही ठीक है')+'</button></div>'
+   +P(LANG,'Stay in English','اردو ہی ٹھیک ہے')+'</button></div>'
    +'<button type="button" class="mb-theme" id="ftcMascotTheme" aria-label="'
-   +P(LANG,'Dark / light mode','گہرا / ہلکا انداز','गहरा / हल्का रूप')+'">'
+   +P(LANG,'Dark / light mode','گہرا / ہلکا انداز')+'">'
    +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
    +'<span>'+themeLabel()+'</span></button>';
   bubble.classList.add('show');

@@ -14,8 +14,8 @@ function currentTheme(){
 function paintThemeLabels(){
   /* ftc-lang-theme-20261220: label language = open page language, always */
   var label=currentTheme()==='dark'
-    ?(LANG==='ur'?'ہلکا':LANG==='hi'?'हल्का':'Light')
-    :(LANG==='ur'?'گہرا':LANG==='hi'?'गहरा':'Dark');
+    ?(LANG==='ur'?'ہلکا':'Light')
+    :(LANG==='ur'?'گہرا':'Dark');
   document.querySelectorAll('[data-theme-label]').forEach(function(el){el.textContent=label;});
 }
 document.querySelectorAll('[data-theme-btn]').forEach(function(b){
@@ -708,6 +708,7 @@ function renderBooks(){
 
 /* ---------- language ---------- */
 function setLang(lang,remember){
+  lang=(lang==='ur')?'ur':'en'; /* ftc-en-ur-only-20261220 */
   LANG=lang;
   if(remember){try{window.localStorage.setItem('ftc-lang',lang);}catch(e){}}
   var html=document.documentElement;
@@ -728,7 +729,7 @@ function setLang(lang,remember){
   var _fa=document.getElementById('footAbout'); if(_fa) _fa.textContent=P('Articles, analysis and stories in English, Urdu and Hindi — technology, finance, science, history and wonder.','انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، فنانس، سائنس، تاریخ اور حیرت۔','अंग्रेज़ी, उर्दू और हिंदी में लेख, विश्लेषण और कहानियाँ — तकनीक, वित्त, विज्ञान, इतिहास और आश्चर्य।');
   document.getElementById('footBrand').textContent=P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
   document.getElementById('footFacts').textContent=P('Facts · Truth · Clarity','حقائق · سچ · وضاحت','तथ्य · सच · स्पष्टता');
-  document.getElementById('mascotHint').textContent=P('Read in Urdu or Hindi?','انگریزی یا ہندی میں پڑھیں؟','उर्दू या अंग्रेज़ी में पढ़ें?');
+  document.getElementById('mascotHint').textContent=P('Read in Urdu?','انگریزی میں پڑھیں؟');
   document.querySelectorAll('.adslot').forEach(function(el){
     var sm=el.querySelector('small'),sp=el.querySelector('span');
     if(sm)sm.textContent=P('Advertisement','اشتہار','विज्ञापन');
@@ -1367,17 +1368,16 @@ function showMascotBubble(){
   mascotSeen=true;
   var others=[['en','English'],['ur','اردو']].filter(function(x){return x[0]!==LANG;});
   function themeLabel(){return currentTheme()==='dark'
-    ?P('Light mode','لائٹ موڈ','लाइट मोड')
-    :P('Dark mode','ڈارک موڈ','डार्क मोड');}
-  bubble.innerHTML='<div class="mb-ur">'+esc(P('Read in your own language?','اپنی زبان میں پڑھیں؟','अपनी भाषा में पढ़ें?'))+'</div>'
+    ?P('Light mode','لائٹ موڈ')
+    :P('Dark mode','ڈارک موڈ');}
+  bubble.innerHTML='<div class="mb-ur">'+esc(P('Read in your own language?','اپنی زبان میں پڑھیں؟'))+'</div>'
    +'<p>'+esc(P('This website is in English and Urdu — every article and story. One click, and the whole website is in your language. Your choice is remembered.',
-                'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور پوری ویب سائٹ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔',
-                'यह वेबसाइट अंग्रेज़ी, उर्दू और हिन्दी में पूरी है — हर लेख, विश्लेषण और किताब। एक क्लिक, और पूरी वेबसाइट आपकी भाषा में। आपकी पसंद याद रखी जाएगी।')
-                +' '+P('Dark mode is here too — at night the fox sleeps and the rabbit watches the stars through its telescope.','ڈارک موڈ بھی یہیں ہے — رات کو لومڑی سو جاتی ہے اور خرگوش دوربین سے ستارے دیکھتا ہے۔','डार्क मोड भी यहीं है — रात को लोमड़ी सो जाती है और खरगोश दूरबीन से तारे देखता है।'))+'</p>'
+                'یہ ویب سائٹ انگریزی اور اردو میں ہے — ہر مضمون اور کہانی۔ ایک کلک، اور پوری ویب سائٹ آپ کی زبان میں۔ آپ کا انتخاب یاد رکھا جائے گا۔')
+                +' '+P('Dark mode is here too — at night the fox sleeps and the rabbit watches the stars through its telescope.','ڈارک موڈ بھی یہیں ہے — رات کو لومڑی سو جاتی ہے اور خرگوش دوربین سے ستارے دیکھتا ہے۔'))+'</p>'
    +'<div class="mb-actions">'
    +others.map(function(x){return '<button class="mb-switch" data-mascot-lang="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')
-   +'<button class="mb-later" id="mascotLater">'+esc(P('Stay in English','اردو ہی ٹھیک ہے','हिन्दी ही ठीक है'))+'</button></div>'
-   +'<button class="mb-theme" id="mascotTheme" aria-label="'+esc(P('Dark / light mode','گہرا / ہلکا انداز','गहरा / हल्का रूप'))+'">'
+   +'<button class="mb-later" id="mascotLater">'+esc(P('Stay in English','اردو ہی ٹھیک ہے'))+'</button></div>'
+   +'<button class="mb-theme" id="mascotTheme" aria-label="'+esc(P('Dark / light mode','گہرا / ہلکا انداز'))+'">'
    +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
    +'<span>'+esc(themeLabel())+'</span></button>';
   bubble.classList.add('show');
@@ -1403,7 +1403,7 @@ document.getElementById('mascotBtn').addEventListener('click',function(){
   else{mascotSeen=false;showMascotBubble();}
 });
 
-/* ---------- reveal + init (Pakistan: Urdu, India: Hindi, elsewhere: English;
+/* ---------- reveal + init (Pakistan: Urdu, elsewhere: English;
    a remembered choice wins over location) ---------- */
 setLang(LANG,window.__FTC_LANG_EXPLICIT__===true);
 (function(){

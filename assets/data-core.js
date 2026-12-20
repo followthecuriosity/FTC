@@ -1,6 +1,6 @@
 
 var YT='https://www.youtube.com/@followthecuriosity';
-var LANG=(window.__FTC_INITIAL_LANG__==='ur'||window.__FTC_INITIAL_LANG__==='hi')?window.__FTC_INITIAL_LANG__:'en';
+var LANG=(window.__FTC_INITIAL_LANG__==='ur')?'ur':'en'; /* ftc-en-ur-only-20261220 */
 var CATS=[
  {key:'all',en:'All',ur:'سب'},
  {key:'ai',en:'AI & New Models',ur:'اے آئی اور نئے ماڈلز',img:'assets/img/img-004.webp',
