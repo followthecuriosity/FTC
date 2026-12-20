@@ -31,3 +31,6 @@
  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang-btn]'))setTimeout(run,80);});
 })();
+
+/* ftc-search-rank-20261220: load relevant search everywhere */
+(function(){if(/^\/(hi|library)\//.test(location.pathname))return;var s=document.createElement('script');s.src='/assets/search.js?v=search-rank-20261220';s.defer=true;document.head.appendChild(s);})();

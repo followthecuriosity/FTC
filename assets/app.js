@@ -257,7 +257,7 @@ function renderToday(){
       var pick=pool.length?pool[(dayNum+si*2)%pool.length]:null;
       var img=latest?latest.img:x.img;
       return '<button class="coverage-card" data-cat-tile="'+x.cats.join(',')+'"'
-       +' data-desk-en="'+esc(x.h.en)+'" data-desk-ur="'+esc(x.h.ur)+'" data-desk-hi="'+esc(x.h.hi)+'"'
+       +' data-desk-en="'+esc(x.h.en)+'" data-desk-ur="'+esc(x.h.ur)+'" data-desk-hi="'+esc(x.h.hi||x.h.en)+'"'
        +' aria-label="'+esc(L(x.h))+'">'
        +'<span class="cc-img"><img src="'+img+'" alt="'+esc(L(x.h))+'" loading="lazy"><span class="slot">'+esc(L(x.slot))+'</span>'
        +'<span class="cc-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+x.icon+'</svg></span></span>'
@@ -1520,7 +1520,8 @@ document.addEventListener('click',function(e){
   setTimeout(clear,4000);
 },true);
 
-/* 2) Live search suggestions: articles, books, categories */
+/* 2) Live search suggestions moved to assets/search.js (ftc-search-rank-20261220) */
+return;
 var input=document.getElementById('searchInput');if(!input)return;
 var box=document.createElement('div');box.className='search-suggest';box.hidden=true;
 box.setAttribute('role','listbox');input.closest('.top-search').appendChild(box);
