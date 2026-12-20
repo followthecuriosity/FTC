@@ -89,7 +89,7 @@ var LIBRARY_DESKS=[
 function catLabel(k){for(var i=0;i<CATS.length;i++)if(CATS[i].key===k)return CATS[i][LANG]||CATS[i].en;return k;}
 
 var T={
-en:{watchYt:'Watch on YouTube',searchPh:'Search stories…',latest:'Latest',mastTag:'Where the Question Takes You',mastHint:'Documentaries & Stories in English, Urdu and Hindi',
+en:{watchYt:'Watch on YouTube',searchPh:'Search stories…',latest:'Latest',mastTag:'Where the Question Takes You',mastHint:'Documentaries & Stories in English and Urdu',
 stories:'Latest Stories',storiesOf:function(c){return c+' Stories';},storiesIntro:'Every documentary as a full article to read alongside the video. Pick a category or search, then tap any card to read the complete story.',
 mostRead:'Most Read',qToday:'Question of the Day',qText:'If the Sun suddenly went out, when would we find out?',
 qAns:'Sunlight takes about 8 minutes to reach Earth — so for 8 minutes, we would notice nothing at all. Answers to questions like this, every day.',
@@ -121,7 +121,7 @@ whereTitle:'Buy This Book Here',whereUrdu:'The Urdu edition is available from ma
 whereEnglish:'This book is available in English from major bookstores in Pakistan. Tap the button below to see the current price and order it.',
 seeListing:'Buy This Book',affiliateNote:'Disclosure: this is an affiliate link. If you buy the book through it, the seller pays Follow the Curiosity a small commission. The price you pay stays exactly the same — not a rupee more.',fontSize:'Text size',readingProgress:'Reading progress',
 pillars:[['Facts','Every story built on research and sources — not guesswork.'],['Truth','The truth as it is — neither exaggerated nor hidden.'],['Clarity','Hard questions in simple language — clear for every age.'],['Curiosity','Where the question takes you — that is where the story begins.']]},
-ur:{watchYt:'یوٹیوب پر دیکھیں',searchPh:'کہانی تلاش کریں…',latest:'تازہ',mastTag:'Where the Question Takes You',mastHint:'Documentaries & Stories in English, Urdu and Hindi',
+ur:{watchYt:'یوٹیوب پر دیکھیں',searchPh:'کہانی تلاش کریں…',latest:'تازہ',mastTag:'Where the Question Takes You',mastHint:'Documentaries & Stories in English and Urdu',
 stories:'تازہ کہانیاں',storiesOf:function(c){return c+' کی کہانیاں';},storiesIntro:'ہر دستاویزی فلم کا مکمل مضمون — ویڈیو کے ساتھ پڑھنے کے لیے بھی۔ زمرہ چنیں یا تلاش کریں، اور کسی بھی کارڈ پر کلک کر کے پوری کہانی پڑھیں۔',
 mostRead:'سب سے زیادہ پڑ‍ھی گئی',qToday:'آج کا سوال',qText:'اگر سورج اچانک بجھ جائے تو ہمیں پتا کب چلے گا؟',
 qAns:'روشنی کو سورج سے زمین تک پہنچنے میں تقریباً 8 منٹ لگتے ہیں — یعنی 8 منٹ تک ہمیں کچھ پتا ہی نہیں چلے گا۔ کائنات کے ایسے ہی سوالوں کے جواب، ہر روز۔',
@@ -157,27 +157,27 @@ pillars:[['حقائق','ہر کہانی تحقیق اور ماخذ پر مبنی
 
 Object.assign(T.en,{
  todayTitle:'Today’s Coverage Desk',navToday:'Today',navCats:'Categories',navToday2:'Today’s Desk',navCats2:'All Categories',navViral2:'Viral Desk',
- todayIntro:'Four desks, updated every day: AI, finance, viral topics, and history and mysteries. Each desk leads with its newest story, and one older curiosity pick rotates back in daily.',
- hubTitle:'All Categories',hubIntro:'Pick your desk. Daily news desks first — AI, tech, finance, tech giants, viral and public topics — then the documentaries, space, history, science and wonder that built this channel.',
+ todayIntro:'Four desks, updated every day: AI and technology, claim checks, history and science, and history stories. Each desk leads with its newest story, and one older curiosity pick rotates back in daily.',
+ hubTitle:'All Categories',hubIntro:'Pick your desk. Daily desks first — AI and technology, claim checks, history and science — then the documentaries, space, history, science and wonder that built this channel.',
  viralTitle:'Viral Desk — Fast, But Verified',viralIntro:'When a moment goes viral, speed matters — but truth matters more. Our viral coverage answers five questions before anything is shared: what happened, where and when, who is the source, what is confirmed, and what happens next.',
  checkTitle:'Before We Publish a Viral Story',openDesk:'Open desk',storiesWord:'stories',editorial:'Editorial Policy',
  bylineDesk:'Follow the Curiosity Desk',tagsLabel:'Topics',
- storiesIntro:'Daily desk coverage and full-length articles in one place — AI models, finance, tech giants, viral moments, public topics, space, history and more.',
- updatesIntro:'The day in short: AI launches, tech moves, finance, tech giants, viral moments and public topics — brief, daily and in simple language.',
- aboutP1:'Follow the Curiosity covers the questions of the day in English, Urdu and Hindi — AI and new model launches, technology, finance, the world’s tech giants, viral moments and public topics, alongside documentaries on the cosmos, history and science.',
- aboutP2:'This website is the second home of that journey: a daily coverage desk, an article for every video, a Library of great books in Urdu translation and English, and stories that are as fascinating to read as they are to watch.'
+ storiesIntro:'Daily desk coverage and full-length articles in one place — AI and technology, claim checks, space, history, science and more.',
+ updatesIntro:'The day in short: AI launches, tech moves, claim checks, space, history and science — brief, daily and in simple language.',
+ aboutP1:'Follow the Curiosity covers the questions of the day in English and Urdu — AI and technology explained, claim checks, and stories from history, space and science.',
+ aboutP2:'This website is the second home of that journey: a daily coverage desk, an article for every video, and stories that are as fascinating to read as they are to watch.'
 });
 Object.assign(T.ur,{
  todayTitle:'آج کا کوریج ڈیسک',navToday:'آج',navCats:'زمرے',navToday2:'آج کا ڈیسک',navCats2:'تمام زمرے',navViral2:'وائرل ڈیسک',
- todayIntro:'چار ڈیسک، ہر روز تازہ: اے آئی، فنانس، وائرل موضوعات اور حیران کن تاریخ۔ ہر ڈیسک پر سب سے نیا مضمون آگے ہوتا ہے اور ایک پرانا حیران کن انتخاب روز بدل کر واپس آتا ہے۔',
- hubTitle:'تمام زمرے',hubIntro:'اپنا ڈیسک چنیں۔ پہلے روزانہ کے نیوز ڈیسک — اے آئی، ٹیکنالوجی، فنانس، ٹیک جائنٹس، وائرل اور عوامی موضوعات — پھر وہ دستاویزی فلمیں، کائنات، تاریخ، سائنس اور حیرت جن سے یہ چینل بنا۔',
+ todayIntro:'چار ڈیسک، ہر روز تازہ: اے آئی اور ٹیکنالوجی، دعووں کی جانچ، تاریخ اور سائنس، اور تاریخ کی کہانیاں۔ ہر ڈیسک پر سب سے نیا مضمون آگے ہوتا ہے اور ایک پرانا حیران کن انتخاب روز بدل کر واپس آتا ہے۔',
+ hubTitle:'تمام زمرے',hubIntro:'اپنا ڈیسک چنیں۔ پہلے روزانہ کے ڈیسک — اے آئی اور ٹیکنالوجی، دعووں کی جانچ، تاریخ اور سائنس — پھر وہ دستاویزی فلمیں، کائنات، تاریخ، سائنس اور حیرت جن سے یہ چینل بنا۔',
  viralTitle:'وائرل ڈیسک — تیز، مگر تصدیق کے ساتھ',viralIntro:'جب کوئی لمحہ وائرل ہو تو رفتار اہم ہے — مگر سچ اس سے زیادہ۔ ہماری وائرل کوریج کچھ بھی شیئر کرنے سے پہلے پانچ سوالوں کا جواب دیتی ہے: کیا ہوا، کہاں اور کب، ماخذ کون ہے، کیا تصدیق شدہ ہے، اور آگے کیا ہوگا۔',
  checkTitle:'وائرل کہانی شائع کرنے سے پہلے',openDesk:'ڈیسک کھولیں',storiesWord:'کہانیاں',editorial:'ادارتی پالیسی',
  bylineDesk:'فالو دی کیوریوسٹی ڈیسک',tagsLabel:'موضوعات',
- storiesIntro:'روزانہ کی ڈیسک کوریج اور مکمل مضامین ایک ہی جگہ — اے آئی ماڈلز، فنانس، ٹیک جائنٹس، وائرل لمحے، عوامی موضوعات، خلا، تاریخ اور بہت کچھ۔ تلاش اوپر سے کریں، یا اوپر والے حصوں سے اپنے موضوع تک جائیں۔',
- updatesIntro:'دن کا خلاصہ: اے آئی لانچز، ٹیکنالوجی کی حرکتیں، فنانس، ٹیک جائنٹس، وائرل لمحات اور عوامی موضوعات — مختصر، روزانہ اور آسان زبان میں۔',
- aboutP1:'فالو دی کیوریوسٹی انگریزی، اردو اور ہندی میں دن کے سوالوں کی کوریج کرتا ہے — اے آئی اور نئے ماڈلز کی لانچ، ٹیکنالوجی، فنانس، دنیا کے ٹیک جائنٹس، وائرل لمحات اور عوامی موضوعات، کائنات، تاریخ اور سائنس کی دستاویزی فلموں کے ساتھ۔',
- aboutP2:'یہ ویب سائٹ اسی سفر کا دوسرا گھر ہے: روزانہ کا کوریج ڈیسک، ہر ویڈیو کا مضمون، اردو تراجم اور انگریزی کتابوں کی لائبریری، اور وہ کہانیاں جو پڑھنے میں بھی اتنی ہی دلچسپ ہیں جتنی دیکھنے میں۔'
+ storiesIntro:'روزانہ کی ڈیسک کوریج اور مکمل مضامین ایک ہی جگہ — اے آئی اور ٹیکنالوجی، دعووں کی جانچ، خلا، تاریخ، سائنس اور بہت کچھ۔ تلاش اوپر سے کریں، یا اوپر والے حصوں سے اپنے موضوع تک جائیں۔',
+ updatesIntro:'دن کا خلاصہ: اے آئی لانچز، ٹیکنالوجی کی حرکتیں، دعووں کی جانچ، خلا، تاریخ اور سائنس — مختصر، روزانہ اور آسان زبان میں۔',
+ aboutP1:'فالو دی کیوریوسٹی انگریزی اور اردو میں دن کے سوالوں کی کوریج کرتا ہے — اے آئی اور ٹیکنالوجی کی آسان وضاحت، دعووں کی جانچ، اور تاریخ، خلا اور سائنس کی کہانیاں۔',
+ aboutP2:'یہ ویب سائٹ اسی سفر کا دوسرا گھر ہے: روزانہ کا کوریج ڈیسک، ہر ویڈیو کا مضمون، اور وہ کہانیاں جو پڑھنے میں بھی اتنی ہی دلچسپ ہیں جتنی دیکھنے میں۔'
 });
 
 
@@ -199,39 +199,39 @@ Object.assign(T.ur,{
 /* articles-first identity + home order (cover / nav / guide) */
 Object.assign(T.en,{
  navHome:'Home',navArticles:'Articles',
- mastHint:'Articles, Analysis & Stories in English, Urdu and Hindi',
- mastSub:'New questions every day, verified answers — AI, technology, finance, space, history and viral moments. Read them, or listen.',
+ mastHint:'Articles, Analysis & Stories in English and Urdu',
+ mastSub:'New questions every day, verified answers — AI, technology, space, history, science and claim checks. Read them, or listen.',
  mastCta1:'Read Latest Articles',mastCta2:'Today’s Coverage Desk',
  homeGuideTitle:'Start Here — The Website in Order',
  step1:'Today’s Coverage Desk',step2:'Latest Articles',step3:'All Categories',step4:'AI Model Atlas',step5:'Library',step6:'YouTube Videos',
  searchPh:'Search articles…',stories:'Latest Articles',storiesOf:function(c){return c+' Articles';},
- storiesIntro:'Daily desk coverage and full-length articles in one place — AI models, finance, tech giants, viral moments, public topics, space, history and more. Use search above, or the sections at the top.',
+ storiesIntro:'Daily desk coverage and full-length articles in one place — AI and technology, claim checks, space, history, science and more. Use search above, or the sections at the top.',
  hubIntro:'Every main section has five desks, named in simple words a common reader understands at first glance — AI & New Models, NASA & Space Discoveries, Drones & Robots, Gold & Dollar, Crypto & Bitcoin, Stock Market. Pick the one that pulls you.',
  subTitle:'Every New Article, First',subText:'Subscribe to the YouTube channel — every new video and article reaches you before anyone else.',
  videosTitle:'From Our YouTube Channel',
  videosIntro:'Every documentary and Short from the Follow the Curiosity YouTube channel — Pompeii, the AI story, Mars, Baghdad, Voyager and more. Most stories are also articles here, to read and listen to.',
- aboutP1:'Follow the Curiosity covers the questions of the day in English, Urdu and Hindi — AI and new model launches, technology, finance, the world’s tech giants, viral moments and public topics, alongside the cosmos, history and science.',
- aboutP2:'This is an articles website: a daily coverage desk, full-length articles you can read or listen to, a Library of great books in Urdu translation and English, and analysis that digs out the truth behind every claim.',
- footAbout:'Articles, analysis and stories in English, Urdu and Hindi — technology, finance, science, history and wonder.',
+ aboutP1:'Follow the Curiosity covers the questions of the day in English and Urdu — AI and technology explained, claim checks, and stories from history, space and science.',
+ aboutP2:'This is an articles website: a daily coverage desk, full-length articles you can read or listen to, and analysis that digs out the truth behind every claim.',
+ footAbout:'Articles, analysis and stories in English and Urdu — technology, science, history and wonder.',
  navVideos2:'YouTube Videos',navStories2:'Latest Articles',featured:'Featured Article',
  noStory:'No article found',noStorySub:'Try another word, or change the category.'
 });
 Object.assign(T.ur,{
  navHome:'ہوم',navArticles:'مضامین',
- mastHint:'انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں',
- mastSub:'ہر روز نئے سوال، تصدیق شدہ جواب — اے آئی، ٹیکنالوجی، فنانس، کائنات، تاریخ اور وائرل لمحات۔ پڑھیے، یا سنیے۔',
+ mastHint:'انگریزی اور اردو میں مضامین، تجزیے اور کہانیاں',
+ mastSub:'ہر روز نئے سوال، تصدیق شدہ جواب — اے آئی، ٹیکنالوجی، کائنات، تاریخ، سائنس اور دعووں کی جانچ۔ پڑھیے، یا سنیے۔',
  mastCta1:'تازہ مضامین پڑھیں',mastCta2:'آج کا کوریج ڈیسک',
  homeGuideTitle:'یہاں سے شروع کریں — ویب سائٹ ترتیب سے',
  step1:'آج کا کوریج ڈیسک',step2:'تازہ مضامین',step3:'تمام زمرے',step4:'اے آئی ماڈل اٹلس',step5:'لائبریری',step6:'یوٹیوب ویڈیوز',
  searchPh:'مضمون تلاش کریں…',stories:'تازہ مضامین',storiesOf:function(c){return c+' کے مضامین';},
- storiesIntro:'روزانہ کی ڈیسک کوریج اور مکمل مضامین ایک ہی جگہ — اے آئی ماڈلز، فنانس، ٹیک جائنٹس، وائرل لمحے، عوامی موضوعات، خلا، تاریخ اور بہت کچھ۔ تلاش اوپر سے کریں، یا اوپر والے حصوں سے اپنے موضوع تک جائیں۔',
+ storiesIntro:'روزانہ کی ڈیسک کوریج اور مکمل مضامین ایک ہی جگہ — اے آئی اور ٹیکنالوجی، دعووں کی جانچ، خلا، تاریخ، سائنس اور بہت کچھ۔ تلاش اوپر سے کریں، یا اوپر والے حصوں سے اپنے موضوع تک جائیں۔',
  hubIntro:'ہر بڑے حصے کے اندر پانچ ڈیسک ہیں، اور نام اتنے سادہ کہ عام پڑھنے والا پہلی نظر میں سمجھ جائے — اے آئی اور نئے ماڈلز، ناسا اور خلائی دریافتیں، ڈرون اور روبوٹ، سونا اور ڈالر، کرپٹو اور بٹ کوائن، اسٹاک مارکیٹ۔ جو ڈیسک کھینچے، وہی چنیں۔',
  subTitle:'ہر نیا مضمون، سب سے پہلے',subText:'یوٹیوب چینل سبسکرائب کریں — ہر نئی ویڈیو اور مضمون کی خبر سب سے پہلے آپ تک پہنچے گی۔',
  videosTitle:'ہمارے یوٹیوب چینل سے',
  videosIntro:'فالو دی کیوریوسٹی یوٹیوب چینل کی تمام دستاویزی فلمیں اور شارٹس — پومپی، اے آئی کی کہانی، مریخ، بغداد، وائجر اور بہت کچھ۔ زیادہ تر کہانیاں مضمون کی صورت میں یہیں بھی ہیں، پڑھنے اور سننے کے لیے۔',
  aboutP1:'فالو دی کیوریوسٹی انگریزی، اردو اور ہندی میں دن کے سوالوں کی کوریج کرتا ہے — اے آئی اور نئے ماڈلز کی لانچ، ٹیکنالوجی، فنانس، دنیا کے ٹیک جائنٹس، وائرل لمحات اور عوامی موضوعات، ساتھ کائنات، تاریخ اور سائنس۔',
  aboutP2:'یہ مضامین کی ویب سائٹ ہے: روزانہ کا کوریج ڈیسک، مکمل مضامین جو پڑھے بھی جا سکتے ہیں اور سنے بھی، اردو تراجم اور انگریزی کتابوں کی لائبریری، اور وہ تجزیہ جو ہر دعوے کے پیچھے چھپا سچ سامنے لاتا ہے۔',
- footAbout:'انگریزی، اردو اور ہندی میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، فنانس، سائنس، تاریخ اور حیرت۔',
+ footAbout:'انگریزی اور اردو میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، سائنس، تاریخ اور حیرت۔',
  navVideos2:'یوٹیوب ویڈیوز',navStories2:'تازہ مضامین',featured:'نمایاں مضمون',
  noStory:'کوئی مضمون نہیں ملا',noStorySub:'دوسرا لفظ آزمائیں یا زمرہ بدل کر دیکھیں۔'
 });
