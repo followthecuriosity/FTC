@@ -1,6 +1,6 @@
 
 *{box-sizing:border-box}html{overflow-x:clip}
-body{margin:0;background:#070b1a;color:#f4f2ff;font-family:Archivo,system-ui,sans-serif;line-height:1.7}
+body{margin:0;background:#070b1a;color:#f4f2ff;font-family:Archivo,'Noto Nastaliq Urdu',system-ui,sans-serif;line-height:1.7}
 html[lang=ur] body{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;letter-spacing:normal}
 html[lang=hi] body{font-family:'Noto Sans Devanagari',sans-serif;line-height:1.85}
 a{color:#c4b5fd}img{max-width:100%;height:auto}
@@ -297,3 +297,6 @@ main.wrap:has(>article)>.kicker{margin-top:6px}
 .byline .desk-name{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--violet,#7c3aed)!important;text-decoration:none!important}
 .byline{text-decoration:none!important}
 .ftc-mascot-bubble{max-width:min(330px,calc(100vw - 32px))!important}
+
+/* qc-20261221: Urdu language label on EN pages must use the loaded Nastaliq webfont, not system fallback (tofu) */
+a[hreflang="ur"]{font-family:'Noto Nastaliq Urdu',serif;line-height:2}

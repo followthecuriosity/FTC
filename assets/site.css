@@ -30,7 +30,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .35s,color .35s}
+body{font-family:'Archivo','Noto Nastaliq Urdu',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .35s,color .35s}
 html[lang="ur"] body{font-family:'Noto Nastaliq Urdu','Archivo',serif;line-height:2}
 html.lang-pending body{visibility:hidden}
 html[lang="hi"] body{font-family:'Noto Sans Devanagari','Archivo',sans-serif;line-height:1.75}
@@ -2556,3 +2556,6 @@ html[dir="rtl"] .search-suggest{inset-inline-start:auto;inset-inline-end:0}
 /* ftc-search-rank-20261220 */
 .search-suggest a{display:flex;flex-direction:column;gap:2px;width:100%;text-align:start;color:inherit;text-decoration:none;border-bottom:1px solid var(--line,rgba(255,255,255,.1));padding:10px 14px;box-sizing:border-box}
 .search-suggest a:hover,.search-suggest a.active{background:rgba(139,92,246,.18)}
+
+/* qc-20261221: Urdu labels on EN homepage use Nastaliq webfont */
+.lang-switch button .ur-label,a[hreflang="ur"]{font-family:'Noto Nastaliq Urdu',serif;line-height:2}
