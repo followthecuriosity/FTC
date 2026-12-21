@@ -1,0 +1,43 @@
+name: temp-unzip-approved6
+on:
+  push:
+    branches: [main]
+    paths: ["ftc-publish-approved6-20261222.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack overlay preserving CNAME
+        run: |
+          set -eux
+          test -f ftc-publish-approved6-20261222.zip
+          cp CNAME /tmp/CNAME.preserve
+          unzip -l ftc-publish-approved6-20261222.zip
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -o ftc-publish-approved6-20261222.zip -d /tmp/pkg
+          echo "files in package:"
+          find /tmp/pkg -type f | wc -l
+          find /tmp/pkg -type f | sort
+          cp -a /tmp/pkg/. ./
+          cp /tmp/CNAME.preserve CNAME
+          rm -f ftc-publish-approved6-20261222.zip
+          rm -f .github/workflows/temp-unzip-approved6-20261222.yml
+          cat CNAME
+          git status --short
+      - name: Commit and push
+        run: |
+          set -eux
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "no changes"; exit 1; fi
+          git commit -m "Deploy ftc-publish-approved6"
+          git push origin HEAD:main
