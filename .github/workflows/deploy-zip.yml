@@ -1,0 +1,48 @@
+name: Deploy zip
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Overlay restore no delete preserve CNAME
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp CNAME /tmp/CNAME.preserve
+          cat /tmp/CNAME.preserve
+          curl -fL -o /tmp/restore.zip "https://github.com/followthecuriosity/FTC/releases/download/restore-full-20261223/ftc-restore-full-20261223.zip"
+          ls -lh /tmp/restore.zip
+          rm -rf /tmp/extracted
+          mkdir -p /tmp/extracted
+          unzip -q /tmp/restore.zip -d /tmp/extracted
+          echo "Extracted files:"
+          find /tmp/extracted -type f | wc -l
+          find /tmp/extracted -maxdepth 2 | head -n 100
+          SRC="/tmp/extracted"
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find "$SRC" -mindepth 2 -maxdepth 2 -name index.html | head -n 1)
+            if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
+          fi
+          test -f "$SRC/index.html"
+          rsync -a --exclude '.git/' --exclude '.github/' --exclude 'CNAME' "$SRC/" ./
+          cp /tmp/CNAME.preserve CNAME
+          rm -f .github/workflows/deploy-zip.yml
+          echo "HTML files after overlay:"
+          find . -path ./.git -prune -o -type f -name '*.html' -print | wc -l
+          echo "HTML files under en:"
+          find en -type f -name '*.html' 2>/dev/null | wc -l || true
+          find en -type f -name '*.html' 2>/dev/null | head -n 50 || true
+          ls -la
+          cat CNAME
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 200
+          git commit -m "Restore full FTC site overlay from ftc-restore-full-20261223.zip preserving CNAME (no delete)"
+          git push
+          gh release delete restore-full-20261223 --cleanup-tag -y || true
