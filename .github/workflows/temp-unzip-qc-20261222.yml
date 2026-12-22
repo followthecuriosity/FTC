@@ -1,0 +1,21 @@
+name: Temporary unzip QC fix 20261222
+on:
+  push:
+    paths:
+      - 'ftc-fix-qc-20261222.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip overlay onto main
+        run: |
+          unzip -o ftc-fix-qc-20261222.zip
+          rm -f ftc-fix-qc-20261222.zip .github/workflows/temp-unzip-qc-20261222.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy QC fix overlay 20261222"
+          git push
