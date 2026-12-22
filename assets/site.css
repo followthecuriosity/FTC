@@ -1872,8 +1872,8 @@ html[lang="hi"] .ftc-share-head,html[lang="hi"] .ftc-share-btn{line-height:1.7}
 .home-compact .side-card p{-webkit-line-clamp:1}
 .home-compact .sec-head{margin-bottom:12px}
 .home-compact .sec-head h2{font-size:clamp(1.3rem,3vw,1.8rem)}
-.home-compact .sec-head p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem}
-html[lang="ur"] .home-compact .sec-head p{-webkit-line-clamp:2;line-height:2.1}
+.home-compact .sec-head p{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:.92rem}
+html[lang="ur"] .home-compact .sec-head p{-webkit-line-clamp:unset;line-height:2.1}
 .home-compact .today-band,.home-compact .videos{padding:22px 24px;border-radius:22px}
 .home-compact .coverage-card .cc-img{height:92px}
 .home-compact .coverage-card .cc-body{padding:12px 14px 14px}
