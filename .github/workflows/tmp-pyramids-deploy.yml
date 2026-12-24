@@ -1,0 +1,24 @@
+name: tmp-pyramids-deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Overlay extract pyramids package
+        run: |
+          set -euo pipefail
+          test -f ftc-publish-pyramids-20261225.zip
+          unzip -l ftc-publish-pyramids-20261225.zip
+          unzip -o ftc-publish-pyramids-20261225.zip -x 'CNAME' '.github/*'
+          if git status --porcelain | grep -E '^( D|D )'; then echo 'ABORT: deletion detected'; exit 1; fi
+          git status --short
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':!ftc-publish-pyramids-20261225.zip' ':!.github/workflows/tmp-pyramids-deploy.yml'
+          if git diff --cached --quiet; then echo 'No changes to commit'; exit 0; fi
+          git commit -m 'Publish pyramids article (overlay extract, 15 files)'
+          git push
