@@ -165,6 +165,7 @@ function ftcNorm(x){return (x||'').toString().toLowerCase()
 function renderCards(){
   var tokens=ftcNorm(query).split(/\s+/).filter(Boolean);
   var list=STORIES.filter(function(s){
+    if(s.urOnly&&LANG!=='ur')return false;
     var okCat=tokens.length||activeCat==='all'||activeCat.split(',').indexOf(s.cat)>-1;
     if(!tokens.length)return okCat;
     var hay=ftcNorm(s.id.replace(/-/g,' ')+' '+s.title.en+' '+s.title.ur+' '+s.excerpt.en+' '+s.excerpt.ur+' '+catLabel(s.cat)+' '+(s.tags?s.tags.en.join(' ')+' '+s.tags.ur.join(' '):'')+' '+(s.kind?s.kind.en+' '+s.kind.ur:''));
@@ -725,6 +726,7 @@ function setLang(lang,remember){
        '<span class="slogan-tag" lang="ur" dir="rtl">جہاں سوال لے جائے</span>',
        '<span class="slogan-tag" lang="hi" dir="ltr">जहाँ सवाल ले जाए</span>');
   var _bd=new Date(),_bm={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर']};document.getElementById('demoBadge').textContent=P(_bd.getDate()+' '+_bm.en[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.ur[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.hi[_bd.getMonth()]+' '+_bd.getFullYear());
+  var _ls=document.querySelector('.logo-sub .grad-line');if(_ls)_ls.textContent=P('Facts, Truth and Clarity','حقائق، سچ اور وضاحت');
   document.getElementById('footSlogan').textContent=P('Where the question takes you','جہاں سوال لے جائے','जहाँ सवाल ले जाए');
   var _fa=document.getElementById('footAbout'); if(_fa) _fa.textContent=P('Articles, analysis and stories in English and Urdu — technology, science, history and wonder.','انگریزی اور اردو میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، سائنس، تاریخ اور حیرت۔','अंग्रेज़ी, उर्दू और हिंदी में लेख, विश्लेषण और कहानियाँ — तकनीक, वित्त, विज्ञान, इतिहास और आश्चर्य।');
   document.getElementById('footBrand').textContent=P('Follow the Curiosity','فالو دی کیوریوسٹی','फ़ॉलो द क्यूरियोसिटी');
@@ -1394,10 +1396,7 @@ function showMascotBubble(){
   setTimeout(hideMascotBubble,5000); /* ftc-mascot-autoclose-2026-12-16 */
 }
 function hideMascotBubble(){bubble.classList.remove('show');bubble.innerHTML='';}
-window.addEventListener('scroll',function(){
-  if(window.scrollY>520&&LANG==='en')showMascotBubble();
-},{passive:true});
-mascotTimer=setTimeout(function(){if(LANG==='en')showMascotBubble();},12000);
+/* ftc-mascot-click-only-20261225: bubble sirf click par, content nahi dhakta */
 document.getElementById('mascotBtn').addEventListener('click',function(){
   if(bubble.classList.contains('show'))hideMascotBubble();
   else{mascotSeen=false;showMascotBubble();}

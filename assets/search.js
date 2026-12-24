@@ -54,7 +54,7 @@
    if(INDEX)return cb();
    waiters.push(cb); if(loading)return; loading=true;
    var s=document.createElement('script'); s.src='/assets/search-index.js?v='+VER;
-   s.onload=function(){ INDEX=window.FTC_SEARCH_INDEX||[];
+   s.onload=function(){ INDEX=(window.FTC_SEARCH_INDEX||[]).filter(function(it){return !(it.id==='claude-urdu-voice-sonnet-5-6-free'&&lang()!=='ur');});
      INDEX.forEach(function(it){
        it.tEn=norm(it.en); it.tUr=norm(it.ur);
        it.hay=norm(it.id.replace(/-/g,' ')+' '+it.en+' '+it.ur+' '+it.ke+' '+it.ku+' '+it.cat);
