@@ -219,7 +219,7 @@ Object.assign(T.en,{
  noStory:'No article found',noStorySub:'Try another word, or change the category.'
 });
 Object.assign(T.ur,{
- navHome:'ہوم',navArticles:'مضامین',
+ navHome:'⌂',navArticles:'مضامین',
  mastHint:'انگریزی اور اردو میں مضامین، تجزیے اور کہانیاں',
  mastSub:'ہر روز نئے سوال، تصدیق شدہ جواب — اے آئی، ٹیکنالوجی، کائنات، تاریخ، سائنس اور دعووں کی جانچ۔ پڑھیے، یا سنیے۔',
  mastCta1:'تازہ مضامین پڑھیں',mastCta2:'آج کا کوریج ڈیسک',
