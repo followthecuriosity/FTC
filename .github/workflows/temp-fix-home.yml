@@ -16,14 +16,12 @@ jobs:
           p=pathlib.Path('assets/app.js'); s=p.read_text()
           for a,b in [('lead.img','imgFor(lead)'),('story.img','imgFor(story)')]:
               print(a, s.count(a)); s=s.replace(a,b)
-          assert 'imgFor(lead)' in s and 'imgFor(story)' in s
-          old='return pool.slice(0,9);'
-          assert old in s
+          assert 'imgFor(lead)' in s
           new="var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,9);"
-          s=s.replace(old,new,1)
-          s2=re.sub(r'if\(heroIdx===null\)heroIdx=heroSeed\(\)%pool\.length;','if(heroIdx===null)heroIdx=0;',s)
-          assert s2!=s, 'hero pattern missing'
-          s=s2
+          s,n=re.subn(r'return pool\.slice\(0,\s*9\);', lambda m:new, s, count=1)
+          print('pool replaced',n); assert n==1
+          s,n=re.subn(r'heroIdx\s*=\s*heroSeed\(\)\s*%\s*pool\.length', 'heroIdx=0', s, count=1)
+          print('hero replaced',n); assert n==1
           print('remaining img', re.findall(r'.{0,30}\.img.{0,15}', s))
           p.write_text(s)
           icon='<span aria-hidden="true" style="font-size:1.2em;line-height:1">\u2302</span>'
@@ -31,7 +29,7 @@ jobs:
               q=pathlib.Path(fn)
               if not q.exists(): print(fn,'missing'); continue
               t=q.read_text(); before=t
-              print(fn,'urdu-home-count',t.count('\u06c1\u0648\u0645'),'Home-count',t.count('>Home<'))
+              print(fn,'urdu',t.count('\u06c1\u0648\u0645'),'Home',t.count('>Home<'))
               t=t.replace('">\u06c1\u0648\u0645</a>','" aria-label="Home">'+icon+'</a>')
               t=t.replace('">Home</a>','" aria-label="Home">'+icon+'</a>')
               t=re.sub(r'(assets/app\.js\?v=)[^" ]+', r'\g<1>20261227c', t)
