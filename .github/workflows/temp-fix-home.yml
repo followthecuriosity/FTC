@@ -1,0 +1,53 @@
+name: temp-fix-home
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch homepage
+        run: |
+          set -e
+          sha256sum CNAME | tee /tmp/cname-before.txt
+          python3 - <<'PY'
+          import re, pathlib
+          p=pathlib.Path('assets/app.js'); s=p.read_text()
+          s=s.replace('esc(lead.img)','esc(imgFor(lead))')
+          s=s.replace('esc(story.img)','esc(imgFor(story))')
+          s=s.replace('esc(x.img)','esc(imgFor(x))')
+          s=s.replace('esc(d.img)','esc(imgFor(d))')
+          assert 'imgFor(lead)' in s
+          old='return pool.slice(0,9);'
+          assert old in s
+          new="var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,9);"
+          s=s.replace(old,new,1)
+          s2=re.sub(r'if\(heroIdx===null\)heroIdx=heroSeed\(\)%pool\.length;','if(heroIdx===null)heroIdx=0;',s)
+          assert s2!=s, 'hero pattern missing'
+          s=s2
+          print('remaining img', re.findall(r'.{0,30}\.img.{0,15}', s))
+          p.write_text(s)
+          icon='<span aria-hidden="true" style="font-size:1.2em;line-height:1">\u2302</span>'
+          for fn in ['index.html','ur/index.html','en/index.html']:
+              q=pathlib.Path(fn)
+              if not q.exists(): print(fn,'missing'); continue
+              t=q.read_text(); before=t
+              t=t.replace('">\u06c1\u0648\u0645</a>','" aria-label="Home">'+icon+'</a>')
+              t=t.replace('">Home</a>','" aria-label="Home">'+icon+'</a>')
+              t=re.sub(r'(assets/app\.js\?v=)[^" ]+', r'\g<1>20261227c', t)
+              if t!=before: q.write_text(t)
+              print(fn,'icon',icon in t,'cache','20261227c' in t)
+          PY
+          grep -rn 'ہوم</a>' index.html ur/index.html en/index.html || echo "no urdu home text in index files"
+          sha256sum CNAME | tee /tmp/cname-after.txt
+          diff /tmp/cname-before.txt /tmp/cname-after.txt
+          rm .github/workflows/temp-fix-home.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --name-status
+          BAD=$(git diff --cached --name-status | awk '$1=="D" && $2!=".github/workflows/temp-fix-home.yml" {print}')
+          if [ -n "$BAD" ]; then echo "Aborting $BAD"; exit 1; fi
+          git commit -m "Fix homepage order Urdu thumbnails and home icon"
+          git push
