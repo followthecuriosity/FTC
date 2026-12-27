@@ -61,7 +61,7 @@ function trendingPool(){
   var picks=(window.FTC_TRENDING&&window.FTC_TRENDING.picks)||[];
   picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]){seen[id]=1;pool.push(s);}});
   STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
-  var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,12);
+  var pri=['flu-a-europe-one-in-four-tests-positive','flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,12);
 }
 function heroSeed(n){
   var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),h=0;
@@ -180,7 +180,7 @@ function renderCards(){
      so the homepage itself closes at the footer in 3-4 pages. */
   var filtered=(activeCat!=='all'||!!activeDesk||!!query.trim());
   var limit=storiesExpanded?list.length:(filtered?8:4);
-  var pri2=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];list=pri2.map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean).concat(list.filter(function(x){return pri2.indexOf(x.id)<0;}));var shown=list.slice(0,limit);
+  var pri2=['flu-a-europe-one-in-four-tests-positive','flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];list=pri2.map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean).concat(list.filter(function(x){return pri2.indexOf(x.id)<0;}));var shown=list.slice(0,limit);
   document.getElementById('cards').innerHTML=shown.length?shown.map(cardHTML).join('')
     :'<div class="empty"><h3 style="margin-bottom:8px">'+esc(t('noStory'))+'</h3><p>'+esc(t('noStorySub'))+'</p></div>';
   var more=document.getElementById('storiesMore');
