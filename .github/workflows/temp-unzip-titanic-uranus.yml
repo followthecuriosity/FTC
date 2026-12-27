@@ -1,0 +1,29 @@
+name: temp-unzip-titanic-uranus
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package safely
+        run: |
+          set -e
+          echo "CNAME before:"
+          sha256sum CNAME | tee /tmp/cname-before.txt
+          unzip -l ftc-publish-titanic-uranus.zip
+          unzip -o ftc-publish-titanic-uranus.zip -x "CNAME" ".github/*"
+          echo "CNAME after:"
+          sha256sum CNAME | tee /tmp/cname-after.txt
+          diff /tmp/cname-before.txt /tmp/cname-after.txt
+          rm ftc-publish-titanic-uranus.zip .github/workflows/temp-unzip-titanic-uranus.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          echo "Staged changes:"
+          git diff --cached --name-status
+          BAD_DELETIONS=$(git diff --cached --name-status | awk '$1=="D" && $2!="ftc-publish-titanic-uranus.zip" && $2!=".github/workflows/temp-unzip-titanic-uranus.yml" {print}')
+          if [ -n "$BAD_DELETIONS" ]; then echo "Aborting, unexpected deletions:"; echo "$BAD_DELETIONS"; exit 1; fi
+          git commit -m "Publish Rescue 19 Titanic and 20 Uranus"
+          git push
