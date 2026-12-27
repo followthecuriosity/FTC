@@ -14,14 +14,13 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           p=pathlib.Path('assets/app.js'); s=p.read_text()
-          i=s.find('trendingPool'); print('CTX',s[i:i+500])
           for a,b in [('lead.img','imgFor(lead)'),('story.img','imgFor(story)')]:
               print(a,s.count(a)); s=s.replace(a,b)
-          new="var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,9)"
-          s,n=re.subn(r'return pool\.slice\(0,\s*9\)',lambda m:new,s,count=1)
+          new="var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,12)"
+          s,n=re.subn(r'return pool\.slice\(0,12\)',lambda m:new,s,count=1)
           print('pool',n); assert n==1
-          s,n=re.subn(r'heroSeed\(\)\s*%\s*pool\.length','0',s,count=1)
-          print('hero',n)
+          s,n=re.subn(r'heroSeed\(\)%pool\.length','0',s,count=1)
+          print('hero',n); assert n==1
           p.write_text(s)
           icon='<span aria-hidden="true" style="font-size:1.2em;line-height:1">⌂</span>'
           for fn in ['index.html','ur/index.html','en/index.html']:
