@@ -1,6 +1,6 @@
 /* ftc-phase0-2026-12-19 qc-fix old pill menu */
 (function(){
- var L={en:['Home','AI & Tech','History & Science','Claim vs Evidence','About','YouTube'],
+ var L={en:['⌂','AI & Tech','History & Science','Claim vs Evidence','About','YouTube'],
         ur:['⌂','اے آئی اور ٹیک','تاریخ اور سائنس','دعویٰ بمقابلہ ثبوت','ہمارے بارے میں','یوٹیوب']};
  var H=['/','/ai-tech/','/history-science/','/claim-vs-evidence/','/about.html','https://www.youtube.com/@followthecuriosity'];
  function lang(){var l=document.documentElement.lang;if(l==='ur'||l==='en')return l;

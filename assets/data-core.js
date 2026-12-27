@@ -200,7 +200,7 @@ Object.assign(T.ur,{
 
 /* articles-first identity + home order (cover / nav / guide) */
 Object.assign(T.en,{
- navHome:'Home',navArticles:'Articles',
+ navHome:'⌂',navArticles:'Articles',
  mastHint:'Articles, Analysis & Stories in English and Urdu',
  mastSub:'New questions every day, verified answers — AI, technology, space, history, science and claim checks. Read them, or listen.',
  mastCta1:'Read Latest Articles',mastCta2:'Today’s Coverage Desk',
