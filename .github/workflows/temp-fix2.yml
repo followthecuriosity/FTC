@@ -14,21 +14,22 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           p=pathlib.Path('assets/app.js'); s=p.read_text()
-          s,n=re.subn(r'function heroSeed\(n\)\{.*?return h%n;?\s*\}','function heroSeed(n){return 0}',s,count=1,flags=re.S)
-          print('heroSeed',n); assert n==1
+          i=s.find('heroSeed'); print('CTX',s[max(0,i-300):i+400])
+          s,n=re.subn(r'heroIdx\s*=\s*heroSeed\([^)]*\)','heroIdx=0',s,count=1)
+          print('heroIdx',n); assert n==1
           code="var pri2=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];list=pri2.map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean).concat(list.filter(function(x){return pri2.indexOf(x.id)<0;}));"
           if 'pri2' not in s:
               s,n=re.subn(r'(var shown=)',lambda m:code+m.group(1),s,count=1)
-              print('latest reorder',n); assert n==1
+              print('latest',n); assert n==1
           p.write_text(s)
           icon='<span aria-hidden="true" style="font-size:1.2em;line-height:1">⌂</span>'
           for fn in ['index.html','ur/index.html','en/index.html']:
               q=pathlib.Path(fn); t=q.read_text(); before=t
               t,n=re.subn(r'>(?:ہوم|Home)</a>','>'+icon+'</a>',t)
-              print(fn,'nav replaced',n)
-              t=re.sub(r'(app\.js\?v=)[^"\' ]+',r'\g<1>20261227d',t)
+              print(fn,'nav',n)
+              t=re.sub(r'(app\.js\?v=)[^" ]+',r'\g<1>20261227d',t)
               if t!=before: q.write_text(t)
-              print(fn,'icon',icon in t,'cache','20261227d' in t,'urdu-home-left',t.count('>ہوم<'))
+              print(fn,'icon',icon in t,'cache','20261227d' in t,'left',t.count('>ہوم<'))
           PY
           sha256sum CNAME | tee /tmp/a.txt; diff /tmp/b.txt /tmp/a.txt
           rm .github/workflows/temp-fix2.yml
