@@ -61,7 +61,7 @@ function trendingPool(){
   var picks=(window.FTC_TRENDING&&window.FTC_TRENDING.picks)||[];
   picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]){seen[id]=1;pool.push(s);}});
   STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
-  return pool.slice(0,12);
+  var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,12);
 }
 function heroSeed(n){
   var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),h=0;
@@ -79,7 +79,7 @@ function renderHero(){
     return '<button type="button" class="hero-dot'+(i===heroIdx?' on':'')+'" data-hero-dot="'+i+'" aria-label="'+esc(L(s.title))+'"></button>';}).join('');
   document.getElementById('heroGrid').innerHTML=
     '<button class="lead-card" data-open="'+lead.id+'" aria-label="'+esc(L(lead.title))+'">'
-    +'<img src="'+lead.img+'" alt="'+esc(L(lead.alt))+'">'
+    +'<img src="'+imgFor(lead)+'" alt="'+esc(L(lead.alt))+'">'
     +'<span class="lead-body"><span class="chip">'+esc(catLabel(lead.cat))+' · '+esc(P('Trending today','آج کا رجحان','आज का ट्रेंड'))+'</span>'
     +'<h1>'+esc(L(lead.title))+'</h1><p>'+esc(L(lead.excerpt))+'</p>'
     +'<span class="meta"><span class="play">'+esc(L(lead.kind))+'</span><span>'+lead.mins+' '+esc(t('minRead'))+'</span><span>'+esc(P('English','اردو','हिन्दी'))+'</span></span></span></button>'
@@ -115,7 +115,7 @@ function renderHomeNiches(){
     var story=null;
     for(var i=0;i<STORIES.length;i++){if(STORIES[i].cat===k){story=STORIES[i];break;}}
     if(!story)return '';
-    return '<button class="niche-card" data-open="'+story.id+'"><img src="'+story.img+'" alt="'+esc(L(story.alt))+'" loading="lazy">'
+    return '<button class="niche-card" data-open="'+story.id+'"><img src="'+imgFor(story)+'" alt="'+esc(L(story.alt))+'" loading="lazy">'
       +'<span><span class="cat">'+esc(catLabel(k))+'</span><h3>'+esc(L(story.title))+'</h3></span></button>';
   }).join('');
   var trending=['viral-verify','ai-models','finance-markets','giants-race','baghdad'].map(function(id,i){
