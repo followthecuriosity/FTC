@@ -1,0 +1,30 @@
+name: temp-europe-flu
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Europe flu
+        run: |
+          set -e
+          echo "CNAME before:"
+          sha256sum CNAME
+          cat CNAME
+          unzip -l ftc-publish-europe-flu.zip
+          unzip -o ftc-publish-europe-flu.zip -x "CNAME" ".github/*"
+          echo "CNAME after unzip:"
+          sha256sum CNAME
+          rm ftc-publish-europe-flu.zip .github/workflows/temp-europe-flu.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if [ -n "$(git diff --cached --name-only -- CNAME)" ]; then echo "CNAME changed, abort"; exit 1; fi
+          DELETIONS=$(git diff --cached --name-status --diff-filter=D | cut -f2 | grep -v -x -e ftc-publish-europe-flu.zip -e .github/workflows/temp-europe-flu.yml || true)
+          if [ -n "$DELETIONS" ]; then echo "Unexpected deletions: $DELETIONS"; exit 1; fi
+          git diff --cached --stat
+          git commit -m "Publish Europe flu/Covid article 2026-12-27"
+          git push
