@@ -70,7 +70,7 @@ function heroSeed(n){
 }
 function renderHero(){
   var pool=trendingPool();if(!pool.length)return;
-  if(heroIdx===null||heroIdx>=pool.length)heroIdx=heroSeed(pool.length);
+  if(heroIdx===null||heroIdx>=pool.length)heroIdx=0;
   var lead=pool[heroIdx];
   var side=[1,2,3].map(function(k){return pool[(heroIdx+k)%pool.length];})
     .map(function(s){
@@ -180,7 +180,7 @@ function renderCards(){
      so the homepage itself closes at the footer in 3-4 pages. */
   var filtered=(activeCat!=='all'||!!activeDesk||!!query.trim());
   var limit=storiesExpanded?list.length:(filtered?8:4);
-  var shown=list.slice(0,limit);
+  var pri2=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];list=pri2.map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean).concat(list.filter(function(x){return pri2.indexOf(x.id)<0;}));var shown=list.slice(0,limit);
   document.getElementById('cards').innerHTML=shown.length?shown.map(cardHTML).join('')
     :'<div class="empty"><h3 style="margin-bottom:8px">'+esc(t('noStory'))+'</h3><p>'+esc(t('noStorySub'))+'</p></div>';
   var more=document.getElementById('storiesMore');
