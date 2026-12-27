@@ -14,11 +14,9 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           p=pathlib.Path('assets/app.js'); s=p.read_text()
-          s=s.replace('esc(lead.img)','esc(imgFor(lead))')
-          s=s.replace('esc(story.img)','esc(imgFor(story))')
-          s=s.replace('esc(x.img)','esc(imgFor(x))')
-          s=s.replace('esc(d.img)','esc(imgFor(d))')
-          assert 'imgFor(lead)' in s
+          for a,b in [('lead.img','imgFor(lead)'),('story.img','imgFor(story)')]:
+              print(a, s.count(a)); s=s.replace(a,b)
+          assert 'imgFor(lead)' in s and 'imgFor(story)' in s
           old='return pool.slice(0,9);'
           assert old in s
           new="var pri=['flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,9);"
@@ -33,13 +31,14 @@ jobs:
               q=pathlib.Path(fn)
               if not q.exists(): print(fn,'missing'); continue
               t=q.read_text(); before=t
+              print(fn,'urdu-home-count',t.count('\u06c1\u0648\u0645'),'Home-count',t.count('>Home<'))
               t=t.replace('">\u06c1\u0648\u0645</a>','" aria-label="Home">'+icon+'</a>')
               t=t.replace('">Home</a>','" aria-label="Home">'+icon+'</a>')
               t=re.sub(r'(assets/app\.js\?v=)[^" ]+', r'\g<1>20261227c', t)
               if t!=before: q.write_text(t)
               print(fn,'icon',icon in t,'cache','20261227c' in t)
           PY
-          grep -rn 'ہوم</a>' index.html ur/index.html en/index.html || echo "no urdu home text in index files"
+          grep -rn 'ہوم' index.html ur/index.html en/index.html | head -20 || true
           sha256sum CNAME | tee /tmp/cname-after.txt
           diff /tmp/cname-before.txt /tmp/cname-after.txt
           rm .github/workflows/temp-fix-home.yml
