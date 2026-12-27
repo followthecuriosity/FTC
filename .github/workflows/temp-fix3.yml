@@ -1,0 +1,37 @@
+name: temp-fix3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Home icon in i18n
+        run: |
+          set -e
+          sha256sum CNAME | tee /tmp/b.txt
+          grep -rn 'ہوم' assets/ index.html ur/index.html en/index.html | head -20 || true
+          python3 - <<'PY'
+          import re, pathlib, glob
+          total=0
+          for fn in glob.glob('assets/*.js'):
+              q=pathlib.Path(fn); t=q.read_text(); before=t
+              t,n=re.subn(r"(home\s*:\s*')[^']+(')",r'\g<1>⌂\g<2>',t)
+              t,n2=re.subn(r'(home\s*:\s*")[^"]+(")',r'\g<1>⌂\g<2>',t)
+              t=t.replace("'ہوم'","'⌂'").replace('"ہوم"','"⌂"')
+              if t!=before: q.write_text(t); total+=1; print(fn,n,n2)
+          print('js files changed',total)
+          for fn in ['index.html','ur/index.html','en/index.html']:
+              q=pathlib.Path(fn); t=q.read_text(); before=t
+              t=re.sub(r'((?:app|data-core|stories-lite)\.js\?v=)[^" ]+',r'\g<1>20261227e',t)
+              if t!=before: q.write_text(t)
+              print(fn,'cache-e','20261227e' in t)
+          PY
+          sha256sum CNAME | tee /tmp/a.txt; diff /tmp/b.txt /tmp/a.txt
+          rm .github/workflows/temp-fix3.yml
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git diff --cached --name-status
+          BAD=$(git diff --cached --name-status | awk '$1=="D" && $2!=".github/workflows/temp-fix3.yml" {print}')
+          if [ -n "$BAD" ]; then echo "Aborting $BAD"; exit 1; fi
+          git commit -m "Home house icon both languages cache bump"; git push
