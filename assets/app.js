@@ -13,10 +13,14 @@ function currentTheme(){
 }
 function paintThemeLabels(){
   /* ftc-lang-theme-20261220: label language = open page language, always */
-  var label=currentTheme()==='dark'
-    ?(LANG==='ur'?'ہلکا':'Light')
-    :(LANG==='ur'?'گہرا':'Dark');
+  var dark=currentTheme()==='dark';
+  var label=dark?(LANG==='ur'?'لائٹ موڈ':'Light mode'):(LANG==='ur'?'ڈارک موڈ':'Dark mode');
   document.querySelectorAll('[data-theme-label]').forEach(function(el){el.textContent=label;});
+  document.querySelectorAll('[data-theme-btn] svg').forEach(function(sv){
+    sv.innerHTML=dark
+      ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+      :'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>';
+  });
 }
 document.querySelectorAll('[data-theme-btn]').forEach(function(b){
   b.addEventListener('click',function(){
@@ -61,7 +65,7 @@ function trendingPool(){
   var picks=(window.FTC_TRENDING&&window.FTC_TRENDING.picks)||[];
   picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]){seen[id]=1;pool.push(s);}});
   STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
-  var pri=['flu-a-europe-one-in-four-tests-positive','flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];var ordered=pri.map(function(id){return STORIES.filter(function(x){return x.id===id;})[0];}).filter(Boolean);var rest=pool.filter(function(x){return pri.indexOf(x.id)<0;});return ordered.concat(rest).slice(0,12);
+  return pool.slice(0,12);
 }
 function heroSeed(n){
   var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),h=0;
@@ -70,7 +74,7 @@ function heroSeed(n){
 }
 function renderHero(){
   var pool=trendingPool();if(!pool.length)return;
-  if(heroIdx===null||heroIdx>=pool.length)heroIdx=0;
+  if(heroIdx===null||heroIdx>=pool.length)heroIdx=heroSeed(pool.length);
   var lead=pool[heroIdx];
   var side=[1,2,3].map(function(k){return pool[(heroIdx+k)%pool.length];})
     .map(function(s){
@@ -180,7 +184,7 @@ function renderCards(){
      so the homepage itself closes at the footer in 3-4 pages. */
   var filtered=(activeCat!=='all'||!!activeDesk||!!query.trim());
   var limit=storiesExpanded?list.length:(filtered?8:4);
-  var pri2=['flu-a-europe-one-in-four-tests-positive','flu-europe-one-in-four-tests-positive','metr-ai-agents-hid-cheating-monitors-missed','meta-muse-video-2-image-2-launch','conspiracy-titanic','uranus'];list=pri2.map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean).concat(list.filter(function(x){return pri2.indexOf(x.id)<0;}));var shown=list.slice(0,limit);
+  var shown=list.slice(0,limit);
   document.getElementById('cards').innerHTML=shown.length?shown.map(cardHTML).join('')
     :'<div class="empty"><h3 style="margin-bottom:8px">'+esc(t('noStory'))+'</h3><p>'+esc(t('noStorySub'))+'</p></div>';
   var more=document.getElementById('storiesMore');
@@ -256,7 +260,7 @@ function renderToday(){
       var pool=x.picks.map(byId).filter(function(s){return s&&(!latest||s.id!==latest.id);});
       if(!pool.length)pool=inDesk.slice(1,5);
       var pick=pool.length?pool[(dayNum+si*2)%pool.length]:null;
-      var img=latest?latest.img:x.img;
+      var img=latest?imgFor(latest):x.img;
       return '<button class="coverage-card" data-cat-tile="'+x.cats.join(',')+'"'
        +' data-desk-en="'+esc(x.h.en)+'" data-desk-ur="'+esc(x.h.ur)+'" data-desk-hi="'+esc(x.h.hi||x.h.en)+'"'
        +' aria-label="'+esc(L(x.h))+'">'
@@ -725,7 +729,6 @@ function setLang(lang,remember){
     +P('<span class="slogan-tag" lang="en" dir="ltr">Where the Question Takes You</span>',
        '<span class="slogan-tag" lang="ur" dir="rtl">جہاں سوال لے جائے</span>',
        '<span class="slogan-tag" lang="hi" dir="ltr">जहाँ सवाल ले जाए</span>');
-  var _bd=new Date(),_bm={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर']};document.getElementById('demoBadge').textContent=P(_bd.getDate()+' '+_bm.en[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.ur[_bd.getMonth()]+' '+_bd.getFullYear(),_bd.getDate()+' '+_bm.hi[_bd.getMonth()]+' '+_bd.getFullYear());
   var _ls=document.querySelector('.logo-sub .grad-line');if(_ls)_ls.textContent=P('Facts, Truth and Clarity','حقائق، سچ اور وضاحت');
   document.getElementById('footSlogan').textContent=P('Where the question takes you','جہاں سوال لے جائے','जहाँ सवाल ले जाए');
   var _fa=document.getElementById('footAbout'); if(_fa) _fa.textContent=P('Articles, analysis and stories in English and Urdu — technology, science, history and wonder.','انگریزی اور اردو میں مضامین، تجزیے اور کہانیاں — ٹیکنالوجی، سائنس، تاریخ اور حیرت۔','अंग्रेज़ी, उर्दू और हिंदी में लेख, विश्लेषण और कहानियाँ — तकनीक, वित्त, विज्ञान, इतिहास और आश्चर्य।');

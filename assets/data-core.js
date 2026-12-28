@@ -258,7 +258,7 @@ function L(o){if(!o)return '';if(o[LANG])return o[LANG];if(LANG==='hi'&&typeof o
 /* ftc-nav-headings-hindi-20261218: Hindi nav/headings in Hindi's own
    words (geo rule: India = pure Hindi). Labels only; articles untouched. */
 T.hi={
- navHome:'होम',navBooks:'लाइब्रेरी',navSciTech:'विज्ञान और तकनीक',navFin:'वित्त',
+ navHome:'⌂',navBooks:'लाइब्रेरी',navSciTech:'विज्ञान और तकनीक',navFin:'वित्त',
  navViralPublic:'वायरल और जन-विषय',navVideos:'वीडियो',navArticles:'लेख',
  navToday:'आज',navCats:'श्रेणियाँ',navToday2:'आज का डेस्क',navCats2:'सभी श्रेणियाँ',
  navViral2:'वायरल डेस्क',navBooks2:'लाइब्रेरी',navStories2:'ताज़ा लेख',
