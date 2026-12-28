@@ -1,0 +1,26 @@
+name: temp-deploy-mars-20261228
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Mars merged package
+        run: |
+          set -euo pipefail
+          test -f CNAME
+          test -f ftc-publish-mars-merged-20261228.zip
+          unzip -o ftc-publish-mars-merged-20261228.zip -x 'CNAME' './CNAME' '.github/*' './.github/*'
+          if [ -n "$(git status --porcelain | grep -E '^.D|^D' || true)" ]; then echo 'Deletions detected, aborting'; git status --porcelain; exit 1; fi
+          if [ -n "$(git status --porcelain -- CNAME)" ]; then echo 'CNAME changed, aborting'; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm ftc-publish-mars-merged-20261228.zip .github/workflows/temp-deploy-mars-20261228.yml
+          git add -A
+          if [ -n "$(git diff --cached --name-only -- CNAME)" ]; then echo 'CNAME staged, aborting'; exit 1; fi
+          git diff --cached --stat
+          git commit -m 'Publish Mars rewrite (merged package 20261228)'
+          git push
