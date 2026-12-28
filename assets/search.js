@@ -18,7 +18,7 @@
  };
  var CATS={ai:['AI & Tech','اے آئی اور ٹیک'],tech:['Tech','ٹیکنالوجی'],giants:['Tech Giants','ٹیک کمپنیاں'],
   science:['Science','سائنس'],space:['Space','خلا'],history:['History','تاریخ'],wonder:['Wonder','حیرت'],
-  conspiracy:['Claim vs Evidence','دعویٰ بمقابلہ ثبوت'],public:['Public Topics','عوامی موضوعات']};
+  claim:['Claim vs Evidence','دعویٰ بمقابلہ ثبوت'],conspiracy:['Claim vs Evidence','دعویٰ بمقابلہ ثبوت'],public:['Public Topics','عوامی موضوعات']};
  var POPULAR=['whatsapp-fake-video-30-second-check','meta-muse-video-2-image-2-launch',
   'anthropic-claude-conjectures-biology-grants-100-million','hagia-sophia-underground-tunnels-network',
   'conspiracy-bermuda','voyager','mars','science-quantum'];
@@ -72,9 +72,9 @@
      tokens.forEach(function(t){
        var best=0;
        if(it.tEn.indexOf(t)===0||it.tUr.indexOf(t)===0)best=10;
-       else if(it.tEn.indexOf(t)>-1||it.tUr.indexOf(t)>-1)best=7;
-       else if(it.hay.indexOf(t)>-1)best=4;
-       else if(it.words.some(function(w){return w.indexOf(t)===0;}))best=3;
+       else if(it.tEn.split(' ').concat(it.tUr.split(' ')).some(function(w){return w===t||(t.length>=5&&w.indexOf(t)===0);}))best=7;
+       else if(it.words.some(function(w){return w===t;}))best=4;
+       else if(t.length>=5&&it.words.some(function(w){return w.indexOf(t)===0;}))best=3;
        else if(it.words.some(function(w){return near(t,w);}))best=2;
        if(best)matched++;
        score+=best;

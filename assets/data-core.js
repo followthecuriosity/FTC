@@ -21,6 +21,8 @@ var CATS=[
   desc:{en:'Lost cities, erased names and the mysteries the past left behind',ur:'گمشدہ شہر، مٹے نام اور ماضی کے چھوڑے ہوئے راز',hi:'खोए शहर, मिटाए नाम और बीते कल के अनसुलझे रहस्य'}},
  {key:'science',en:'Science Discoveries',ur:'سائنس کی دریافتیں',img:'assets/img/img-012.webp',
   desc:{en:'New research, health, climate, inventions and answers science just found',ur:'نئی تحقیق، صحت، موسم، ایجادات اور وہ جواب جو سائنس نے حال ہی میں تلاش کیے'}},
+ {key:'claim',en:'Claim vs Evidence',ur:'دعویٰ بمقابلہ ثبوت',img:'assets/img/img-018.webp',
+  desc:{en:'Big claims checked against the evidence',ur:'بڑے دعوے ثبوت کے ساتھ پرکھے ہوئے'}},
  {key:'conspiracy',en:'Claim vs Evidence',ur:'دعویٰ بمقابلہ ثبوت',img:'assets/img/img-018.webp',
   desc:{en:'Big claims checked against the evidence',ur:'بڑے دعوے ثبوت کے ساتھ پرکھے ہوئے'}},
  {key:'wonder',en:'Wonder',ur:'حیرت انگیز',img:'assets/img/img-013.webp',

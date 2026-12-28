@@ -300,3 +300,5 @@ main.wrap:has(>article)>.kicker{margin-top:6px}
 
 /* qc-20261221: Urdu language label on EN pages must use the loaded Nastaliq webfont, not system fallback (tofu) */
 a[hreflang="ur"]{font-family:'Noto Nastaliq Urdu',serif;line-height:2}
+/* qc-20261228: اردو label descenders not clipped on article pages */
+a[hreflang="ur"],.lang-switch button .ur-label{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1;display:inline-block;padding:3px 2px;overflow:visible}

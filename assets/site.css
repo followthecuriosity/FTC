@@ -2559,3 +2559,9 @@ html[dir="rtl"] .search-suggest{inset-inline-start:auto;inset-inline-end:0}
 
 /* qc-20261221: Urdu labels on EN homepage use Nastaliq webfont */
 .lang-switch button .ur-label,a[hreflang="ur"]{font-family:'Noto Nastaliq Urdu',serif;line-height:2}
+/* qc-20261228: Urdu tagline Nastaliq (Archivo has no Urdu glyphs -> tofu),
+   اردو pill descenders not clipped */
+html[lang="ur"] .cover-logo .logo-sub,html[lang="ur"] .cover-logo .logo-sub *{font-family:'Noto Nastaliq Urdu',serif!important;letter-spacing:0!important;line-height:2.1}
+.lang-switch button{overflow:visible}
+.lang-switch button .ur-label{display:inline-block;line-height:2;padding:2px 0}
+.topbar .lang-switch button{min-height:34px}

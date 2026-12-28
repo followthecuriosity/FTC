@@ -173,7 +173,7 @@ function renderCards(){
     var okCat=tokens.length||activeCat==='all'||activeCat.split(',').indexOf(s.cat)>-1;
     if(!tokens.length)return okCat;
     var hay=ftcNorm(s.id.replace(/-/g,' ')+' '+s.title.en+' '+s.title.ur+' '+s.excerpt.en+' '+s.excerpt.ur+' '+catLabel(s.cat)+' '+(s.tags?s.tags.en.join(' ')+' '+s.tags.ur.join(' '):'')+' '+(s.kind?s.kind.en+' '+s.kind.ur:''));
-    return tokens.every(function(t){return hay.indexOf(t)>-1;});
+    var words=hay.split(' ');return tokens.every(function(t){return words.some(function(w){return w===t||(t.length>=5&&w.indexOf(t)===0);});});
   });
   if(tokens.length)list=list.slice().sort(function(a,b){
     function sc(s){var ti=ftcNorm(s.title.en+' '+s.title.ur);return tokens.reduce(function(n,t){return n+(ti.indexOf(t)>-1?2:0);},0);}
