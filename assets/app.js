@@ -656,8 +656,8 @@ function vdResume(reason){
   });
 })();
 function renderVideos(){
-  document.getElementById('channelBtn').textContent=P('Visit Our YouTube Channel','ہمارا یوٹیوب چینل دیکھیں','हमारा यूट्यूब चैनल देखें');
-  document.getElementById('allVideosBtn').textContent=P('All Videos','تمام ویڈیوز','सभी वीडियो');
+  var cb=document.getElementById('channelBtn');if(cb)cb.textContent=P('Visit Our YouTube Channel','ہمارا یوٹیوب چینل دیکھیں','हमारा यूट्यूब चैनल देखें');
+  var av=document.getElementById('allVideosBtn');if(av)av.textContent=P('All Videos','تمام ویڈیوز','सभी वीडियो');
   vdBuild();vdPaint();renderVideosPage();
   if(!Object.keys(vdPauseReasons).length)vdSchedule(VD_MS);
 }
