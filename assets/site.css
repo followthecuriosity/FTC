@@ -2565,3 +2565,8 @@ html[lang="ur"] .cover-logo .logo-sub,html[lang="ur"] .cover-logo .logo-sub *{fo
 .lang-switch button{overflow:visible}
 .lang-switch button .ur-label{display:inline-block;line-height:2;padding:2px 0}
 .topbar .lang-switch button{min-height:34px}
+
+/* qc 2026-12-30: preview title/meta overlap */
+.sp-card h4{padding-bottom:3px}
+.sp-card p{margin-top:8px;line-height:1.55}
+html[lang="ur"] .sp-card p{line-height:2.05}
