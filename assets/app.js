@@ -63,8 +63,8 @@ function trendingPool(){
   var cats={ai:1,tech:1,finance:1,giants:1,science:1,space:1};
   var pool=[],seen={};
   var picks=(window.FTC_TRENDING&&window.FTC_TRENDING.picks)||[];
-  picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]){seen[id]=1;pool.push(s);}});
-  STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
+  picks.forEach(function(id){var s=byId(id);if(s&&!seen[id]&&!(s.urOnly&&LANG!=='ur')){seen[id]=1;pool.push(s);}});
+  STORIES.forEach(function(s){if(cats[s.cat]&&!seen[s.id]&&!(s.urOnly&&LANG!=='ur')){seen[s.id]=1;pool.push(s);}});
   return pool.slice(0,12);
 }
 function heroSeed(n){
@@ -255,7 +255,7 @@ function renderToday(){
   document.getElementById('todayDesk').innerHTML=sky
     +'<div class="today-date"><i></i><span>'+esc(dateTxt)+'</span></div>'
    +'<div class="coverage-grid">'+slots.map(function(x,si){
-      var inDesk=STORIES.filter(function(s){return x.cats.indexOf(s.cat)>-1;});
+      var inDesk=STORIES.filter(function(s){return x.cats.indexOf(s.cat)>-1&&!(s.urOnly&&LANG!=='ur');});
       var latest=inDesk[0]||null;
       var pool=x.picks.map(byId).filter(function(s){return s&&(!latest||s.id!==latest.id);});
       if(!pool.length)pool=inDesk.slice(1,5);
@@ -428,7 +428,7 @@ function mrPool(excludeId){
   MR_TOP.forEach(function(id){var s=byId(id);if(s&&s.img&&s.id!==excludeId&&!seen[s.id]){seen[s.id]=1;pool.push(s);}});
   var byCat={};
   STORIES.forEach(function(s){
-    if(!s.img||!s.title||seen[s.id]||s.id===excludeId)return;
+    if(!s.img||!s.title||seen[s.id]||s.id===excludeId||(s.urOnly&&LANG!=='ur'))return;
     if(s.kind&&s.kind.en&&s.kind.en.indexOf('Model Guide')===0)return;
     (byCat[s.cat]=byCat[s.cat]||[]).push(s);
   });
