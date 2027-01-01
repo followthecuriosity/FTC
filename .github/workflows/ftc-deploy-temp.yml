@@ -1,0 +1,35 @@
+name: FTC deploy temp 20270102
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip publish package and commit
+        run: |
+          set -euo pipefail
+          test -f ftc-publish-claude-starcloud-20270102.zip
+          unzip -o ftc-publish-claude-starcloud-20270102.zip -x "CNAME" ".github/*"
+          if git status --porcelain | grep -E '^.D|^D' ; then
+            echo "Aborting: unzip would cause file deletions shown above"
+            exit 1
+          fi
+          git diff --exit-code -- CNAME
+          test "$(cat CNAME)" = "followthecuriosity.com"
+          rm ftc-publish-claude-starcloud-20270102.zip
+          rm .github/workflows/ftc-deploy-temp.yml
+          git add -A
+          unexpected=$(git diff --cached --name-status | awk '$1=="D" && $2!="ftc-publish-claude-starcloud-20270102.zip" && $2!=".github/workflows/ftc-deploy-temp.yml"')
+          if [ -n "$unexpected" ]; then
+            echo "Aborting: unexpected deletions:"
+            echo "$unexpected"
+            exit 1
+          fi
+          git diff --cached --name-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Claude and Starcloud articles (2027-01-02)"
+          git push
